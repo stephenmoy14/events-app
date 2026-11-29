@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useTransition } from "react";
+import { markFormNav } from "@/lib/form-nav";
 
 /**
  * Re-runs the filter form as soon as a choice changes, without a full page load, so the page
@@ -21,6 +22,7 @@ export function AutoSubmit({ formId }: { formId: string }) {
     const go = () => {
       const params = new URLSearchParams();
       for (const [k, v] of new FormData(form)) if (typeof v === "string" && v !== "") params.append(k, v);
+      markFormNav(`/?${params}`);
       startTransition(() => router.push(`/?${params}`, { scroll: false }));
     };
     const onChange = (e: Event) => {
@@ -34,9 +36,16 @@ export function AutoSubmit({ formId }: { formId: string }) {
       e.preventDefault();
       go();
     };
+    // Links inside the form (calendar days, shortcuts, "After work") count as the form too.
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element).closest?.("a[href^='/?']");
+      if (a) markFormNav(a.getAttribute("href") ?? "");
+    };
     form.addEventListener("change", onChange);
     form.addEventListener("submit", onSubmit);
+    form.addEventListener("click", onClick, true);
     return () => {
+      form.removeEventListener("click", onClick, true);
       form.removeEventListener("change", onChange);
       form.removeEventListener("submit", onSubmit);
     };

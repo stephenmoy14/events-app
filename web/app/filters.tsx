@@ -6,6 +6,7 @@ import { groupAreas } from "@/lib/neighborhoods";
 import { AreaPicker } from "./area-picker";
 import { AutoSubmit } from "./auto-submit";
 import { SearchBox } from "./search-box";
+import { Stable } from "./stable";
 import { OpenOnWide, SheetDone } from "./open-on-wide";
 
 /** How many filters beyond "When" are on (for the Filters button badge). */
@@ -21,24 +22,28 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
   filters: Filters; day: string; neighborhoods: string[]; calendar: React.ReactNode; total: number;
 }) {
   const n = activeCount(filters);
-  // Remount the inputs whenever the filters change (so they show the new state), while the
-  // sheet itself stays open.
+  // Remount the inputs when the filters change from outside the form (so they show the new
+  // state); changes made in the form keep them, and the sheet's scroll, as they are.
   const k = hrefWith(filters, { day });
   return (
     <form id="filters" className="filters" method="get" action="/" aria-label="Filter events">
-      <div key={`h-${k}`} hidden>
+      <div hidden>
+      <Stable k={k}>
       {/* Keep the chosen day and custom dates when other filters change; dropped when "When" changes. */}
       <input type="hidden" name="day" value={day} data-range />
       {filters.when === "custom" && filters.from ? <input type="hidden" name="from" value={filters.from} data-range /> : null}
       {filters.when === "custom" && filters.to ? <input type="hidden" name="to" value={filters.to} data-range /> : null}
       {filters.when === "custom" && filters.pick ? <input type="hidden" name="pick" value="1" data-range /> : null}
+      </Stable>
       </div>
 
-      <div className="toolbar" key={`t-${k}`}>
+      <div className="toolbar">
+        <Stable k={k}>
         <div className="search">
           <SearchBox defaultValue={filters.q} />
           <button type="submit">Search</button>
         </div>
+        </Stable>
       </div>
 
       <details className="sheet" id="filter-sheet">
@@ -46,7 +51,8 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
           Filters{n ? <span className="badge">{n}</span> : null}
         </summary>
         <div className="sheet-backdrop" aria-hidden="true" />
-        <div className="sheet-body" role="group" aria-label="Filters" key={`b-${k}`}>
+        <div className="sheet-body" role="group" aria-label="Filters">
+          <Stable k={k}>
           <div className="sheet-head">
             <h2>Filters</h2>
             <SheetDone detailsId="filter-sheet" label={`Show ${total.toLocaleString("en-US")} ${total === 1 ? "event" : "events"}`} />
@@ -126,6 +132,7 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
               <AreaPicker groups={groupAreas(neighborhoods)} selected={filters.neighborhoods} />
             </fieldset>
           )}
+          </Stable>
         </div>
         <OpenOnWide detailsId="filter-sheet" />
       </details>

@@ -56,5 +56,35 @@ for (const [name, viewport, path, fullPage, action] of shots) {
   await page.screenshot({ path: `${out}/${name}.jpg`, type: "jpeg", quality: 70, fullPage });
   await page.close();
 }
+// Jump check: tapping filters should leave the page and the sheet where they were.
+async function jumpCheck(label, viewport, prep, scroller) {
+  const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+  await page.goto(base + "/?when=week", { waitUntil: "networkidle" });
+  await prep(page);
+  const before = await page.evaluate(scroller);
+  const steps = [];
+  for (const sel of ["input[name=hood] >> nth=0", "input[name=cat] >> nth=1", "input[name=price] >> nth=1", "input[name=hood] >> nth=1"]) {
+    const box = page.locator(sel);
+    if (!(await box.count())) continue;
+    await box.locator("xpath=..").click();
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(400);
+    steps.push(await page.evaluate(scroller));
+  }
+  console.log(`JUMPCHECK ${label}: before=${before} after=${steps.join(",")} url=${page.url().split("?")[1]}`);
+  await page.screenshot({ path: `${out}/jump-${label}.jpg`, type: "jpeg", quality: 70 });
+  await page.close();
+}
+await jumpCheck("phone-sheet", phone, async (p) => {
+  await openSheet(p);
+  await p.evaluate(() => { const b = document.querySelector(".sheet-body"); b.scrollTop = b.scrollHeight; });
+  await p.evaluate(() => document.querySelectorAll("details.side").forEach((d) => (d.open = true)));
+  await p.evaluate(() => { const b = document.querySelector(".sheet-body"); b.scrollTop = 700; });
+}, () => Math.round(document.querySelector(".sheet-body").scrollTop) + "/" + Math.round(window.scrollY));
+await jumpCheck("desktop", desktop, async (p) => {
+  await p.evaluate(() => document.querySelectorAll("details.side").forEach((d) => (d.open = true)));
+  await p.evaluate(() => window.scrollTo(0, 600));
+}, () => String(Math.round(window.scrollY)));
+
 await browser.close();
 console.log("saved", shots.length, "screenshots to", out);
