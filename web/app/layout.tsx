@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import "./globals.css";
+import { themeScript } from "@/lib/theme";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -15,12 +16,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F5F8FA",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F8FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D1622" },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

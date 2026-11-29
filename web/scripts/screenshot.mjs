@@ -30,12 +30,19 @@ const shots = [
   ["mobile-suggest", phone, "/?when=week", false, async (p) => { await p.fill("#q", "pil"); await p.waitForTimeout(800); }],
   ["mobile-search", phone, "/?when=week&q=jazz", false],
   ["mobile-pilsen", phone, "/?when=week&q=pilsen", false],
+  // dark-* run with the device set to dark mode
+  ["dark-desktop-filtered", desktop, "/?when=week&cat=music&cat=comedy&price=20", false],
+  ["dark-mobile-week", phone, "/?when=week", false],
+  ["dark-mobile-sheet", phone, "/?when=week&cat=music", false, openSheet],
+  ["dark-mobile-calendar", phone, "/?when=custom&from=__DAY2__&to=__DAY2__&pick=1", false, openSheet],
+  ["dark-mobile-menu", phone, "/?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
+  ["dark-mobile-event-page", phone, "/e/__FIRST__", false],
 ];
 
 const dayN = (n) => new Date(Date.now() + n * 86400_000).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
 const browser = await chromium.launch();
 for (const [name, viewport, path, fullPage, action] of shots) {
-  const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport, deviceScaleFactor: 1, colorScheme: name.startsWith("dark-") ? "dark" : "light" });
   let url = path.replace("__DAY2__", dayN(2)).replace("__DAY4__", dayN(4)).replace("__DAY6__", dayN(6));
   if (url.includes("__FIRST__")) {
     const j = await (await fetch(base + "/api/events?when=week")).json();
