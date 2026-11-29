@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { addDays, chicagoMidnight, TZ } from "@/lib/dates";
 import { type Filters, hrefWith, PAGE_SIZE } from "@/lib/events";
+import { DayLink } from "./day-link";
 import { ScrollToCurrent } from "./scroll-to-current";
 import { Star } from "./star";
 
@@ -22,12 +22,11 @@ export function DayStrip({ f, days, day, today, counts }: {
   const i = days.indexOf(day);
   const prev = i > 0 ? days[i - 1] : null;
   const next = i < days.length - 1 ? days[i + 1] : null;
-  // Jump to the top of the list (the strip stays pinned there).
-  const go = (d: string) => hrefWith(f, { day: d, limit: PAGE_SIZE }, "#events");
+  const go = (d: string) => hrefWith(f, { day: d, limit: PAGE_SIZE });
   return (
     <nav className="strip" aria-label="Choose a day">
       {prev ? (
-        <Link className="arrow" href={go(prev)} aria-label={`Previous day, ${long.format(chicagoMidnight(prev))}`}>‹</Link>
+        <DayLink className="arrow" href={go(prev)} aria-label={`Previous day, ${long.format(chicagoMidnight(prev))}`}>‹</DayLink>
       ) : (
         <span className="arrow off" aria-hidden="true">‹</span>
       )}
@@ -37,7 +36,7 @@ export function DayStrip({ f, days, day, today, counts }: {
           const current = d === day;
           return (
             <li key={d}>
-              <Link
+              <DayLink
                 href={go(d)}
                 className={current ? "current" : undefined}
                 aria-current={current ? "date" : undefined}
@@ -47,17 +46,17 @@ export function DayStrip({ f, days, day, today, counts }: {
                 <span className="node" aria-hidden="true">{d === today ? <Star size={18} /> : null}</span>
                 <span className="num">{dayNum(d)}</span>
                 {Object.keys(counts).length ? <span className="n">{n.toLocaleString("en-US")}</span> : null}
-              </Link>
+              </DayLink>
             </li>
           );
         })}
       </ol>
       {next ? (
-        <Link className="arrow" href={go(next)} aria-label={`Next day, ${long.format(chicagoMidnight(next))}`}>›</Link>
+        <DayLink className="arrow" href={go(next)} aria-label={`Next day, ${long.format(chicagoMidnight(next))}`}>›</DayLink>
       ) : (
         <span className="arrow off" aria-hidden="true">›</span>
       )}
-      <ScrollToCurrent listId="stops" />
+      <ScrollToCurrent listId="stops" current={day} />
     </nav>
   );
 }
@@ -68,9 +67,9 @@ export function DayPager({ f, days, day, today }: { f: Filters; days: string[]; 
   if (!next) return null;
   return (
     <nav className="pager" aria-label="Next day">
-      <Link href={hrefWith(f, { day: next, limit: PAGE_SIZE }, "#events")} rel="next">
+      <DayLink href={hrefWith(f, { day: next, limit: PAGE_SIZE })} rel="next">
         Next day: {dayLabel(next, today)} ›
-      </Link>
+      </DayLink>
     </nav>
   );
 }

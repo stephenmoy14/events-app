@@ -1,5 +1,6 @@
 import { currentUser, safeBack } from "@/lib/supabase";
 import { Flag } from "@/app/flag";
+import { GoogleButton } from "./google-button";
 
 export const dynamic = "force-dynamic";
 
@@ -13,6 +14,8 @@ const ERRORS: Record<string, string> = {
   google: "Google sign-in didn’t finish. Try again, or use your email.",
 };
 const GOOGLE = process.env.AUTH_GOOGLE === "on";
+// With the client id set, Google's own button is used (its screen names this site).
+const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID?.trim();
 
 function errorText(code: string): string {
   if (/rate limit/i.test(code)) return ERRORS.rate + (GOOGLE ? ", or continue with Google." : ".");
@@ -54,7 +57,11 @@ export default async function Login({ searchParams }: Props) {
             {p.error ? <p className="error" role="alert">{errorText(p.error)}</p> : null}
             {GOOGLE ? (
               <>
-                <a className="google" href={`/auth/google?next=${encodeURIComponent(next)}`}>Continue with Google</a>
+                {GOOGLE_CLIENT_ID ? (
+                  <GoogleButton clientId={GOOGLE_CLIENT_ID} next={next} />
+                ) : (
+                  <a className="google" href={`/auth/google?next=${encodeURIComponent(next)}`}>Continue with Google</a>
+                )}
                 <p className="or">or get a link by email</p>
               </>
             ) : null}

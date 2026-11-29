@@ -1208,3 +1208,5 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
 .prose ul { padding-left: 22px; }
 .prose li { margin: 4px 0; }
 .prose a { font-weight: 600; }
+
+.google-gsi { min-height: 44px; max-width: 400px; margin: 14px 0 4px; color-scheme: normal; }
