@@ -15,7 +15,7 @@ import sys
 from datetime import datetime, timezone
 
 from .config import load_city
-from .enrich import Neighborhoods, enrich, in_area
+from .enrich import Neighborhoods, VenueRules, enrich, in_area
 from .health import ALERT_AFTER_FAILURES, is_due, summary_table
 from .normalize import to_utc
 from .sources import REGISTRY
@@ -44,6 +44,7 @@ def main(argv: list[str] | None = None) -> int:
 
     now = datetime.now(timezone.utc)
     areas = Neighborhoods.from_config(city)
+    venues = VenueRules(city.get("venue_categories"))
     report: list[dict] = []
     alerting: list[str] = []
 
@@ -70,7 +71,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"[{name}] running…", flush=True)
         try:
             fetcher = REGISTRY[kind](city, cfg, source_name=name)
-            events = enrich([to_utc(e) for e in fetcher.fetch() if in_area(e, city)], areas)
+            events = enrich([to_utc(e) for e in fetcher.fetch() if in_area(e, city)], areas, venues)
             if conn:
                 new, updated = db.upsert_events(conn, src_id, events)
                 db.finish_run(conn, run_id, status="ok", found=len(events), new=new, updated=updated)
@@ -99,6 +100,17 @@ def main(argv: list[str] | None = None) -> int:
             report.append({"source": name, "status": "error", "failures": failures, "note": msg})
 
     if conn:
+        # Category fixes that need the whole table: venue history, then your overrides.
+        try:
+            from . import categories
+            note = categories.run(conn)
+            conn.commit()
+            report.append({"source": "(categories)", "status": "ok", "note": note})
+        except Exception as exc:
+            conn.rollback()
+            print(f"[categories] ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
+            report.append({"source": "(categories)", "status": "error", "note": f"{type(exc).__name__}: {exc}"})
+
         # Re-match duplicates across all sources after every run (takes a few seconds).
         try:
             from . import dedupe

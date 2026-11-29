@@ -80,3 +80,37 @@ def test_library_labels():
     assert category_group("Crafts, Games and Play / DIY", "Diamond Painting Compact Mirror") == "learning"
     assert category_group("Continuing Education and College / Jobs and Careers", "Resume Help") == "learning"
     assert category_group("Celebrations", "Diwali Party") == "community"
+
+
+# --------------------------------------------------------------------------- venues (batch 5)
+
+from events_pipeline.enrich import VenueRules, classify  # noqa: E402
+
+VENUES = VenueRules({"music": ["Green Mill", "Vic Theatre"], "comedy": ["Second City"],
+                     "sports": ["United Center"]})
+
+
+def test_venue_fills_in_when_label_and_title_say_nothing():
+    assert classify(None, "An evening with Kim", "The Green Mill Cocktail Lounge", VENUES) == ("music", "venue")
+    assert classify("Miscellaneous", "Holiday Spectacular", "The Second City", VENUES) == ("comedy", "venue")
+    assert classify(None, "Night out", "Vic Theatre", VENUES) == ("music", "venue")
+
+
+def test_label_beats_venue():
+    # A concert at an arena stays music.
+    assert classify("Music / Rock", "Big Tour", "United Center", VENUES) == ("music", "label")
+
+
+def test_venue_words_must_match_whole_words():
+    assert VENUES.lookup("Greenmill Cafe") is None
+    assert classify(None, "Something", "Nowhere Hall", VENUES) == ("other", "none")
+
+
+def test_title_source_recorded():
+    group, how = classify(None, "Toddler Storytime", None, VENUES)
+    assert (group, how) == ("family", "title")
+
+
+def test_upsert_sql_with_source_has_matching_columns():
+    from events_pipeline.db import UPSERT_SQL_WITH_SOURCE
+    assert UPSERT_SQL_WITH_SOURCE.count("category_source") == 3

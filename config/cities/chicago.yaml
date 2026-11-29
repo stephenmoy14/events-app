@@ -65,3 +65,34 @@ sources:
   #   fetcher: tribe_events
   #   cadence: daily
   #   base_url: https://example.com
+
+# Venues that only host one kind of thing. Used when an event's own label and title don't
+# say what it is (an arena hosts concerts too, so a label always wins). Names match as
+# whole words, ignoring case, punctuation and "The". Add freely.
+venue_categories:
+  music: [Green Mill, Jazz Showcase, Andy's Jazz Club, Constellation, Empty Bottle, Hideout,
+          Lincoln Hall, Schubas, Thalia Hall, Metro, Sleeping Village, Subterranean, Bottom Lounge,
+          Beat Kitchen, Cobra Lounge, Reggies, Concord Music Hall, House of Blues, Salt Shed,
+          Riviera Theatre, Aragon Ballroom, Vic Theatre, Park West, Martyrs, Hungry Brain,
+          Old Town School of Folk Music, Symphony Center, Chicago Symphony, Epiphany Center,
+          City Winery, Joe's on Weed, Kingston Mines, Buddy Guy's Legends, Rosa's Lounge,
+          Radius, Byline Bank Aragon]
+  comedy: [Second City, iO Theater, Annoyance Theatre, Zanies, Laugh Factory, Lincoln Lodge,
+           Comedy Bar, Logan Square Improv, Hoyne Hall, Judy's Beat Lounge, Chicago Improv Studio,
+           CSz Theater, Laugh Out Lounge]
+  theater: [Goodman Theatre, Steppenwolf, Chicago Shakespeare, Lookingglass, Writers Theatre,
+            Lyric Opera, Civic Opera House, CIBC Theatre, Nederlander Theatre, Cadillac Palace,
+            James M Nederlander, Auditorium Theatre, Royal George, Den Theatre, Black Ensemble,
+            Court Theatre, Victory Gardens, Theater Wit, Athenaeum Center, Mercury Theater,
+            Broadway Playhouse, Harris Theater, Drury Lane, Chopin Theatre,
+            Raven Theatre, Porchlight, Marriott Theatre, Studebaker Theater, Joffrey]
+  arts: [Art Institute, Museum of Contemporary Art, Field Museum, Chicago History Museum,
+         National Museum of Mexican Art, DuSable Black History Museum, Smart Museum,
+         Wrightwood 659, Driehaus Museum, Hyde Park Art Center, Poetry Foundation,
+         Museum of Contemporary Photography, Newberry Library, Chicago Cultural Center,
+         Garfield Park Conservatory, Intuit, Museum of Science and Industry, Adler Planetarium,
+         Shedd Aquarium, Peggy Notebaert, American Writers Museum, Balloon Museum]
+  sports: [Wrigley Field, United Center, Soldier Field, Rate Field, Guaranteed Rate Field,
+           Wintrust Arena, Allstate Arena, SeatGeek Stadium, Credit Union 1 Arena, Fifth Third Arena]
+  outdoors: [Lincoln Park Zoo, Morton Arboretum, Chicago Botanic Garden, Brookfield Zoo,
+             Millennium Park, Maggie Daley Park, Grant Park]

@@ -24,6 +24,7 @@ class Event(BaseModel):
     is_free: bool | None = None
     category: str | None = None           # the source's own label
     category_group: str | None = None     # fixed list, see enrich.CATEGORY_GROUPS
+    category_source: str | None = None    # how the group was picked: label, title, venue (see enrich)
     url: HttpUrl
     image_url: HttpUrl | None = None
 

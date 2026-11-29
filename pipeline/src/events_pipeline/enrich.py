@@ -101,6 +101,56 @@ _EMPTY_LABELS = {"undefined", "miscellaneous", "other", "n/a"}
 
 def category_group(raw: str | None, title: str | None = None) -> str:
     """Map a source's category label (or, failing that, the title) to a fixed group."""
+    return classify(raw, title)[0]
+
+
+class VenueRules:
+    """Known venues → group, from the city config's venue_categories block. Only used when
+    the label and title say nothing (an arena hosts concerts too, so the label wins)."""
+
+    def __init__(self, mapping: dict[str, list[str]] | None):
+        self.rules = [(group, _venue_key(name)) for group, names in (mapping or {}).items()
+                      for name in names]
+
+    def lookup(self, venue: str | None) -> str | None:
+        if not venue:
+            return None
+        key = _venue_key(venue)
+        for group, name in self.rules:
+            if name and name in key:
+                return group
+        return None
+
+
+def _venue_key(name: str) -> str:
+    """'The Vic Theatre' → ' vic theatre ' for whole-word containment."""
+    words = re.sub(r"[^a-z0-9 ]", " ", name.lower().replace("&", " and ").replace("'", "")).split()
+    return " " + " ".join(w for w in words if w != "the") + " "
+
+
+def classify(raw: str | None, title: str | None = None, venue: str | None = None,
+             venues: VenueRules | None = None) -> tuple[str, str]:
+    """(group, how): how is 'label' (the source's category), 'title', 'venue' or 'none'."""
+    group, how = _from_label_or_title(raw, title)
+    if group == "other" and venues:
+        by_venue = venues.lookup(venue)
+        if by_venue:
+            return by_venue, "venue"
+    return group, how
+
+
+def _from_label_or_title(raw: str | None, title: str | None) -> tuple[str, str]:
+    group = _label_group(raw, title)
+    if group:
+        return group, "label"
+    if title:
+        for group, rx in _TITLE_RULES:
+            if rx.search(title):
+                return group, "title"
+    return "other", "none"
+
+
+def _label_group(raw: str | None, title: str | None) -> str | None:
     if raw:
         parts = [p.strip() for p in raw.split(" / ") if p.strip() and p.strip().lower() not in _EMPTY_LABELS]
         lowered = [p.lower() for p in parts]
@@ -116,11 +166,7 @@ def category_group(raw: str | None, title: str | None = None) -> str:
             for group, rx in _COMPILED:
                 if rx.search(part):
                     return group
-    if title:
-        for group, rx in _TITLE_RULES:
-            if rx.search(title):
-                return group
-    return "other"
+    return None
 
 
 # --------------------------------------------------------------------------- neighborhoods
@@ -210,10 +256,11 @@ def in_area(ev: Event, city: dict) -> bool:
     return km_between(ev.lat, ev.lon, center[0], center[1]) <= radius
 
 
-def enrich(events: list[Event], areas: Neighborhoods | None) -> list[Event]:
+def enrich(events: list[Event], areas: Neighborhoods | None, venues: VenueRules | None = None) -> list[Event]:
     out = []
     for ev in events:
-        update = {"category_group": category_group(ev.category, ev.title)}
+        group, how = classify(ev.category, ev.title, ev.venue_name, venues)
+        update = {"category_group": group, "category_source": how}
         if ev.is_free is None and ev.price_max is not None and ev.price_max == 0:
             update["is_free"] = True         # "$0" tickets are free RSVPs
         if areas and not ev.neighborhood:

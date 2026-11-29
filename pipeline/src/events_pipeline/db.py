@@ -23,6 +23,21 @@ on conflict (source_id, source_event_id) do update set
     content_hash = excluded.content_hash, last_seen_at = now(), missed_runs = 0
 """
 
+# Same, plus how the category was picked (column added in migration 0012).
+UPSERT_SQL_WITH_SOURCE = (
+    UPSERT_SQL.replace("category_group, url,", "category_group, category_source, url,", 1)
+    .replace("%(category_group)s, %(url)s", "%(category_group)s, %(category_source)s, %(url)s", 1)
+    .replace("category_group = excluded.category_group,",
+             "category_group = excluded.category_group, category_source = excluded.category_source,", 1)
+)
+
+
+def has_column(conn: psycopg.Connection, table: str, column: str) -> bool:
+    return conn.execute(
+        "select 1 from information_schema.columns where table_schema = 'public' "
+        "and table_name = %s and column_name = %s", (table, column),
+    ).fetchone() is not None
+
 
 def connect() -> psycopg.Connection:
     url = env("DATABASE_URL")
@@ -81,6 +96,7 @@ def close_stale_runs(conn: psycopg.Connection, hours: int = 3) -> None:
 def upsert_events(conn: psycopg.Connection, src_id: int, events: list[Event]) -> tuple[int, int]:
     """Returns (new, updated). Rows whose content_hash is unchanged only get last_seen_at bumped."""
     new = updated = 0
+    sql = UPSERT_SQL_WITH_SOURCE if has_column(conn, "events", "category_source") else UPSERT_SQL
     for ev in events:
         h = content_hash(ev)
         existing = conn.execute(
@@ -95,7 +111,7 @@ def upsert_events(conn: psycopg.Connection, src_id: int, events: list[Event]) ->
             )
             continue
         params = ev.model_dump(mode="json") | {"source_id": src_id, "content_hash": h}
-        conn.execute(UPSERT_SQL, params)
+        conn.execute(sql, params)
         if existing:
             updated += 1
         else:
