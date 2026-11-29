@@ -142,6 +142,7 @@ export default async function Page({ searchParams }: Props) {
           Listings come from Ticketmaster, Eventbrite, the Chicago Public Library and Choose Chicago, refreshed every
           morning. Each event links to its original page for tickets and details.
         </p>
+        <p><a href="/privacy">Privacy</a></p>
       </footer>
     </div>
   );

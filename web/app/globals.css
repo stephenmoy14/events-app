@@ -1201,3 +1201,10 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
 .ev-menu-list .lp-new button:disabled { opacity: 0.45; }
 .lp-note { margin: 4px 8px 8px; font-size: 14px; color: var(--muted); }
 .lp-note a { font-weight: 700; color: var(--ink); }
+
+/* ---------- plain text pages (privacy) ---------- */
+.prose { max-width: 680px; line-height: 1.6; }
+.prose h2 { margin: 28px 0 6px; font-size: 20px; font-weight: 800; font-stretch: 112%; }
+.prose ul { padding-left: 22px; }
+.prose li { margin: 4px 0; }
+.prose a { font-weight: 600; }

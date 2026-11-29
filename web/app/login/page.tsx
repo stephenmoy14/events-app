@@ -61,6 +61,7 @@ export default async function Login({ searchParams }: Props) {
             <SignInForm next={next} label="Email me a sign-in link" />
           </>
         )}
+      <p className="field-note">By signing in you agree to how we handle your data: <a href="/privacy">privacy</a>.</p>
       </main>
     </div>
   );
