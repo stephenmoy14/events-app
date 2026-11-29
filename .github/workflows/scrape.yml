@@ -14,6 +14,10 @@ on:
         description: "Run every enabled source, ignoring daily/weekly cadence"
         type: boolean
         default: false
+      ai_dry_run:
+        description: "AI categories: show guesses without saving them"
+        type: boolean
+        default: false
 
 concurrency:
   group: scrape
@@ -48,3 +52,15 @@ jobs:
           if [ -n "$SOURCE" ]; then args+=(--source "$SOURCE"); fi
           if [ "$FORCE" = "true" ]; then args+=(--force); fi
           python -m events_pipeline.run "${args[@]}"
+      # Free AI guess for events still in "Other" (small model runs on this runner; no API,
+      # no key). Never fails the scrape.
+      - name: AI categories for "Other"
+        if: ${{ !cancelled() && inputs.source == '' }}
+        continue-on-error: true
+        timeout-minutes: 20
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DRY_RUN: ${{ inputs.ai_dry_run }}
+        run: |
+          pip install -q -e ".[ai]"
+          if [ "$DRY_RUN" = "true" ]; then python -m events_pipeline.ai_classify --dry-run; else python -m events_pipeline.ai_classify; fi

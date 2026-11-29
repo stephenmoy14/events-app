@@ -16,3 +16,16 @@ jobs:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
       - run: pytest -q
+  # Checks the free AI category model on hand-picked titles (downloads it, ~130 MB).
+  ai-categories:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev,ai]"
+      - run: pytest -q -s tests/test_ai_classify.py

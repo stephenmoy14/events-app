@@ -301,7 +301,7 @@ function sampleView(f: Filters, now: Date, today: string, days: string[], day: s
     days.some((d) => overlaps(e, d === today ? now.toISOString() : chicagoMidnight(d).toISOString(), chicagoMidnight(addDays(d, 1)).toISOString(), d)),
   ).length;
   const list = f.q ? rows.filter((e) => days.some((d) => overlaps(e, d === today ? now.toISOString() : chicagoMidnight(d).toISOString(), chicagoMidnight(addDays(d, 1)).toISOString(), d))) : events;
-  return { today, days, day, counts, events: list.slice(0, f.limit), total: list.length, rangeTotal, allTotal: rows.length, sample: true, searching: !!f.q };
+  return { today, days, day, counts, events: list.slice(0, f.limit), total: list.length, rangeTotal, allTotal: SAMPLE_EVENTS.length, sample: true, searching: !!f.q };
 }
 
 
