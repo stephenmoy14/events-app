@@ -21,7 +21,7 @@ import sys
 
 MODEL = "BAAI/bge-small-en-v1.5"
 MIN_SCORE = float(os.environ.get("AI_MIN_SCORE", "0.62"))   # closeness to the best category
-MIN_MARGIN = float(os.environ.get("AI_MIN_MARGIN", "0.025"))  # lead over the runner-up
+MIN_MARGIN = float(os.environ.get("AI_MIN_MARGIN", "0.05"))  # lead over the runner-up
 BATCH_LIMIT = 800
 
 # A few short phrases per category. Edit freely; more varied examples help more than many.
@@ -43,7 +43,8 @@ EXAMPLES: dict[str, list[str]] = {
     "outdoors": ["walking tour", "guided city tour", "nature hike", "boat tour", "bike ride",
                  "park festival lights", "garden tour", "architecture tour"],
     "family": ["kids activity", "family friendly event", "story time for children", "teen program",
-               "children's show", "holiday event for families", "puppet show"],
+               "children's show", "holiday event for families", "puppet show",
+               "toddler and baby activity", "kids dance and movement class"],
     "learning": ["workshop", "lecture and talk", "class for adults", "panel discussion", "book club",
                  "career fair", "language class", "technology class", "seminar"],
     "community": ["street festival", "farmers market", "holiday market", "community meeting",

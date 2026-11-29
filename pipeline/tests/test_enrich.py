@@ -113,4 +113,4 @@ def test_title_source_recorded():
 
 def test_upsert_sql_with_source_has_matching_columns():
     from events_pipeline.db import UPSERT_SQL_WITH_SOURCE
-    assert UPSERT_SQL_WITH_SOURCE.count("category_source") == 3
+    assert UPSERT_SQL_WITH_SOURCE.count("category_source") == 4
