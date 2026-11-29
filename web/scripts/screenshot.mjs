@@ -87,5 +87,23 @@ await jumpCheck("desktop", desktop, async (p) => {
   await p.evaluate(() => window.scrollTo(0, 600));
 }, () => String(Math.round(window.scrollY)));
 
+// Day arrows: from the top the page stays put; from deep in the list it returns to the list top.
+{
+  const page = await browser.newPage({ viewport: desktop, deviceScaleFactor: 1 });
+  await page.goto(base + "/?when=week", { waitUntil: "networkidle" });
+  const res = [];
+  for (const start of [0, 1500]) {
+    await page.evaluate((y) => window.scrollTo(0, y), start);
+    const pre = await page.evaluate(() => Math.round(window.scrollY));
+    await page.locator("a.arrow").last().evaluate((el) => el.click());
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(500);
+    const listTop = await page.evaluate(() => Math.round(document.getElementById("events").getBoundingClientRect().top));
+    res.push(`${pre}->${await page.evaluate(() => Math.round(window.scrollY))} (list top at ${listTop})`);
+  }
+  console.log(`JUMPCHECK day-arrows: ${res.join(", ")} url=${page.url().split("?")[1]}`);
+  await page.close();
+}
+
 await browser.close();
 console.log("saved", shots.length, "screenshots to", out);
