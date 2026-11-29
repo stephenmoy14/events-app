@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { ListPicker } from "./list-picker";
 
 /** The ⋯ menu on an event: share, add to calendar, open on the source site. */
 export function EventMenu({ id, title, googleUrl, sourceUrl, sourceName }: {
@@ -8,11 +9,15 @@ export function EventMenu({ id, title, googleUrl, sourceUrl, sourceName }: {
 }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const [copied, setCopied] = useState(false);
+  const [picking, setPicking] = useState(false);
 
   // Close when tapping elsewhere.
   useEffect(() => {
     const onDoc = (e: MouseEvent) => {
-      if (ref.current?.open && !ref.current.contains(e.target as Node)) ref.current.open = false;
+      if (ref.current?.open && !ref.current.contains(e.target as Node)) {
+        ref.current.open = false;
+        setPicking(false);
+      }
     };
     document.addEventListener("click", onDoc);
     return () => document.removeEventListener("click", onDoc);
@@ -43,6 +48,10 @@ export function EventMenu({ id, title, googleUrl, sourceUrl, sourceName }: {
       </summary>
       <div className="ev-menu-list" role="menu">
         <button type="button" role="menuitem" onClick={share}>{copied ? "Link copied" : "Share"}</button>
+        <button type="button" role="menuitem" aria-expanded={picking} onClick={() => setPicking((p) => !p)}>
+          Add to a shared list…
+        </button>
+        {picking ? <ListPicker eventId={id} back={typeof window === "undefined" ? "/" : window.location.pathname + window.location.search} /> : null}
         <a role="menuitem" href={googleUrl} target="_blank" rel="noopener noreferrer">Add to Google Calendar</a>
         <a role="menuitem" href={`/api/ics/${id}`}>Add to Apple / Outlook calendar</a>
         <a role="menuitem" href={sourceUrl} target="_blank" rel="noopener noreferrer">Open on {sourceName}</a>

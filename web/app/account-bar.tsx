@@ -17,6 +17,7 @@ export function AccountBar({ user, savedCount, back }: { user: User | null; save
     <nav className="account" aria-label="Account">
       <MergeLocalSaves />
       <a href="/saved">Saved{savedCount ? ` (${savedCount})` : ""}</a>
+      <a href="/lists">Lists</a>
       <form method="post" action="/auth/signout">
         <button type="submit" title={user.email ?? undefined}>Sign out</button>
       </form>
