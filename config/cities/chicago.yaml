@@ -5,7 +5,7 @@
 city: chicago
 display_name: Chicago
 timezone: America/Chicago
-window_days: 35          # fetch window; the app shows 30
+window_days: 65          # fetch window; the app shows 60
 state_code: IL
 country_code: US
 

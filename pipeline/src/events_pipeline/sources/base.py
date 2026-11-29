@@ -37,7 +37,7 @@ class Fetcher(ABC):
     def window(self) -> tuple[datetime, datetime]:
         """Today (local midnight) through window_days out, as aware datetimes."""
         start = datetime.now(self.tz).replace(hour=0, minute=0, second=0, microsecond=0)
-        return start, start + timedelta(days=self.city.get("window_days", 35))
+        return start, start + timedelta(days=self.city.get("window_days", 65))
 
     def in_window(self, ev: Event) -> bool:
         start, end = self.window()

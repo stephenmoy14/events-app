@@ -1,4 +1,4 @@
-/* Chicago, next 30 days — the page is an 'L' line: each day is a stop. */
+/* Chicago, for last-minute planners — the page is an 'L' line: each day is a stop. */
 :root {
   --paper: #f5f8fa;
   --surface: #ffffff;
@@ -95,13 +95,22 @@ a { color: inherit; }
   color: var(--muted);
 }
 
-/* The flag's two light-blue stripes. */
-.stripes {
-  height: 22px;
+/* The flag: two light-blue stripes with four red stars between them. */
+.flag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
   margin: 18px 0 14px;
-  background:
-    linear-gradient(var(--line), var(--line)) top / 100% 7px no-repeat,
-    linear-gradient(var(--line), var(--line)) bottom / 100% 7px no-repeat;
+  padding: 10px 0;
+  border-block: 7px solid var(--line);
+}
+.flag-stars { display: inline-flex; gap: 6px; color: var(--star); line-height: 0; }
+.flag-stars svg { width: clamp(20px, 5vw, 28px); height: auto; }
+.flag-count { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+.flag-count strong { font-size: 20px; font-weight: 800; font-stretch: 112%; font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) {
+  .flag-count { margin-left: auto; }
 }
 
 .summary {

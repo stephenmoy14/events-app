@@ -1,4 +1,5 @@
 import { addDays, chicagoDate, chicagoMidnight, isAllDay, TZ } from "@/lib/dates";
+import { Flag } from "./flag";
 import { type DayView, type EventRow, type Filters, getDayView, getNeighborhoods, hrefWith, LoadError, PAGE_SIZE, parseFilters } from "@/lib/events";
 import { RangeCalendar } from "./calendar";
 import { DayPager, DayStrip, dayLabel } from "./day-strip";
@@ -46,9 +47,9 @@ export default async function Page({ searchParams }: Props) {
         <AccountBar user={account.user} savedCount={account.savedIds.size} back={here} />
         <h1>
           <span className="city">Chicago</span>
-          <span className="span">next 30 days</span>
+          <span className="span">for last-minute planners</span>
         </h1>
-        <div className="stripes" aria-hidden="true" />
+        <Flag count={view.allTotal} />
         <p className="summary" aria-live="polite">
           {searching
             ? `${total.toLocaleString("en-US")} ${total === 1 ? "match" : "matches"} for “${filters.q}” ${rangePhrase(filters, days)}`

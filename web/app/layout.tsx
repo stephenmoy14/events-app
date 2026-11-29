@@ -10,8 +10,8 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
-  title: "Chicago, next 30 days",
-  description: "Concerts, shows, library programs, markets and more happening in Chicago over the next month.",
+  title: "Chicago, for last-minute planners",
+  description: "Concerts, shows, library programs, markets and more happening in Chicago over the next two months, refreshed every morning.",
 };
 
 export const viewport: Viewport = {

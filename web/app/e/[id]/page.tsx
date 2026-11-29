@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Flag } from "@/app/flag";
 import Link from "next/link";
 import { getAccount } from "@/lib/account";
 import { googleCalendarUrl } from "@/lib/calendar-links";
@@ -21,13 +22,13 @@ const fullDate = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const [e] = await getEventsByIds([id]).catch(() => []);
-  if (!e) return { title: "Event not found | Chicago, next 30 days" };
+  if (!e) return { title: "Event not found | Chicago, for last-minute planners" };
   const when = `${fullDate.format(new Date(e.start_at))}${isAllDay(e.start_at, e.end_at) ? "" : `, ${formatTime(e.start_at)}`}`;
   const description = [when, e.venue_name, priceText(e)].filter(Boolean).join(" · ");
   return {
-    title: `${e.title} | Chicago, next 30 days`,
+    title: `${e.title} | Chicago, for last-minute planners`,
     description,
-    openGraph: { title: e.title, description, url: `${SITE_URL}/e/${e.id}`, siteName: "Chicago, next 30 days", type: "website" },
+    openGraph: { title: e.title, description, url: `${SITE_URL}/e/${e.id}`, siteName: "Chicago, for last-minute planners", type: "website" },
   };
 }
 
@@ -42,7 +43,7 @@ export default async function EventPage({ params }: Props) {
       <div className="shell narrow">
         <header className="masthead">
           <h1><Link className="city home" href="/">Chicago</Link></h1>
-          <div className="stripes" aria-hidden="true" />
+          <Flag />
         </header>
         <main className="panel">
           <h2>This event has ended</h2>
@@ -65,9 +66,9 @@ export default async function EventPage({ params }: Props) {
         <AccountBar user={account.user} savedCount={account.savedIds.size} back={back} />
         <h1>
           <Link className="city home" href="/">Chicago</Link>
-          <span className="span">next 30 days</span>
+          <span className="span">for last-minute planners</span>
         </h1>
-        <div className="stripes" aria-hidden="true" />
+        <Flag />
       </header>
 
       <main className="panel event-page">

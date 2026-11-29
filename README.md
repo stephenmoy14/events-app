@@ -1,6 +1,6 @@
 # Chicago Events App
 
-What can I do in Chicago in the next 30 days? A daily pipeline pulls events from APIs, venue
+What can I do in Chicago in the next 60 days? A daily pipeline pulls events from APIs, venue
 calendars and city pages, merges duplicates, and hides anything that has already ended.
 
 ## Layout

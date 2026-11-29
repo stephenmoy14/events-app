@@ -1,4 +1,5 @@
 import { getSavedEvents } from "@/lib/account";
+import { Flag } from "@/app/flag";
 import { chicagoDate, chicagoMidnight, TZ } from "@/lib/dates";
 import { dayLabel } from "../day-strip";
 import { EventItem } from "../event-item";
@@ -21,7 +22,7 @@ export default async function Saved() {
             <a className="city home" href="/">Chicago</a>
             <span className="span">saved</span>
           </h1>
-          <div className="stripes" aria-hidden="true" />
+          <Flag />
         </header>
         <main className="line-area">
           <LocalSaved />
@@ -50,7 +51,7 @@ export default async function Saved() {
           <a className="city home" href="/">Chicago</a>
           <span className="span">saved</span>
         </h1>
-        <div className="stripes" aria-hidden="true" />
+        <Flag />
         <p className="summary">
           {events.length ? `${events.length} upcoming saved ${events.length === 1 ? "event" : "events"}` : "No upcoming saved events"}
         </p>

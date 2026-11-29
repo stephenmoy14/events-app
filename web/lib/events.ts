@@ -36,7 +36,7 @@ export type Filters = {
 const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v);
 
 export const PAGE_SIZE = 150;
-export const WINDOW_DAYS = 31; // calendar covers today + 30
+export const WINDOW_DAYS = 61; // calendar covers today + 60 (matches the upcoming_events view)
 const COLUMNS =
   "id,title,start_at,end_at,venue_name,neighborhood,price_min,price_max,is_free,category_group,url,source_name";
 
@@ -107,6 +107,7 @@ export type DayView = {
   events: EventRow[];           // selected day
   total: number;                // selected day
   rangeTotal: number;           // whole range (each event once)
+  allTotal: number;             // everything in the 60-day window, no filters (header count)
   sample: boolean;
   searching: boolean;           // events cover the whole range (a search is on)
 };
@@ -199,7 +200,7 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
 
   const headers = { apikey: cfg.key, "Content-Type": "application/json" };
   // Always fresh: one quick query per view, and a bad moment can't get stuck in a cache.
-  const [eventsRes, countsRes, rangeRes] = await Promise.all([
+  const [eventsRes, countsRes, rangeRes, allRes] = await Promise.all([
     fetch(`${cfg.url}/rest/v1/upcoming_events?${qs}`, { headers: { ...headers, Prefer: "count=exact" }, cache: "no-store" }),
     fetch(`${cfg.url}/rest/v1/rpc/event_day_counts`, {
       method: "POST",
@@ -217,6 +218,7 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
       }),
     }),
     fetch(`${cfg.url}/rest/v1/upcoming_events?${rs}`, { headers: { ...headers, Prefer: "count=exact" }, cache: "no-store" }),
+    fetch(`${cfg.url}/rest/v1/upcoming_events?select=id&limit=1`, { headers: { ...headers, Prefer: "count=exact" }, next: { revalidate: 300 } }),
   ]);
   if (!eventsRes.ok) throw new LoadError(eventsRes.status, await eventsRes.text());
   // Counts are a nice-to-have: without them (e.g. before migration 0008) the page still works.
@@ -229,9 +231,11 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
   for (const r of countRows) counts[r.day] = Number(r.events);
   const rangeTotal = rangeRes.ok ? Number(rangeRes.headers.get("content-range")?.split("/")[1]) : NaN;
   const dayTotal = Number.isFinite(total) ? total : events.length;
+  const allTotal = allRes.ok ? Number(allRes.headers.get("content-range")?.split("/")[1]) : NaN;
   return {
     today, days, day, counts, events, total: dayTotal,
     rangeTotal: Number.isFinite(rangeTotal) ? rangeTotal : dayTotal,
+    allTotal: Number.isFinite(allTotal) ? allTotal : 0,
     sample: false,
     searching,
   };
@@ -297,7 +301,7 @@ function sampleView(f: Filters, now: Date, today: string, days: string[], day: s
     days.some((d) => overlaps(e, d === today ? now.toISOString() : chicagoMidnight(d).toISOString(), chicagoMidnight(addDays(d, 1)).toISOString(), d)),
   ).length;
   const list = f.q ? rows.filter((e) => days.some((d) => overlaps(e, d === today ? now.toISOString() : chicagoMidnight(d).toISOString(), chicagoMidnight(addDays(d, 1)).toISOString(), d))) : events;
-  return { today, days, day, counts, events: list.slice(0, f.limit), total: list.length, rangeTotal, sample: true, searching: !!f.q };
+  return { today, days, day, counts, events: list.slice(0, f.limit), total: list.length, rangeTotal, allTotal: rows.length, sample: true, searching: !!f.q };
 }
 
 

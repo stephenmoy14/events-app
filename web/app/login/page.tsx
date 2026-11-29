@@ -1,4 +1,5 @@
 import { currentUser, safeBack } from "@/lib/supabase";
+import { Flag } from "@/app/flag";
 
 export const dynamic = "force-dynamic";
 
@@ -30,7 +31,7 @@ export default async function Login({ searchParams }: Props) {
           <a className="city home" href="/">Chicago</a>
           <span className="span">sign in</span>
         </h1>
-        <div className="stripes" aria-hidden="true" />
+        <Flag />
       </header>
       <main className="panel">
         {user ? (
