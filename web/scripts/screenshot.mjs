@@ -66,10 +66,11 @@ async function jumpCheck(label, viewport, prep, scroller) {
   for (const sel of ["input[name=hood] >> nth=0", "input[name=cat] >> nth=1", "input[name=price] >> nth=1", "input[name=hood] >> nth=1"]) {
     const box = page.locator(sel);
     if (!(await box.count())) continue;
-    await box.locator("xpath=..").click();
+    const pre = await page.evaluate(scroller);
+    await box.evaluate((el) => el.click()); // a real tap, without scrolling it into view first
     await page.waitForLoadState("networkidle");
-    await page.waitForTimeout(400);
-    steps.push(await page.evaluate(scroller));
+    await page.waitForTimeout(500);
+    steps.push(`${pre}->${await page.evaluate(scroller)}`);
   }
   console.log(`JUMPCHECK ${label}: before=${before} after=${steps.join(",")} url=${page.url().split("?")[1]}`);
   await page.screenshot({ path: `${out}/jump-${label}.jpg`, type: "jpeg", quality: 70 });
