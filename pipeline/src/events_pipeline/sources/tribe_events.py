@@ -5,7 +5,7 @@ Any WordPress site running The Events Calendar exposes:
 Used for Choose Chicago, Lincoln Park Zoo, the Chicago Cultural Alliance, the Chicago History
 Museum and DuSable; add another site by adding a config entry, no new code.
 Per-site options: default_venue (for sites that leave the venue blank), skip_categories
-(e.g. members-only), include_online (default false).
+(e.g. members-only), skip_titles (regexes), include_online (default false).
 Audit (2026-10-26): choosechicago.com robots.txt allows /wp-json/ but asks for a 20s crawl
 delay and disallows the ?ical= export, so use this API and set delay_seconds: 20.
 """
@@ -76,6 +76,8 @@ class TribeEventsFetcher(Fetcher):
             venue = {"venue": d.get("name"), "address": d.get("address"), "geo_lat": d.get("lat"), "geo_lng": d.get("lon")}
         title = raw.get("title") or ""
         cat_names = [c.get("name", "") for c in raw.get("categories") or []]
+        if any(re.search(p, title, re.I) for p in self.cfg.get("skip_titles", [])):
+            return None
         skip = {c.lower() for c in self.cfg.get("skip_categories", [])}
         if skip and any(c.lower() in skip for c in cat_names):
             return None                      # e.g. members-only events

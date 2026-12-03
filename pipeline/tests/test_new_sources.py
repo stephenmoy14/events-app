@@ -97,3 +97,8 @@ def test_tribe_default_venue_skip_categories_and_online():
 
 def test_choose_chicago_keeps_its_old_behavior_for_online():
     assert tribe("choose_chicago").parse(raw("Webinar", venue={"venue": "Virtual"})) is not None
+
+
+def test_tribe_skip_titles():
+    f = tribe("lincoln_park_zoo", skip_titles=["^fall fest$"])
+    assert f.parse(raw("Fall Fest")) is None and f.parse(raw("Fall Festival of Lights")) is not None

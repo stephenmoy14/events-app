@@ -75,6 +75,9 @@ sources:
     base_url: https://www.lpzoo.org
     delay_seconds: 10
     default_venue: {name: Lincoln Park Zoo, address: 2001 N. Clark St., lat: 41.9211, lon: -87.6340}
+    # The feed lists "Fall Fest" every weekend day through January (checked 2026-12-02);
+    # looks stale, so it's skipped. Remove this line if the zoo fixes it.
+    skip_titles: ["^fall fest$"]
 
   # ~30 member cultural centers and museums (DANK Haus, Haitian American Museum, Swedish
   # American Museum, American Writers Museum, Puerto Rican Arts Alliance…)
