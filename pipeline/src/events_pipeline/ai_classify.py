@@ -84,6 +84,10 @@ class Classifier:
 
     def guess(self, texts: list[str]) -> list[tuple[str | None, float, float]]:
         """For each text: (group or None, best score, lead over the runner-up group)."""
+        return [(g if ok else None, s1, lead) for g, s1, lead, ok in self.rank(texts)]
+
+    def rank(self, texts: list[str]) -> list[tuple[str, float, float, bool]]:
+        """For each text: (closest group, score, lead, confident enough to use)."""
         out = []
         for vec in self.model.embed(texts):
             vec = vec / _norm(vec)
@@ -95,7 +99,7 @@ class Classifier:
             ranked = sorted(best.items(), key=lambda kv: kv[1], reverse=True)
             (g1, s1), (_, s2) = ranked[0], ranked[1]
             ok = s1 >= MIN_SCORE and s1 - s2 >= MIN_MARGIN
-            out.append((g1 if ok else None, s1, s1 - s2))
+            out.append((g1, s1, s1 - s2, ok))
         return out
 
 
@@ -111,11 +115,13 @@ def run(conn, dry_run: bool = False) -> tuple[int, int, list[str]]:
     if not rows:
         return 0, 0, []
     clf = Classifier()
-    guesses = clf.guess([event_text(t, v, l) for _, t, v, l in rows])
-    changed, lines = 0, []
-    for (eid, title, venue, _), (group, score, lead) in zip(rows, guesses):
-        verdict = group or "stays Other"
-        if len(lines) < 40:
+    ranked = clf.rank([event_text(t, v, l) for _, t, v, l in rows])
+    changed, lines, shown = 0, [], set()
+    for (eid, title, venue, _), (best, score, lead, ok) in zip(rows, ranked):
+        group = best if ok else None
+        if title not in shown and len(lines) < 60:       # each event once (recurring dates repeat)
+            shown.add(title)
+            verdict = f"**{best}**" if ok else f"stays Other (closest: {best})"
             lines.append(f"| {title[:60]} | {venue[:35]} | {verdict} | {score:.2f} / +{lead:.2f} |")
         if group and not dry_run:
             conn.execute("update events set category_group = %s, category_source = 'ai' where id = %s",
