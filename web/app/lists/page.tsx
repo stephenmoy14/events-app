@@ -9,10 +9,7 @@ export default async function Lists() {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <h1>
-          <a className="city home" href="/">Chicago</a>
-          <span className="span">shared lists</span>
-        </h1>
+        <h1 className="page-title">Shared lists</h1>
         <Flag />
         <p className="summary">Plan with friends: make a list, add events from the ⋯ menu, send the link.</p>
       </header>

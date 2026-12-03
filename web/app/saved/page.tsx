@@ -16,10 +16,7 @@ export default async function Saved() {
     return (
       <div className="shell narrow">
         <header className="masthead">
-          <h1>
-            <a className="city home" href="/">Chicago</a>
-            <span className="span">saved</span>
-          </h1>
+          <h1 className="page-title">Saved</h1>
           <Flag />
         </header>
         <main className="line-area">
@@ -44,10 +41,7 @@ export default async function Saved() {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <h1>
-          <a className="city home" href="/">Chicago</a>
-          <span className="span">saved</span>
-        </h1>
+        <h1 className="page-title">Saved</h1>
         <Flag />
         <p className="summary">
           {events.length ? `${events.length} upcoming saved ${events.length === 1 ? "event" : "events"}` : "No upcoming saved events"}

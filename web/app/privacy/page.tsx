@@ -13,10 +13,7 @@ export default function Privacy() {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <h1>
-          <a className="city home" href="/">Chicago</a>
-          <span className="span">privacy</span>
-        </h1>
+        <h1 className="page-title">Privacy</h1>
         <Flag />
       </header>
       <main className="prose">

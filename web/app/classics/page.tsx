@@ -32,10 +32,7 @@ export default async function ClassicsPage({ searchParams }: Props) {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <h1>
-          <Link className="city home" href="/">Chicago</Link>
-          <span className="span">classics</span>
-        </h1>
+        <h1 className="page-title">Chicago classics</h1>
         <Flag />
         <p className="summary">
           {all.length ? `${all.length} long-standing places worth knowing, whatever’s on this week.` : "Coming soon."}

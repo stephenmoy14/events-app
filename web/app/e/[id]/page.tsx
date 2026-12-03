@@ -41,7 +41,7 @@ export default async function EventPage({ params }: Props) {
     return (
       <div className="shell narrow">
         <header className="masthead">
-          <h1><Link className="city home" href="/">Chicago</Link></h1>
+          <h1 className="page-title">Events</h1>
           <Flag />
         </header>
         <main className="panel">
@@ -62,10 +62,7 @@ export default async function EventPage({ params }: Props) {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <h1>
-          <Link className="city home" href="/">Chicago</Link>
-          <span className="span">for last-minute planners</span>
-        </h1>
+        <h1 className="page-title">Events</h1>
         <Flag />
       </header>
 

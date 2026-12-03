@@ -30,10 +30,7 @@ export default async function Login({ searchParams }: Props) {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <h1>
-          <a className="city home" href="/">Chicago</a>
-          <span className="span">sign in</span>
-        </h1>
+        <h1 className="page-title">Sign in</h1>
         <Flag />
       </header>
       <main className="panel">

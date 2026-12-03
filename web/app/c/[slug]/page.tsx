@@ -36,10 +36,7 @@ export default async function ClassicPage({ params }: Props) {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <h1>
-          <Link className="city home" href="/">Chicago</Link>
-          <span className="span">classics</span>
-        </h1>
+        <h1 className="page-title">Classics</h1>
         <Flag />
         <p className="crumbs"><Link href="/classics">All classics</Link> › <Link href={`/classics?type=${c.type}`}>{CLASSIC_TYPES[c.type]}</Link></p>
         <h2 className="list-title">{c.name}</h2>

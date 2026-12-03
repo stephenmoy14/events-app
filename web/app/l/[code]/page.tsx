@@ -38,10 +38,7 @@ export default async function SharedListPage({ params }: Props) {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <h1>
-          <a className="city home" href="/">Chicago</a>
-          <span className="span">shared list</span>
-        </h1>
+        <h1 className="page-title">Shared list</h1>
         <Flag />
         <h2 className="list-title">{list.name}</h2>
         <p className="summary">
