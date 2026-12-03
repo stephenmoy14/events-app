@@ -748,6 +748,9 @@ classics:
   type: drink
   area: Wrigleyville
   address: 1059 W Addison St
+  lat: 41.946943
+  lon: -87.656634
+  community_area: Lake View
   since: 1953
   why: The big bar across the corner from Wrigley Field, a Cubs fan gathering place for generations.
   tips: [Packed on game days; go early]
@@ -975,6 +978,9 @@ classics:
   tags: [architecture]
   area: Lakeview
   address: 3145 N Sheffield Ave
+  lat: 41.939521
+  lon: -87.653744
+  community_area: Lake View
   since: 1912
   why: A 1912 vaudeville house turned concert hall, with balcony seats and a stage that has hosted touring bands and comedians for decades.
   tips: [Check the age limit for each show, Balcony seats have a great view]
@@ -985,6 +991,9 @@ classics:
   type: music
   area: Lincoln Park
   address: 322 W Armitage Ave
+  lat: 41.918571
+  lon: -87.637438
+  community_area: Lincoln Park
   why: An elegant, curved-booth concert room near Lincoln Park, known for great sound and intimate shows by big names.
   tips: [Many shows are 18+ or 21+; check the listing]
   ages: all
@@ -994,6 +1003,9 @@ classics:
   type: music
   area: Wicker Park
   address: 2011 W North Ave
+  lat: 41.910301
+  lon: -87.678004
+  community_area: West Town
   why: A two-level club at the Wicker Park six corners with a tiny balcony overlooking the stage, a launch pad for indie and hip-hop acts.
   tips: [Some shows are 17+; check the listing]
   ages: all
@@ -1003,6 +1015,9 @@ classics:
   type: music
   area: West Loop
   address: 1375 W Lake St
+  lat: 41.885151
+  lon: -87.661804
+  community_area: Near West Side
   why: A rock club under the Green Line tracks, with a rooftop deck and many all-ages shows.
   tips: [Many shows are all ages, Rooftop deck in summer]
   ages: all
@@ -1013,6 +1028,9 @@ classics:
   tags: [architecture]
   area: Goose Island
   address: 1357 N Elston Ave
+  lat: 41.906736
+  lon: -87.659207
+  community_area: West Town
   why: Concerts inside the old Morton Salt warehouse on the river, under its famous "When it rains it pours" sign. An outdoor stage runs in summer.
   tips: [Outdoor shows in summer, indoor shows the rest of the year]
   ages: all
@@ -1023,6 +1041,9 @@ classics:
   tags: [architecture]
   area: Bridgeport
   address: 3518 S Halsted St
+  lat: 41.830329
+  lon: -87.646598
+  community_area: Bridgeport
   since: 1929
   why: A 1929 Spanish-courtyard movie palace in Bridgeport, restored as a concert hall after decades dark. Its diner next door is back too.
   tips: [The Ramova Grill serves chili like the original]
@@ -1034,6 +1055,9 @@ classics:
   tags: [drink]
   area: Uptown
   address: 4659 N Clark St
+  lat: 41.966957
+  lon: -87.666922
+  community_area: Uptown
   why: A honky-tonk bar with live country bands and a packed dance floor on weekends.
   tips: [Live country on weekends, Cash is handy]
   ages: 21+
@@ -1347,6 +1371,9 @@ classics:
   tags: [experience]
   area: Near West Side
   address: 1901 W Madison St
+  lat: 41.880683
+  lon: -87.674185
+  community_area: Near West Side
   since: 1994
   why: Home of the Bulls and Blackhawks, with the Michael Jordan statue out front. It's the city's biggest indoor stage for games and concerts.
   tips: [Visit the Jordan statue at the east atrium, Green and Pink Lines are a walk away]
@@ -1358,6 +1385,9 @@ classics:
   tags: [experience]
   area: South Loop
   address: 200 E Cermak Rd
+  lat: 41.853699
+  lon: -87.621355
+  community_area: Near South Side
   since: 2017
   why: Home of the Chicago Sky and DePaul basketball, a comfortable arena next to McCormick Place.
   tips: [Sky games are a fun summer night out]
@@ -2194,6 +2224,9 @@ classics:
   type: experience
   area: Lincoln Park
   address: 2540 N Lincoln Ave
+  lat: 41.927933
+  lon: -87.652762
+  community_area: Lincoln Park
   why: A cozy Lincoln Avenue theater known for long-running hit plays, comedy and family shows.
   tips: [Family matinees some weekends]
   ages: all
@@ -2203,6 +2236,9 @@ classics:
   type: experience
   area: Uptown
   address: 4450 N Clark St
+  lat: 41.96315
+  lon: -87.666676
+  community_area: Uptown
   since: 1976
   why: A theater company founded by Jackie Taylor that tells stories of Black music legends through original musicals.
   tips: [Shows are musical biographies; great for music fans]
@@ -2213,6 +2249,9 @@ classics:
   type: experience
   area: Wicker Park
   address: 1331 N Milwaukee Ave
+  lat: 41.906119
+  lon: -87.670556
+  community_area: West Town
   why: A multi-stage theater and comedy space in an old Polish hall on Milwaukee Avenue, with a bar and several shows every night.
   tips: [Several shows a night; check the calendar]
   ages: all
@@ -2223,6 +2262,9 @@ classics:
   tags: [architecture]
   area: Jefferson Park
   address: 5216 W Lawrence Ave
+  lat: 41.96824
+  lon: -87.758522
+  community_area: Jefferson Park
   since: 1930
   why: The former Gateway Theatre, a 1930 movie palace with a tower modeled on Warsaw's Royal Castle. It's now the heart of Polish culture in Chicago and hosts Taste of Polonia each Labor Day.
   tips: [Taste of Polonia festival on Labor Day weekend]
