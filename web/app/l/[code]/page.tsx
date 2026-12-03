@@ -4,7 +4,6 @@ import { Flag } from "@/app/flag";
 import { getAccount } from "@/lib/account";
 import { chicagoDate, chicagoMidnight, TZ } from "@/lib/dates";
 import { getSharedList } from "@/lib/lists";
-import { AccountBar } from "../../account-bar";
 import { dayLabel } from "../../day-strip";
 import { EventItem } from "../../event-item";
 import { ShareLink } from "../../share-link";
@@ -39,7 +38,6 @@ export default async function SharedListPage({ params }: Props) {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <AccountBar user={account.user} savedCount={account.savedIds.size} back={here} />
         <h1>
           <a className="city home" href="/">Chicago</a>
           <span className="span">shared list</span>

@@ -7,7 +7,6 @@ import { category, SOURCE_NAMES } from "@/lib/categories";
 import { chicagoDate, chicagoMidnight, formatTime, isAllDay, TZ } from "@/lib/dates";
 import { getEventsByIds } from "@/lib/events";
 import { SITE_URL } from "@/lib/site";
-import { AccountBar } from "../../account-bar";
 import { SaveNudge } from "../../account-extras";
 import { priceText } from "../../event-item";
 import { SaveStar } from "../../save-star";
@@ -63,7 +62,6 @@ export default async function EventPage({ params }: Props) {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <AccountBar user={account.user} savedCount={account.savedIds.size} back={back} />
         <h1>
           <Link className="city home" href="/">Chicago</Link>
           <span className="span">for last-minute planners</span>

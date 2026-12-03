@@ -8,6 +8,7 @@ mkdirSync(out, { recursive: true });
 
 const desktop = { width: 1280, height: 1000 };
 const phone = { width: 390, height: 844 };
+const laptop = { width: 1000, height: 760 };
 // [name, viewport, path, fullPage, before-screenshot action]
 const openSheet = async (p) => { await p.click(".sheet-toggle"); await p.waitForTimeout(150); };
 const shots = [
@@ -33,6 +34,8 @@ const shots = [
   ["mobile-list-picker", phone, "/?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.click("text=Add to a shared list"); await p.waitForTimeout(600); }],
   ["mobile-lists", phone, "/lists", false],
   ["mobile-classics", phone, "/classics", false],
+  ["laptop-home", laptop, "/?when=week", false],
+  ["laptop-classics", laptop, "/classics", false],
   ["mobile-classic-page", phone, "/c/green-mill", false],
   ["desktop-home-spotlight", desktop, "/?when=week", false],
   // dark-* run with the device set to dark mode

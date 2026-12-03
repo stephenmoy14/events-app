@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Flag } from "@/app/flag";
-import { getAccount } from "@/lib/account";
 import { CLASSIC_TYPES, getClassics, goodNow, isClassicType } from "@/lib/classics";
-import { AccountBar } from "../account-bar";
 import { ClassicCard } from "../classic-card";
 
 export const revalidate = 600;
@@ -19,7 +17,7 @@ export default async function ClassicsPage({ searchParams }: Props) {
   const type = isClassicType(sp.type) ? sp.type : undefined;
   const allAges = sp.ages === "all";
   const now = sp.now === "1";
-  const [all, account] = await Promise.all([getClassics(), getAccount()]);
+  const all = await getClassics();
   const shown = all
     .filter((c) => (!type || c.type === type || c.tags.includes(type)) && (!allAges || c.ages === "all") && (!now || goodNow(c)))
     .sort((a, b) => Number(goodNow(b)) - Number(goodNow(a)) || a.name.localeCompare(b.name));
@@ -34,7 +32,6 @@ export default async function ClassicsPage({ searchParams }: Props) {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <AccountBar user={account.user} savedCount={account.savedIds.size} back="/classics" />
         <h1>
           <Link className="city home" href="/">Chicago</Link>
           <span className="span">classics</span>

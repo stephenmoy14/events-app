@@ -2,14 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flag } from "@/app/flag";
-import { getAccount } from "@/lib/account";
 import {
   type Classic, CLASSIC_TYPES, directionsUrl, eventsAt, getClassic, getClassics, goodNow, hoursUrl, milesText,
   nearby, seasonText,
 } from "@/lib/classics";
 import { chicagoDate, formatTime, isAllDay, TZ } from "@/lib/dates";
 import { SITE_URL } from "@/lib/site";
-import { AccountBar } from "../../account-bar";
 import { ClassicCard } from "../../classic-card";
 
 export const revalidate = 600;
@@ -27,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ClassicPage({ params }: Props) {
   const { slug } = await params;
-  const [c, all, account] = await Promise.all([getClassic(slug), getClassics(), getAccount()]);
+  const [c, all] = await Promise.all([getClassic(slug), getClassics()]);
   if (!c) notFound();
   const events = await eventsAt(c);
   const near = nearby<Classic>(all.filter((x) => x.slug !== c.slug && goodNow(x)), c, (x) => x, 3);
@@ -38,7 +36,6 @@ export default async function ClassicPage({ params }: Props) {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <AccountBar user={account.user} savedCount={account.savedIds.size} back={here} />
         <h1>
           <Link className="city home" href="/">Chicago</Link>
           <span className="span">classics</span>

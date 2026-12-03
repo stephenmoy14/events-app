@@ -1,17 +1,14 @@
 import { Flag } from "@/app/flag";
-import { getAccount } from "@/lib/account";
 import { getMyLists } from "@/lib/lists";
-import { AccountBar } from "../account-bar";
 import { ShareLink } from "../share-link";
 
 export const dynamic = "force-dynamic";
 
 export default async function Lists() {
-  const [{ signedIn, ready, lists }, account] = await Promise.all([getMyLists(), getAccount()]);
+  const { signedIn, ready, lists } = await getMyLists();
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <AccountBar user={account.user} savedCount={account.savedIds.size} back="/lists" />
         <h1>
           <a className="city home" href="/">Chicago</a>
           <span className="span">shared lists</span>

@@ -3,7 +3,6 @@ import { Flag } from "@/app/flag";
 import { chicagoDate, chicagoMidnight, TZ } from "@/lib/dates";
 import { dayLabel } from "../day-strip";
 import { EventItem } from "../event-item";
-import { AccountBar } from "../account-bar";
 import { LocalSaved } from "./local-saved";
 
 export const dynamic = "force-dynamic";
@@ -17,7 +16,6 @@ export default async function Saved() {
     return (
       <div className="shell narrow">
         <header className="masthead">
-          <AccountBar user={null} savedCount={0} back="/saved" />
           <h1>
             <a className="city home" href="/">Chicago</a>
             <span className="span">saved</span>
@@ -46,7 +44,6 @@ export default async function Saved() {
   return (
     <div className="shell narrow">
       <header className="masthead">
-        <AccountBar user={user} savedCount={savedCount} back="/saved" />
         <h1>
           <a className="city home" href="/">Chicago</a>
           <span className="span">saved</span>

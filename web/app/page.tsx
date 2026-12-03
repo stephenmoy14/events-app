@@ -6,7 +6,6 @@ import { DayPager, DayStrip, dayLabel } from "./day-strip";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { type Account, filtersQuery, getAccount } from "@/lib/account";
-import { AccountBar } from "./account-bar";
 import { Spotlight } from "./spotlight";
 import { getClassics, spotlight } from "@/lib/classics";
 import { SaveNudge } from "./account-extras";
@@ -47,7 +46,6 @@ export default async function Page({ searchParams }: Props) {
   return (
     <div className="shell">
       <header className="masthead">
-        <AccountBar user={account.user} savedCount={account.savedIds.size} back={here} />
         <h1>
           <span className="city">Chicago</span>
           <span className="span">for last-minute planners</span>
