@@ -69,7 +69,8 @@ def main() -> int:
         # Same name words as a classic, and either no coordinates or within ~1 km (venue
         # coordinates from ticket sites can be a block or two off).
         near_known = any(
-            len(w & kw) >= min(2, len(kw)) and (lat is None or (abs(lat - klat) < 0.009 and abs(lon - klon) < 0.012))
+            (kw and kw <= w)               # the venue name contains the classic's whole name
+            or (len(w & kw) >= min(2, len(kw)) and (lat is None or (abs(lat - klat) < 0.009 and abs(lon - klon) < 0.012)))
             for kw, klat, klon in known
         )
         if near_known:
