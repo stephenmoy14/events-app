@@ -17,7 +17,8 @@
 #   website   official site, when known
 #   ages      all | 21+
 #   months    for seasonal places: months it's open or at its best (1–12)
-#   lat, lon  only when the address can't be found on the map (trails, suburbs)
+#   lat, lon  map position (from OpenStreetMap, some placed by hand)
+#   community_area  the city's official area, matching the site's neighborhood filter (city only)
 #
 # Content rule: family-friendly writing; no adult entertainment; bars and 21+ clubs are fine
 # but tagged 21+. The daily spotlight only picks "all" places.
@@ -31,6 +32,9 @@ classics:
   type: eat
   area: West Loop
   address: 565 W Jackson Blvd
+  lat: 41.877824
+  lon: -87.642136
+  community_area: Near West Side
   since: 1923
   why: A diner at the start of Route 66 that has been serving double-yolk eggs and fluffy omelets for a century. Regulars and road-trippers share the counter.
   tips: [Free donut holes while you wait in line, Breakfast and lunch only]
@@ -42,6 +46,9 @@ classics:
   type: eat
   area: Little Italy
   address: 1079 W Taylor St
+  lat: 41.869317
+  lon: -87.654002
+  community_area: Near West Side
   since: 1938
   why: One of the shops that made the Italian beef sandwich a Chicago signature. The Taylor Street original still serves it at a stand-up counter.
   tips: [Order it "dipped" with hot giardiniera, Eat it leaning over the counter like everyone else]
@@ -52,6 +59,9 @@ classics:
   type: eat
   area: River North
   address: 666 N Orleans St
+  lat: 41.894423
+  lon: -87.637373
+  community_area: Near North Side
   since: 1979
   why: A no-frills Italian beef stand that became famous far beyond Chicago as the inspiration for TV's The Bear.
   tips: [Cash and card, Small dining room; go off-peak]
@@ -62,6 +72,9 @@ classics:
   type: eat
   area: Lincoln Park
   address: 2207 N Clybourn Ave
+  lat: 41.921916
+  lon: -87.664386
+  community_area: Lincoln Park
   why: Known for its pan pizza with a ring of caramelized, nearly burnt cheese around the crust, a style people line up for.
   tips: [Expect a wait on weekends, Order the caramelized crust well done if you like it crispy]
   website: https://pequodspizza.com
@@ -72,6 +85,9 @@ classics:
   type: eat
   area: River North
   address: 29 E Ohio St
+  lat: 41.892292
+  lon: -87.626907
+  community_area: Near North Side
   since: 1943
   why: Widely credited as the birthplace of Chicago deep-dish pizza. The original basement dining room is still serving it.
   tips: [Deep dish takes about 45 minutes; order early, Sister restaurant Pizzeria Due is a block away]
@@ -82,6 +98,9 @@ classics:
   type: eat
   area: Norwood Park
   address: 6363 N Milwaukee Ave
+  lat: 41.996782
+  lon: -87.787038
+  community_area: Norwood Park
   since: 1948
   why: A family-run drive-in with carhop service and two giant hot dog statues on the roof. The Superdawg comes in a little box with pickled green tomato.
   tips: [Eat in your car with tray service, Try the Whoopskidawg]
@@ -93,6 +112,9 @@ classics:
   type: eat
   area: Logan Square
   address: 1960 N Western Ave
+  lat: 41.91737
+  lon: -87.687633
+  community_area: Logan Square
   since: 1921
   why: An old-fashioned ice cream parlor with handmade candies and sundaes served in giant clamshell dishes, still in the same family.
   tips: [Sundaes are big enough to share, Cash is handy]
@@ -103,6 +125,9 @@ classics:
   type: eat
   area: South Loop
   address: 1141 S Jefferson St
+  lat: 41.867915
+  lon: -87.641925
+  community_area: Near West Side
   since: 1942
   why: A cafeteria-style Jewish deli where politicians, cops and families have shared tables for generations. The corned beef is piled high.
   tips: [Grab a tray and order at the line, Potato pancakes on the side]
@@ -114,6 +139,9 @@ classics:
   type: eat
   area: Hyde Park
   address: 1518 E 53rd St
+  lat: 41.799684
+  lon: -87.588329
+  community_area: Hyde Park
   since: 1921
   why: A "see your food" cafeteria where you point at what you want. A Hyde Park institution where students, neighbors and professors eat side by side.
   tips: [Cash only, Breakfast all day]
@@ -124,6 +152,9 @@ classics:
   type: eat
   area: East Side
   address: 3259 E 95th St
+  lat: 41.722665
+  lon: -87.544021
+  community_area: South Deering
   since: 1948
   why: A tiny shack by the 95th Street bridge that smokes fish and shrimp over wood. It won a James Beard "America's Classics" award.
   tips: [Takeout only; eat by the river, Smoked shrimp and fried perch are favorites]
@@ -134,6 +165,9 @@ classics:
   type: eat
   area: Streeterville
   address: 430 N Michigan Ave
+  lat: 41.890253
+  lon: -87.624789
+  community_area: Near North Side
   since: 1934
   why: A grill on lower Michigan Avenue made famous by newspaper reporters and a classic comedy sketch. Order a "cheezborger" and chips.
   tips: [It's on the lower level below Michigan Ave, Double cheeseburger is the order]
@@ -145,6 +179,9 @@ classics:
   type: eat
   area: Loop
   address: 17 W Adams St
+  lat: 41.879323
+  lon: -87.628484
+  community_area: Loop
   since: 1898
   why: A German restaurant with a dark-wood bar that has fed downtown Chicago since 1898. Its root beer and schnitzel are traditions.
   tips: [Try the house root beer, Bar side is first come first served]
@@ -156,6 +193,9 @@ classics:
   type: eat
   area: Old Town
   address: 1655 N Sedgwick St
+  lat: 41.912722
+  lon: -87.638378
+  community_area: Lincoln Park
   since: 1932
   why: A neighborhood tavern-restaurant known for fall-off-the-bone ribs, tucked on a quiet Old Town corner.
   tips: [No reservations; expect a wait, Ribs come with zesty or mild sauce]
@@ -167,6 +207,9 @@ classics:
   type: eat
   area: River North
   address: 500 N Franklin St
+  lat: 41.890913
+  lon: -87.635805
+  community_area: Near North Side
   since: 1941
   why: An old-school Chicago steakhouse under the L tracks, family-owned since 1941.
   tips: [Try the chicken Vesuvio, Reservations recommended]
@@ -178,6 +221,9 @@ classics:
   type: eat
   area: Lakeview
   address: 3042 N Broadway
+  lat: 41.943792
+  lon: -87.644964
+  community_area: Lake View
   since: 1945
   why: A Swedish breakfast spot best known for its warm, gooey cinnamon rolls. After 81 years on Belmont Avenue it moved down the street in 2026.
   tips: [Cinnamon rolls come as a side with most breakfasts, Swedish pancakes with lingonberries]
@@ -201,6 +247,8 @@ classics:
   type: eat
   area: River Grove (suburb)
   address: 2720 N River Rd, River Grove, IL
+  lat: 41.929986
+  lon: -87.846716
   since: 1946
   why: A stand-up hot dog stand with a short menu and a long line. The dog comes "depression style" with fries piled on top.
   tips: [No ketchup, Cash only, Eat at the counter]
@@ -211,6 +259,9 @@ classics:
   type: eat
   area: Greater Grand Crossing
   address: 311 E 75th St
+  lat: 41.758231
+  lon: -87.617636
+  community_area: Greater Grand Crossing
   since: 1954
   why: A South Side barbecue landmark with an aquarium-style glass smoker. It's known for rib tips and hot links.
   tips: [Takeout only, Rib tip and hot link combo]
@@ -221,6 +272,9 @@ classics:
   type: eat
   area: Woodlawn
   address: 6257 S Cottage Grove Ave
+  lat: 41.78061
+  lon: -87.605673
+  community_area: Woodlawn
   since: 1892
   why: Often called Chicago's oldest restaurant, serving comfort food and breakfast in Woodlawn for well over a century.
   tips: [Breakfast plates are big, Friendly counter service]
@@ -231,6 +285,9 @@ classics:
   type: eat
   area: Beverly
   address: 9233 S Western Ave
+  lat: 41.725495
+  lon: -87.681948
+  community_area: Beverly
   since: 1926
   why: A pink shop serving a five-flavor slab of ice cream (chocolate, strawberry, Palmer House, pistachio and orange sherbet) on one cone.
   tips: [Best on a warm evening, Ask for it in a cup if it's hot out]
@@ -241,6 +298,9 @@ classics:
   type: eat
   area: Near West Side
   address: 1250 S Union Ave
+  lat: 41.865699
+  lon: -87.645228
+  community_area: Near West Side
   since: 1939
   why: The stand that made the Maxwell Street Polish, a grilled sausage with onions and mustard, open around the clock.
   tips: [Open 24 hours, Fries come with every sandwich]
@@ -251,6 +311,9 @@ classics:
   type: eat
   area: Little Village
   address: 4254 W 31st St
+  lat: 41.836999
+  lon: -87.731113
+  community_area: South Lawndale
   since: 1947
   why: The original location of a family pizzeria that began in a Little Village tavern. Its thin, buttery crust became a city favorite.
   tips: [Thin crust cut in squares, the Chicago tavern way]
@@ -261,6 +324,9 @@ classics:
   type: eat
   area: Pilsen
   address: 1725 W 18th St
+  lat: 41.857596
+  lon: -87.669696
+  community_area: Lower West Side
   since: 1975
   why: A Pilsen counter that sells carnitas by the pound, the Michoacán way. It's a James Beard "America's Classics" winner.
   tips: [Order by the pound with tortillas and salsa, Weekends are busiest]
@@ -271,6 +337,9 @@ classics:
   type: eat
   area: Chinatown
   address: 2242 S Wentworth Ave
+  lat: 41.851372
+  lon: -87.631855
+  community_area: Armour Square
   since: 1986
   why: Chinatown's longtime bakery for barbecue pork buns, egg tarts and mooncakes.
   tips: [Cash is easiest, Egg tarts sell out]
@@ -281,6 +350,9 @@ classics:
   type: eat
   area: Greektown
   address: 200 S Halsted St
+  lat: 41.878985
+  lon: -87.647509
+  community_area: Near West Side
   since: 1971
   why: A Greektown anchor where servers shout "Opa!" as they set flaming saganaki cheese alight at your table.
   tips: [Order the saganaki, Family-style platters are good for groups]
@@ -292,6 +364,9 @@ classics:
   type: eat
   area: Lincoln Park
   address: 807 W Webster Ave
+  lat: 41.921694
+  lon: -87.649093
+  community_area: Lincoln Park
   since: 1972
   why: A small Greek spot famous for its lemon-and-oregano chicken and the Greek fries soaked in its juices.
   tips: [Get the Greek chicken with Greek fries]
@@ -302,6 +377,9 @@ classics:
   type: eat
   area: Lincoln Park
   address: 2121 N Clark St
+  lat: 41.920803
+  lon: -87.637319
+  community_area: Lincoln Park
   since: 1972
   why: Home of the "pizza pot pie," baked in a bowl and flipped at your table, in a cozy garden-level dining room.
   tips: [Expect a wait, Cash is handy]
@@ -312,6 +390,9 @@ classics:
   type: eat
   area: Garfield Ridge
   address: 7055 W Archer Ave
+  lat: 41.791674
+  lon: -87.798635
+  community_area: Garfield Ridge
   since: 1930
   why: A family bakery on the Southwest Side known for coffee cakes, paczki and decorated cakes for every family occasion.
   tips: [Paczki Day lines start early]
@@ -322,6 +403,9 @@ classics:
   type: eat
   area: Bridgeport
   address: 252 W 26th St
+  lat: 41.845602
+  lon: -87.633943
+  community_area: Armour Square
   since: 1946
   why: A Bridgeport favorite for the breaded steak sandwich, smothered in red sauce and cheese.
   tips: [The breaded steak is enormous; share or save half]
@@ -332,6 +416,9 @@ classics:
   type: eat
   area: Little Italy
   address: 1073 W Vernon Park Pl
+  lat: 41.872833
+  lon: -87.654064
+  community_area: Near West Side
   since: 1930
   why: A family-run Italian restaurant on a side street off Taylor, with handwritten menus and red-sauce classics.
   tips: [Cash only, Lemon chicken is a favorite]
@@ -342,6 +429,9 @@ classics:
   type: eat
   area: South Loop
   address: 1159 S Canal St
+  lat: 41.867524
+  lon: -87.63897
+  community_area: Near West Side
   since: 1939
   why: A 24-hour diner that has served cab drivers, night owls and families for decades.
   tips: [Open 24 hours, Breakfast anytime]
@@ -352,6 +442,9 @@ classics:
   type: eat
   area: Magnificent Mile
   address: 625 N Michigan Ave
+  lat: 41.893212
+  lon: -87.623633
+  community_area: Near North Side
   since: 1949
   why: Caramel corn and cheddar popcorn mixed together, known as the Chicago Mix. It's the smell of downtown.
   tips: [Order the Chicago Mix, Lines are shorter on weekday mornings]
@@ -363,6 +456,9 @@ classics:
   type: eat
   area: Dunning
   address: 6701 W Forest Preserve Dr
+  lat: 41.958771
+  lon: -87.794603
+  community_area: Dunning
   since: 1980
   why: The bakery behind Chicago's signature cheesecake, served at presidential inaugurations, with a café and factory tours.
   tips: [Check for tour times, Slices of the day at the café]
@@ -374,6 +470,9 @@ classics:
   type: eat
   area: Gold Coast
   address: 1028 N Rush St
+  lat: 41.901356
+  lon: -87.628078
+  community_area: Near North Side
   since: 1989
   why: A buzzing Rush Street steakhouse with huge portions and a famous carrot cake.
   tips: [Reserve ahead, One slice of cake feeds a table]
@@ -384,18 +483,11 @@ classics:
   type: eat
   area: Ashburn
   address: 8433 S Pulaski Rd
+  lat: 41.739289
+  lon: -87.721282
+  community_area: Ashburn
   why: The classic South Side tavern-style pizzeria, with cracker-thin crust cut in squares and a wood-paneled room.
   tips: [Cash only, Sausage pizza is the standard]
-  ages: all
-
-- slug: maries-pizza
-  name: Marie's Pizza & Liquors
-  type: eat
-  area: Albany Park
-  address: 4127 W Lawrence Ave
-  since: 1940
-  why: A retro pizzeria and lounge with tavern-style thin crust and a room that feels unchanged in decades.
-  tips: [Thin crust, Holiday lights stay up year-round]
   ages: all
 
 - slug: frontera-grill
@@ -403,6 +495,9 @@ classics:
   type: eat
   area: River North
   address: 445 N Clark St
+  lat: 41.890537
+  lon: -87.630921
+  community_area: Near North Side
   since: 1987
   why: Rick Bayless's restaurant brought regional Mexican cooking to national attention. It's still a lively, colorful dining room.
   tips: [Reservations go fast; the bar takes walk-ins]
@@ -414,6 +509,9 @@ classics:
   type: eat
   area: Little Italy
   address: 1068 W Taylor St
+  lat: 41.869575
+  lon: -87.653726
+  community_area: Near West Side
   since: 1954
   why: A summer-only stand on Taylor Street scooping Italian ice with chunks of real fruit. When the line forms, summer has started.
   tips: [Cash only, Lemon is the classic]
@@ -425,6 +523,9 @@ classics:
   type: eat
   area: Roseland
   address: 11248 S Michigan Ave
+  lat: 41.689317
+  lon: -87.621316
+  community_area: Roseland
   since: 1972
   why: A South Side shop known for giant apple fritters and donuts made the same way for decades.
   tips: [Go early; favorites sell out, Cash is handy]
@@ -435,6 +536,9 @@ classics:
   type: eat
   area: Humboldt Park
   address: 3216 W North Ave
+  lat: 41.910285
+  lon: -87.707527
+  community_area: Humboldt Park
   since: 1911
   why: One of the city's oldest family-run bakeries, making cakes, cookies and pastries on North Avenue for over a century.
   tips: [Butter cookies and decorated cakes]
@@ -445,6 +549,9 @@ classics:
   type: eat
   area: Humboldt Park
   address: 4000 W Grand Ave
+  lat: 41.906433
+  lon: -87.726589
+  community_area: Humboldt Park
   since: 1954
   why: A West Side hot dog stand with hand-cut fries piled on the dog. Ketchup is famously not offered.
   tips: [Cash only, Fries come piled on top]
@@ -457,6 +564,9 @@ classics:
   type: drink
   area: Old Town
   address: 219 W North Ave
+  lat: 41.910989
+  lon: -87.635527
+  community_area: Near North Side
   since: 1958
   why: A cozy, slightly worn neighborhood bar across from Second City, long a hangout for actors, writers and night owls.
   tips: [Cash is handy]
@@ -467,6 +577,9 @@ classics:
   type: drink
   area: Andersonville
   address: 5210 N Clark St
+  lat: 41.976596
+  lon: -87.668561
+  community_area: Edgewater
   since: 1934
   why: A Swedish-heritage tavern under a neon herring sign. In winter it pours warm glögg.
   tips: [Glögg season is November through January]
@@ -477,6 +590,9 @@ classics:
   type: drink
   area: Ukrainian Village
   address: 1150 N Damen Ave
+  lat: 41.902822
+  lon: -87.677401
+  community_area: West Town
   since: 1936
   why: A long-running neighborhood bar with a curved booth room and a photo booth, a fixture of the city's art and music scene.
   tips: [Cash only, Bring cash for the photo booth too]
@@ -487,6 +603,9 @@ classics:
   type: drink
   area: Bucktown
   address: 1949 N Hoyne Ave
+  lat: 41.917591
+  lon: -87.679816
+  community_area: Logan Square
   since: 1992
   why: A "travelers' tavern" with maps on the walls and a deep beer list, one of the city's early craft beer bars.
   tips: [Coffee in the morning, beer later]
@@ -497,6 +616,9 @@ classics:
   type: drink
   area: Andersonville
   address: 5148 N Clark St
+  lat: 41.975819
+  lon: -87.668554
+  community_area: Uptown
   since: 1992
   why: A Belgian-style bar and restaurant credited with helping start Chicago's craft beer culture. It's famous for mussels and frites.
   tips: [Moules-frites, Upstairs dining room is quieter]
@@ -507,6 +629,9 @@ classics:
   type: drink
   area: Lincoln Park
   address: 2771 N Lincoln Ave
+  lat: 41.932279
+  lon: -87.658077
+  community_area: Lincoln Park
   since: 1993
   why: A punk-rock bar with a legendary whiskey list and DJs spinning records.
   tips: [Ask the bartender for a whiskey recommendation]
@@ -517,6 +642,9 @@ classics:
   type: drink
   area: Wrigleyville
   address: 3655 N Sheffield Ave
+  lat: 41.948906
+  lon: -87.654024
+  community_area: Lake View
   why: The bar right across from Wrigley Field's bleacher gate, a pre- and post-game tradition for Cubs fans.
   tips: [Packed on game days; go early]
   ages: 21+
@@ -526,6 +654,9 @@ classics:
   type: drink
   area: West Town
   address: 770 N Milwaukee Ave
+  lat: 41.895711
+  lon: -87.654849
+  community_area: West Town
   since: 1946
   why: A bar so narrow you can touch both walls, famous for its gimlets and its tiny size.
   tips: [Order a gimlet, Go early; it fills up fast]
@@ -537,6 +668,9 @@ classics:
   tags: [eat]
   area: North Center
   address: 2119 W Irving Park Rd
+  lat: 41.953919
+  lon: -87.681995
+  community_area: North Center
   since: 1971
   why: A German tavern and restaurant with steins on the walls and hearty plates of schnitzel and sauerbraten.
   tips: [Big portions, German beer on tap]
@@ -548,6 +682,9 @@ classics:
   tags: [eat]
   area: North Center
   address: 2034 W Irving Park Rd
+  lat: 41.954361
+  lon: -87.680198
+  community_area: North Center
   since: 1965
   why: A German beer hall with a leafy beer garden out back, pouring imports and serving brats and pretzels.
   tips: [Beer garden is the place in summer]
@@ -559,6 +696,9 @@ classics:
   tags: [see]
   area: Streeterville
   address: 875 N Michigan Ave
+  lat: 41.898881
+  lon: -87.623096
+  community_area: Near North Side
   why: A lounge on the 96th floor of the former John Hancock Center with sweeping views. Many visitors trade the observation deck ticket for a drink here.
   tips: [Go at sunset, Check the age policy before bringing kids]
   ages: 21+
@@ -568,6 +708,9 @@ classics:
   type: drink
   area: River North
   address: 601 N State St
+  lat: 41.892586
+  lon: -87.627935
+  community_area: Near North Side
   since: 1982
   why: A sparkling-wine bar with a downstairs jazz-age lounge, known for a long list of bubbles by the glass.
   tips: [Downstairs is cozier]
@@ -578,6 +721,9 @@ classics:
   type: drink
   area: River North
   address: 678 N Orleans St
+  lat: 41.894615
+  lon: -87.637402
+  community_area: Near North Side
   since: 1921
   why: A tavern in an 1870s wood-frame building that survived the post-fire building rules, with a slanted floor and walls full of memorabilia.
   tips: [Basement speakeasy-style bar on some nights]
@@ -589,6 +735,9 @@ classics:
   tags: [music]
   area: Wicker Park
   address: 1800 W Division St
+  lat: 41.903502
+  lon: -87.672558
+  community_area: West Town
   since: 1954
   why: A tiny family-run bar with live music most nights, a survivor from when Division Street was a row of Polish taverns.
   tips: [Small cover some nights, Patio in summer]
@@ -601,6 +750,9 @@ classics:
   type: music
   area: Uptown
   address: 4802 N Broadway
+  lat: 41.969183
+  lon: -87.659891
+  community_area: Uptown
   since: 1907
   why: A jazz club with plush booths and a long bar that has hosted live jazz nightly for decades. The Sunday poetry slam started here.
   tips: [Cash cover, Get there early on weekends for a seat, Sunday night Uptown Poetry Slam]
@@ -612,6 +764,9 @@ classics:
   type: music
   area: Lincoln Park
   address: 2548 N Halsted St
+  lat: 41.928708
+  lon: -87.649215
+  community_area: Lincoln Park
   since: 1968
   why: Two stages of Chicago blues that trade off all night, so the music never stops.
   tips: [Music runs late, Two rooms; wander between them]
@@ -623,6 +778,9 @@ classics:
   type: music
   area: South Loop
   address: 700 S Wabash Ave
+  lat: 41.872962
+  lon: -87.626464
+  community_area: Loop
   since: 1989
   why: The blues club owned by the guitar legend himself, with live blues nightly and Southern food. Buddy Guy plays a January residency.
   tips: [January residency sells out fast, Food is served]
@@ -634,6 +792,9 @@ classics:
   type: music
   area: River North
   address: 11 E Hubbard St
+  lat: 41.889935
+  lon: -87.627363
+  community_area: Near North Side
   since: 1977
   why: A comfortable downtown jazz room with sets from early evening to late night, and dinner while you listen.
   tips: [Early sets are good before dinner downtown]
@@ -645,6 +806,9 @@ classics:
   type: music
   area: South Loop
   address: 806 S Plymouth Ct
+  lat: 41.871753
+  lon: -87.628794
+  community_area: Loop
   since: 1947
   why: One of the country's oldest jazz clubs, bringing touring and local jazz greats to an intimate room in Dearborn Station.
   tips: [Sunday matinee is family-friendly, Reserve for big names]
@@ -656,6 +820,9 @@ classics:
   type: music
   area: Wrigleyville
   address: 3730 N Clark St
+  lat: 41.949842
+  lon: -87.658945
+  community_area: Lake View
   since: 1982
   why: A rock club in a 1920s building where countless bands played early Chicago shows on their way up.
   tips: [Many shows are all ages; check the listing]
@@ -667,6 +834,9 @@ classics:
   type: music
   area: Ukrainian Village
   address: 1035 N Western Ave
+  lat: 41.900481
+  lon: -87.686653
+  community_area: West Town
   since: 1992
   why: A beloved indie and experimental music club, small enough that every show feels close-up.
   tips: [Free shows some Mondays]
@@ -678,6 +848,9 @@ classics:
   type: music
   area: Bucktown
   address: 1354 W Wabansia Ave
+  lat: 41.913925
+  lon: -87.662637
+  community_area: West Town
   why: A tiny old house on an industrial block that became a home for alt-country, folk, talk shows and community nights.
   tips: [Check the calendar; every night is different]
   website: https://www.hideoutchicago.com
@@ -689,6 +862,9 @@ classics:
   tags: [experience]
   area: Lincoln Square
   address: 4544 N Lincoln Ave
+  lat: 41.964161
+  lon: -87.685979
+  community_area: Lincoln Square
   since: 1957
   why: A music school and concert hall for folk and world music, with concerts, sing-alongs and drop-in classes for all ages.
   tips: [Wiggleworms classes for little kids, Concerts in a warm listening room]
@@ -701,6 +877,9 @@ classics:
   tags: [architecture]
   area: Loop
   address: 220 S Michigan Ave
+  lat: 41.878984
+  lon: -87.625093
+  community_area: Loop
   since: 1904
   why: Home of one of the world's great orchestras, in Orchestra Hall on Michigan Avenue.
   tips: [Gallery seats are affordable, Look for open rehearsals and student tickets]
@@ -713,6 +892,9 @@ classics:
   tags: [architecture]
   area: Loop
   address: 20 N Wacker Dr
+  lat: 41.882711
+  lon: -87.637472
+  community_area: Loop
   since: 1954
   why: World-class opera in the grand Civic Opera House, an Art Deco building on the river from 1929.
   tips: [Projected English titles above the stage]
@@ -724,6 +906,9 @@ classics:
   type: music
   area: Logan Square
   address: 3420 W Armitage Ave
+  lat: 41.917526
+  lon: -87.712792
+  community_area: Logan Square
   since: 1984
   why: A friendly family-run blues bar where the owner's mother greeted guests for decades. Live blues fills a small room.
   tips: [Blues lessons and jams on some nights]
@@ -736,6 +921,9 @@ classics:
   tags: [architecture]
   area: Uptown
   address: 1106 W Lawrence Ave
+  lat: 41.969431
+  lon: -87.658026
+  community_area: Uptown
   since: 1926
   why: A 1920s ballroom built to look like a Spanish courtyard under a starry sky, now a big rock and dance concert hall.
   tips: [Check age limits for each show]
@@ -747,6 +935,9 @@ classics:
   tags: [architecture]
   area: Pilsen
   address: 1807 S Allport St
+  lat: 41.857722
+  lon: -87.657285
+  community_area: Lower West Side
   since: 1892
   why: An 1890s Pilsen hall modeled on Prague's opera house, restored as a concert venue.
   tips: [Many shows are 17+ or 21+; check the listing]
@@ -759,6 +950,8 @@ classics:
   tags: [outdoors]
   area: Highland Park (suburb)
   address: 418 Sheridan Rd, Highland Park, IL
+  lat: 42.157905
+  lon: -87.775393
   since: 1904
   why: The country's oldest outdoor music festival. Bring a picnic to the lawn and listen to the Chicago Symphony on a summer night.
   tips: [Metra drops you at the gate, Lawn tickets are the classic way to go]
@@ -773,6 +966,9 @@ classics:
   type: see
   area: Loop
   address: 111 S Michigan Ave
+  lat: 41.879605
+  lon: -87.623072
+  community_area: Loop
   since: 1879
   why: One of the world's great art museums, from Seurat's A Sunday on La Grande Jatte to Nighthawks and American Gothic, guarded by its two bronze lions.
   tips: [Illinois residents get free admission on select days, The Thorne Miniature Rooms are a hidden favorite]
@@ -784,6 +980,9 @@ classics:
   type: see
   area: Museum Campus
   address: 1400 S DuSable Lake Shore Dr
+  lat: 41.8663
+  lon: -87.617
+  community_area: Near South Side
   since: 1893
   why: A natural history museum with SUE the T. rex, ancient Egypt and a hall of gems.
   tips: [Free days for Illinois residents, Plan half a day]
@@ -795,6 +994,9 @@ classics:
   type: see
   area: Museum Campus
   address: 1200 S DuSable Lake Shore Dr
+  lat: 41.8676
+  lon: -87.614
+  community_area: Near South Side
   since: 1930
   why: A grand 1930 aquarium on the lakefront with a coral reef, beluga whales and sea otters.
   tips: [Buy timed tickets ahead, Weekday mornings are calmer]
@@ -806,6 +1008,9 @@ classics:
   type: see
   area: Museum Campus
   address: 1300 S DuSable Lake Shore Dr
+  lat: 41.8663
+  lon: -87.6068
+  community_area: Near South Side
   since: 1930
   why: America's first planetarium, at the tip of Northerly Island, with the best skyline view in the city from its front steps.
   tips: [Walk out to the end for skyline photos]
@@ -817,6 +1022,9 @@ classics:
   type: see
   area: Hyde Park
   address: 5700 S DuSable Lake Shore Dr
+  lat: 41.7906
+  lon: -87.5831
+  community_area: Hyde Park
   since: 1933
   why: A huge hands-on science museum in the 1893 World's Fair's Palace of Fine Arts, with a real German U-boat and a coal mine.
   tips: [Christmas Around the World trees in December, Plan most of a day]
@@ -828,6 +1036,9 @@ classics:
   type: see
   area: Lincoln Park
   address: 1601 N Clark St
+  lat: 41.91199
+  lon: -87.631514
+  community_area: Lincoln Park
   since: 1856
   why: The city's story from the Great Fire to the blues, with a hands-on gallery for kids.
   tips: [Free for Illinois kids under 18 most days]
@@ -839,6 +1050,9 @@ classics:
   type: see
   area: Washington Park
   address: 740 E 56th Pl
+  lat: 41.7917
+  lon: -87.6075
+  community_area: Washington Park
   since: 1961
   why: One of the country's first independent museums of African American history and culture, founded by Dr. Margaret Burroughs.
   tips: [Inside Washington Park, near the Museum of Science and Industry]
@@ -850,6 +1064,9 @@ classics:
   type: see
   area: Pilsen
   address: 1852 W 19th St
+  lat: 41.856114
+  lon: -87.672981
+  community_area: Lower West Side
   since: 1987
   why: A free museum of Mexican art and culture. Its Day of the Dead exhibition each fall is a Chicago tradition.
   tips: [Always free, Day of the Dead show runs September to December]
@@ -861,6 +1078,9 @@ classics:
   type: see
   area: Streeterville
   address: 220 E Chicago Ave
+  lat: 41.897222
+  lon: -87.621123
+  community_area: Near North Side
   since: 1967
   why: One of the largest contemporary art museums in the country, with a broad staircase and a sculpture garden facing the lake.
   tips: [Free for Illinois residents on Tuesdays]
@@ -873,6 +1093,9 @@ classics:
   tags: [architecture]
   area: Loop
   address: 78 E Washington St
+  lat: 41.883863
+  lon: -87.624802
+  community_area: Loop
   since: 1897
   why: The former central library, with the world's largest Tiffany glass dome. It's free and open to the public with exhibits and concerts.
   tips: [Always free, Look up in Preston Bradley Hall]
@@ -883,6 +1106,9 @@ classics:
   type: see
   area: Gold Coast
   address: 60 W Walton St
+  lat: 41.900163
+  lon: -87.630304
+  community_area: Near North Side
   since: 1887
   why: A free research library with rare maps and manuscripts and public exhibitions, facing Washington Square Park.
   tips: [Exhibition galleries are free, The book fair each summer is famous]
@@ -893,6 +1119,9 @@ classics:
   type: see
   area: Hyde Park
   address: 1155 E 58th St
+  lat: 41.789245
+  lon: -87.597718
+  community_area: Hyde Park
   since: 1931
   why: A free museum at the University of Chicago with treasures from ancient Egypt, Mesopotamia and Persia, including a giant winged bull.
   tips: [Free, suggested donation]
@@ -903,6 +1132,9 @@ classics:
   type: see
   area: Andersonville
   address: 5211 N Clark St
+  lat: 41.976673
+  lon: -87.668061
+  community_area: Edgewater
   since: 1976
   why: A small museum of Swedish immigration in Andersonville with a hands-on children's museum of immigration upstairs.
   tips: [Great for younger kids, St. Lucia celebration in December]
@@ -913,6 +1145,9 @@ classics:
   type: see
   area: West Town
   address: 984 N Milwaukee Ave
+  lat: 41.899674
+  lon: -87.66105
+  community_area: West Town
   since: 1935
   why: One of the oldest ethnic museums in the country, in the heart of what was once Chicago's Polish Downtown.
   tips: [Check hours before going]
@@ -923,6 +1158,9 @@ classics:
   type: see
   area: Lincoln Park
   address: 2430 N Cannon Dr
+  lat: 41.926983
+  lon: -87.635421
+  community_area: Lincoln Park
   why: A nature museum run by the Chicago Academy of Sciences, founded 1857, with a walk-through butterfly haven.
   tips: [The butterfly haven is warm year-round]
   ages: all
@@ -932,6 +1170,9 @@ classics:
   type: see
   area: Hyde Park
   address: 5550 S Greenwood Ave
+  lat: 41.793512
+  lon: -87.600187
+  community_area: Hyde Park
   since: 1974
   why: The University of Chicago's free art museum, with a collection from ancient to contemporary.
   tips: [Always free]
@@ -943,6 +1184,9 @@ classics:
   tags: [architecture]
   area: River North
   address: 40 E Erie St
+  lat: 41.894349
+  lon: -87.626524
+  community_area: Near North Side
   since: 1883
   why: A Gilded Age mansion, the Nickerson House, restored with its original marble, wood and Tiffany glass.
   tips: [Look for the Tiffany dome]
@@ -953,6 +1197,9 @@ classics:
   type: see
   area: Near West Side
   address: 800 S Halsted St
+  lat: 41.871651
+  lon: -87.647397
+  community_area: Near West Side
   since: 1889
   why: The original home of Jane Addams's settlement house, which shaped social work and reform in America. It's free.
   tips: [Free, On the UIC campus]
@@ -964,6 +1211,9 @@ classics:
   tags: [architecture]
   area: Pullman
   address: 11141 S Cottage Grove Ave
+  lat: 41.694272
+  lon: -87.608657
+  community_area: Pullman
   since: 1880
   why: A planned 1880s company town for railroad car workers. It's now a national park with a visitor center and walkable brick rowhouse streets.
   tips: [Metra Electric stops nearby, Free visitor center]
@@ -974,6 +1224,9 @@ classics:
   type: see
   area: Loop
   address: 233 S Wacker Dr
+  lat: 41.878738
+  lon: -87.635961
+  community_area: Loop
   since: 1973
   why: The 103rd-floor deck of the tower many still call the Sears Tower, with glass boxes called The Ledge that jut out over the street.
   tips: [Clear days are worth the wait, Sunset is the busiest time]
@@ -985,6 +1238,9 @@ classics:
   type: see
   area: Streeterville
   address: 875 N Michigan Ave
+  lat: 41.89898
+  lon: -87.623176
+  community_area: Near North Side
   since: 1969
   why: The observation deck of the former John Hancock Center, 94 floors above the Magnificent Mile, with views up the lakeshore.
   tips: [Lake views are the draw here]
@@ -997,6 +1253,9 @@ classics:
   tags: [experience]
   area: Wrigleyville
   address: 1060 W Addison St
+  lat: 41.948185
+  lon: -87.655559
+  community_area: Lake View
   since: 1914
   why: The second-oldest ballpark in the major leagues, with ivy on the outfield walls and a hand-turned scoreboard.
   tips: [Ballpark tours run in the off-season too, Bleacher seats for the classic experience]
@@ -1010,6 +1269,9 @@ classics:
   type: architecture
   area: Loop
   address: 209 S LaSalle St
+  lat: 41.879106
+  lon: -87.631831
+  community_area: Loop
   since: 1888
   why: A Burnham and Root office building with a light-filled lobby later remodeled by Frank Lloyd Wright.
   tips: [The lobby is open on weekdays, Tours available]
@@ -1020,6 +1282,9 @@ classics:
   type: architecture
   area: Loop
   address: 53 W Jackson Blvd
+  lat: 41.877539
+  lon: -87.629552
+  community_area: Loop
   since: 1891
   why: One of the tallest load-bearing brick buildings ever built, with walls six feet thick at the base, and a beautifully kept old-fashioned interior.
   tips: [Walk the ground-floor hallway]
@@ -1030,6 +1295,9 @@ classics:
   type: architecture
   area: Loop
   address: 140 S Dearborn St
+  lat: 41.879794
+  lon: -87.629758
+  community_area: Loop
   since: 1895
   why: A classic Chicago School skyscraper with a lobby ringed by Tiffany glass-mosaic scenes of early Chicago history.
   tips: [Free lobby exhibit on weekdays]
@@ -1040,6 +1308,9 @@ classics:
   type: architecture
   area: Loop
   address: 1 W Washington St
+  lat: 41.883044
+  lon: -87.628233
+  community_area: Loop
   since: 1895
   why: A glassy white terra-cotta tower that looks decades ahead of its time, a forerunner of the modern skyscraper. It's now a hotel.
   ages: all
@@ -1049,6 +1320,9 @@ classics:
   type: architecture
   area: Loop
   address: 141 W Jackson Blvd
+  lat: 41.87745
+  lon: -87.631785
+  community_area: Loop
   since: 1930
   why: An Art Deco tower closing off the end of LaSalle Street's canyon, topped by a statue of Ceres, goddess of grain.
   tips: [Best view is looking south down LaSalle]
@@ -1059,6 +1333,9 @@ classics:
   type: architecture
   area: Loop
   address: 230 N Michigan Ave
+  lat: 41.886556
+  lon: -87.625009
+  community_area: Loop
   since: 1929
   why: A dark green and gold Art Deco tower said to be designed to look like a champagne bottle. It's now a hotel.
   ages: all
@@ -1068,6 +1345,9 @@ classics:
   type: architecture
   area: Magnificent Mile
   address: 435 N Michigan Ave
+  lat: 41.890584
+  lon: -87.623205
+  community_area: Near North Side
   since: 1925
   why: A Gothic tower with fragments of famous buildings from around the world embedded in its walls at street level.
   tips: [Look for the labeled stones around the base]
@@ -1078,6 +1358,9 @@ classics:
   type: architecture
   area: Magnificent Mile
   address: 400 N Michigan Ave
+  lat: 41.889912
+  lon: -87.62482
+  community_area: Near North Side
   since: 1924
   why: The gleaming white terra-cotta clock tower at the river's edge, lit up brilliantly at night.
   tips: [See it lit at night from the Michigan Avenue bridge]
@@ -1088,6 +1371,9 @@ classics:
   type: architecture
   area: Magnificent Mile
   address: 806 N Michigan Ave
+  lat: 41.897176
+  lon: -87.624437
+  community_area: Near North Side
   since: 1869
   why: One of the few buildings to survive the Great Chicago Fire of 1871. It's now a small free gallery.
   tips: [Free photography gallery inside]
@@ -1098,6 +1384,9 @@ classics:
   type: architecture
   area: Hyde Park
   address: 5757 S Woodlawn Ave
+  lat: 41.789789
+  lon: -87.595994
+  community_area: Hyde Park
   since: 1910
   why: Frank Lloyd Wright's Prairie-style masterpiece, with long low lines meant to echo the Midwest landscape.
   tips: [Guided tours; book ahead]
@@ -1109,6 +1398,8 @@ classics:
   type: architecture
   area: Oak Park (suburb)
   address: 951 Chicago Ave, Oak Park, IL
+  lat: 41.894051
+  lon: -87.799669
   since: 1889
   why: Where Wright lived and worked for 20 years. The surrounding blocks have the world's largest collection of his buildings.
   tips: [Walking tours of the neighborhood, Green Line to Oak Park]
@@ -1120,6 +1411,9 @@ classics:
   type: architecture
   area: River North
   address: 300 N State St
+  lat: 41.888203
+  lon: -87.628488
+  community_area: Near North Side
   since: 1964
   why: The "corncob" towers on the river, a 1960s city-within-a-city with spiral parking below the apartments.
   tips: [Best seen from the river or the Riverwalk]
@@ -1130,6 +1424,9 @@ classics:
   type: architecture
   area: Bronzeville
   address: 3360 S State St
+  lat: 41.833199
+  lon: -87.627273
+  community_area: Douglas
   since: 1956
   why: Mies van der Rohe's glass-and-steel hall on the IIT campus, a single open room that became a model for modern architecture.
   tips: [Campus walking tours by IIT]
@@ -1140,6 +1437,9 @@ classics:
   type: architecture
   area: Loop
   address: 219 S Dearborn St
+  lat: 41.879197
+  lon: -87.62897
+  community_area: Loop
   since: 1974
   why: Alexander Calder's bright red Flamingo stands among Mies van der Rohe's black steel federal buildings.
   ages: all
@@ -1149,6 +1449,9 @@ classics:
   type: architecture
   area: Loop
   address: 50 W Washington St
+  lat: 41.884087
+  lon: -87.630205
+  community_area: Loop
   since: 1967
   why: The untitled Picasso sculpture that Chicago adopted as its own. Kids slide down its base.
   tips: [Home of the Christkindlmarket in winter]
@@ -1160,6 +1463,9 @@ classics:
   tags: [music]
   area: Loop
   address: 50 E Ida B. Wells Dr
+  lat: 41.876077
+  lon: -87.625271
+  community_area: Loop
   since: 1889
   why: Adler and Sullivan's opera house, famous for its acoustics and golden arches lit with thousands of bulbs.
   tips: [Tours available on some days]
@@ -1171,6 +1477,9 @@ classics:
   tags: [music]
   area: Loop
   address: 175 N State St
+  lat: 41.886099
+  lon: -87.627621
+  community_area: Loop
   since: 1921
   why: The movie palace behind the famous CHICAGO marquee, now hosting concerts and comedy.
   tips: [Backstage tours are offered]
@@ -1181,6 +1490,9 @@ classics:
   type: architecture
   area: Prairie District
   address: 1800 S Prairie Ave
+  lat: 41.857796
+  lon: -87.620874
+  community_area: Near South Side
   since: 1887
   why: A fortress-like granite house by H.H. Richardson on what was once Chicago's millionaires' row. Its quiet courtyard is hidden from the street.
   tips: [Guided tours]
@@ -1191,6 +1503,9 @@ classics:
   type: architecture
   area: Ukrainian Village
   address: 1121 N Leavitt St
+  lat: 41.902022
+  lon: -87.681793
+  community_area: West Town
   since: 1903
   why: A small Russian Orthodox cathedral designed by Louis Sullivan, inspired by village churches in Russia.
   tips: [Respect services; visit at tour times]
@@ -1201,6 +1516,9 @@ classics:
   type: architecture
   area: Magnificent Mile
   address: 126 E Chestnut St
+  lat: 41.898452
+  lon: -87.625178
+  community_area: Near North Side
   since: 1914
   why: A Gothic church with a peaceful cloistered courtyard right on busy Michigan Avenue.
   tips: [The courtyard is a quiet break from shopping]
@@ -1211,6 +1529,8 @@ classics:
   type: architecture
   area: Wilmette (suburb)
   address: 100 Linden Ave, Wilmette, IL
+  lat: 42.074435
+  lon: -87.6843
   since: 1953
   why: A lace-like white dome surrounded by gardens, open to visitors of all faiths.
   tips: [Gardens are lovely in summer, Free]
@@ -1221,6 +1541,9 @@ classics:
   type: architecture
   area: West Loop
   address: 225 S Canal St
+  lat: 41.878691
+  lon: -87.639261
+  community_area: Near West Side
   since: 1925
   why: A Beaux-Arts station whose Great Hall has a soaring skylight. Its grand staircase appears in famous movie scenes.
   tips: [The Great Hall is free to walk in]
@@ -1231,6 +1554,9 @@ classics:
   type: architecture
   area: West Loop
   address: 700 W Adams St
+  lat: 41.879338
+  lon: -87.644209
+  community_area: Near West Side
   since: 1856
   why: Chicago's oldest public building, a survivor of the Great Fire with Celtic-style stained glass inside.
   tips: [Respect services]
@@ -1243,6 +1569,9 @@ classics:
   type: outdoors
   area: Loop
   address: 201 E Randolph St
+  lat: 41.884137
+  lon: -87.621441
+  community_area: Loop
   since: 2004
   why: Downtown's front yard, home of Cloud Gate ("the Bean"), the Crown Fountain faces and free summer concerts at the Pritzker Pavilion.
   tips: [Free concerts in summer, Crown Fountain is a summer splash spot]
@@ -1255,6 +1584,7 @@ classics:
   address: Chicago Riverwalk at Michigan Ave
   lat: 41.8879
   lon: -87.6245
+  community_area: Loop
   why: A walkway along the main branch of the river with cafes, wine bars, kayak rentals and a front-row view of downtown architecture.
   tips: [Best from May to October, Architecture boats leave from here]
   ages: all
@@ -1267,6 +1597,7 @@ classics:
   address: Lakefront Trail at North Ave Beach
   lat: 41.9147
   lon: -87.6243
+  community_area: Lincoln Park
   why: An 18-mile path along Lake Michigan from the North Side to the South Side, for walking, biking and running with the skyline beside you.
   tips: [Divvy bikes at many entrances, Sunrise over the lake is worth it]
   ages: all
@@ -1276,6 +1607,9 @@ classics:
   type: outdoors
   area: Lincoln Park
   address: 1600 N Lake Shore Dr
+  lat: 41.9139
+  lon: -87.6245
+  community_area: Lincoln Park
   why: The city's busiest beach, with volleyball courts, a boat-shaped beach house and a postcard skyline view.
   tips: [Lifeguards in summer only]
   ages: all
@@ -1286,6 +1620,9 @@ classics:
   type: outdoors
   area: Uptown
   address: 4400 N Simonds Dr
+  lat: 41.973029
+  lon: -87.64694
+  community_area: Uptown
   why: A small wild patch on the lakefront, nicknamed the Magic Hedge, where hundreds of bird species stop during migration.
   tips: [Best in spring and fall migration, Bring binoculars]
   ages: all
@@ -1295,6 +1632,9 @@ classics:
   type: outdoors
   area: Lincoln Park
   address: 2001 N Clark St
+  lat: 41.921256
+  lon: -87.633766
+  community_area: Lincoln Park
   since: 1868
   why: One of the oldest zoos in the country and still free, right in the middle of the city. ZooLights fills it with holiday lights each winter.
   tips: [Always free, ZooLights from late November through early January]
@@ -1306,6 +1646,9 @@ classics:
   type: outdoors
   area: Lincoln Park
   address: 2391 N Stockton Dr
+  lat: 41.924413
+  lon: -87.634803
+  community_area: Lincoln Park
   since: 1895
   why: A Victorian glasshouse full of palms, ferns and orchids. It's free and a warm escape in winter.
   tips: [Free, Holiday flower show in December]
@@ -1316,6 +1659,9 @@ classics:
   type: outdoors
   area: East Garfield Park
   address: 300 N Central Park Ave
+  lat: 41.887647
+  lon: -87.716317
+  community_area: East Garfield Park
   since: 1908
   why: One of the largest conservatories in the country, designed to look like a prairie haystack, with a fern room that feels prehistoric.
   tips: [Free; reserve a time on busy days, Green Line to Conservatory stop]
@@ -1326,6 +1672,9 @@ classics:
   type: outdoors
   area: Jackson Park
   address: 6401 S Stony Island Ave
+  lat: 41.7883
+  lon: -87.5806
+  community_area: Woodlawn
   why: A Japanese garden on Wooded Island, on the site of Japan's pavilion at the 1893 World's Fair.
   tips: [Free, Peaceful in the early morning]
   ages: all
@@ -1335,6 +1684,9 @@ classics:
   type: outdoors
   area: Hyde Park
   address: 5491 S Shore Dr
+  lat: 41.796475
+  lon: -87.576136
+  community_area: Hyde Park
   since: 1937
   why: A man-made peninsula with stepped limestone blocks, a fieldhouse and one of the best skyline views from the South Side.
   tips: [Sunset picnics in summer]
@@ -1345,6 +1697,9 @@ classics:
   type: outdoors
   area: Grant Park
   address: 301 S Columbus Dr
+  lat: 41.875802
+  lon: -87.618972
+  community_area: Loop
   since: 1927
   why: One of the largest fountains in the world, with water shows during the day and color light shows at night in season.
   tips: [Runs roughly May through mid-October]
@@ -1356,6 +1711,9 @@ classics:
   type: outdoors
   area: Lincoln Park
   address: 125 W Fullerton Pkwy
+  lat: 41.925562
+  lon: -87.641615
+  community_area: Lincoln Park
   since: 1938
   why: A hidden Prairie-style garden around a quiet pond next to the zoo, a National Historic Landmark.
   tips: [Free, Open spring through fall]
@@ -1368,6 +1726,9 @@ classics:
   tags: [architecture]
   area: Uptown
   address: 4001 N Clark St
+  lat: 41.954789
+  lon: -87.662252
+  community_area: Uptown
   since: 1860
   why: A Victorian garden cemetery where many of the architects who built Chicago are buried, among striking monuments.
   tips: [Walking tours by the Chicago Architecture Center]
@@ -1378,6 +1739,8 @@ classics:
   type: outdoors
   area: Glencoe (suburb)
   address: 1000 Lake Cook Rd, Glencoe, IL
+  lat: 42.149029
+  lon: -87.789686
   since: 1972
   why: 385 acres of gardens on islands in a lake, including a Japanese garden. In winter it hosts a light show.
   tips: [Free entry; parking is paid, Lightscape in winter]
@@ -1389,6 +1752,8 @@ classics:
   type: outdoors
   area: Lisle (suburb)
   address: 4100 IL-53, Lisle, IL
+  lat: 41.805772
+  lon: -88.077494
   since: 1922
   why: A 1,700-acre outdoor tree museum with trails, a children's garden and fall colors worth the drive.
   tips: [Fall color in October, Illumination lights in winter]
@@ -1402,6 +1767,9 @@ classics:
   type: neighborhood
   area: Chinatown
   address: 2206 S Wentworth Ave
+  lat: 41.853
+  lon: -87.632
+  community_area: Armour Square
   why: A walkable neighborhood of bakeries, dim sum and shops under the Chinatown Gate, with a riverside park and pagoda.
   tips: [Red Line Cermak-Chinatown stop, Ping Tom Park along the river]
   ages: all
@@ -1411,6 +1779,9 @@ classics:
   type: neighborhood
   area: Pilsen
   address: 1800 W 18th St
+  lat: 41.8577
+  lon: -87.6703
+  community_area: Lower West Side
   why: A Mexican American neighborhood covered in murals, with panaderías, taquerias and galleries along 18th Street.
   tips: [Walk 16th Street for murals, Pink Line 18th St station is painted too]
   ages: all
@@ -1420,6 +1791,9 @@ classics:
   type: neighborhood
   area: Little Village
   address: 3100 W 26th St
+  lat: 41.8447
+  lon: -87.703
+  community_area: South Lawndale
   why: One of the busiest Mexican American commercial streets in the country, starting at its welcome arch.
   tips: [Weekend afternoons are liveliest]
   ages: all
@@ -1429,6 +1803,9 @@ classics:
   type: neighborhood
   area: West Ridge
   address: 2600 W Devon Ave
+  lat: 41.9978
+  lon: -87.6955
+  community_area: West Ridge
   why: The center of Chicago's South Asian community, with sari shops, sweets and some of the best Indian and Pakistani food in the region.
   tips: [Go hungry, Weekends are busiest]
   ages: all
@@ -1438,6 +1815,9 @@ classics:
   type: neighborhood
   area: Uptown
   address: 1100 W Argyle St
+  lat: 41.973896
+  lon: -87.658894
+  community_area: Uptown
   why: Chicago's Little Saigon, with pho, banh mi and Asian groceries steps from the Red Line.
   tips: [Red Line Argyle stop]
   ages: all
@@ -1447,6 +1827,9 @@ classics:
   type: neighborhood
   area: Andersonville
   address: 5200 N Clark St
+  lat: 41.9768
+  lon: -87.6681
+  community_area: Edgewater
   why: A Swedish-rooted neighborhood with independent shops, cafés and bakeries along Clark Street, marked by a Swedish flag water tower.
   tips: [Midsommarfest in June]
   ages: all
@@ -1456,6 +1839,9 @@ classics:
   type: neighborhood
   area: Ukrainian Village
   address: 2200 W Chicago Ave
+  lat: 41.896
+  lon: -87.6823
+  community_area: West Town
   why: Gold-domed churches, Ukrainian bakeries and a museum of Ukrainian culture among tree-lined blocks.
   tips: [St. Nicholas Cathedral has 13 domes]
   ages: all
@@ -1465,6 +1851,9 @@ classics:
   type: neighborhood
   area: Humboldt Park
   address: 2600 W Division St
+  lat: 41.903205
+  lon: -87.692178
+  community_area: West Town
   why: A stretch of Division Street framed by two giant steel Puerto Rican flags, with restaurants serving the jibarito, a Chicago invention.
   tips: [Order a jibarito, Puerto Rican People's Parade in June]
   ages: all
@@ -1474,6 +1863,9 @@ classics:
   type: neighborhood
   area: Bronzeville
   address: 3501 S Martin Luther King Dr
+  lat: 41.8307
+  lon: -87.617
+  community_area: Douglas
   why: The historic heart of Black Chicago, home to jazz clubs, writers and leaders during the Great Migration, with a Walk of Fame along King Drive.
   tips: [Look for the Bronzeville Walk of Fame plaques]
   ages: all
@@ -1483,6 +1875,9 @@ classics:
   type: neighborhood
   area: Lincoln Square
   address: 4700 N Lincoln Ave
+  lat: 41.9677
+  lon: -87.6889
+  community_area: Lincoln Square
   why: A German-rooted neighborhood with a European-style square, bakeries, the Old Town School and an annual Maifest.
   tips: [Brown Line Western stop]
   ages: all
@@ -1492,6 +1887,9 @@ classics:
   type: neighborhood
   area: Hyde Park
   address: 5300 S Lake Park Ave
+  lat: 41.794249
+  lon: -87.587568
+  community_area: Hyde Park
   why: The University of Chicago's neighborhood, with Gothic campus buildings, bookstores, lakefront parks and some of the best architecture on the South Side.
   tips: [Seminary Co-op and 57th Street Books for book lovers]
   ages: all
@@ -1501,6 +1899,9 @@ classics:
   type: neighborhood
   area: Wicker Park
   address: 1600 N Milwaukee Ave
+  lat: 41.9104
+  lon: -87.6776
+  community_area: West Town
   why: The six-corner intersection of North, Milwaukee and Damen, packed with record shops, boutiques and cafés.
   tips: [Blue Line Damen stop, The 606 trail runs just north]
   ages: all
@@ -1512,6 +1913,9 @@ classics:
   type: experience
   area: Loop
   address: 112 E Wacker Dr
+  lat: 41.888279
+  lon: -87.622865
+  community_area: Loop
   why: A 90-minute boat tour past more than 50 buildings, narrated by volunteer docents. It's the best introduction to the city.
   tips: [Runs roughly April through November, Sit up top for the view]
   website: https://www.architecture.org
@@ -1523,6 +1927,9 @@ classics:
   type: experience
   area: Loop
   address: 50 W Washington St
+  lat: 41.883485
+  lon: -87.6301
+  community_area: Loop
   since: 1996
   why: A German-style holiday market in Daley Plaza with wooden stalls, ornaments, sausages and hot spiced wine in a collectible boot mug.
   tips: [Weekday afternoons are less crowded, Hot cocoa in the boot mug for kids]
@@ -1535,6 +1942,9 @@ classics:
   type: experience
   area: Near West Side
   address: 800 S Desplaines St
+  lat: 41.871769
+  lon: -87.644029
+  community_area: Near West Side
   why: The descendant of the legendary open-air market where Chicago blues took shape. Today it's a Sunday market of tacos, tools and treasures.
   tips: [Sundays, Bring cash]
   ages: all
@@ -1544,6 +1954,9 @@ classics:
   type: experience
   area: Lincoln Park
   address: 1817 N Clark St
+  lat: 41.914645
+  lon: -87.633639
+  community_area: Lincoln Park
   since: 1998
   why: The city's flagship farmers market, where Chicago chefs shop, on the south end of Lincoln Park.
   tips: [Outdoors in season, Go early for the best produce]
@@ -1556,6 +1969,9 @@ classics:
   type: experience
   area: Old Town
   address: 1616 N Wells St
+  lat: 41.911613
+  lon: -87.634892
+  community_area: Lincoln Park
   since: 1959
   why: The improv theater where generations of comedy stars got their start, still running sketch revues nightly.
   tips: [Mainstage shows suit teens and adults, Free improv set after some shows]
@@ -1567,6 +1983,9 @@ classics:
   type: experience
   area: Andersonville
   address: 5153 N Ashland Ave
+  lat: 41.975795
+  lon: -87.669332
+  community_area: Uptown
   since: 1988
   why: Home of a long-running show that tries to perform 30 plays in 60 minutes, with the order chosen by the audience.
   tips: [Admission price is partly decided by a roll of a die]
@@ -1578,6 +1997,9 @@ classics:
   type: experience
   area: Lincoln Park
   address: 1650 N Halsted St
+  lat: 41.91261
+  lon: -87.64868
+  community_area: Lincoln Park
   since: 1976
   why: An ensemble theater company famous for intense, actor-driven productions and alumni who became stage and screen stars.
   tips: [Rush tickets on the day of some shows]
@@ -1589,6 +2011,9 @@ classics:
   type: experience
   area: Loop
   address: 170 N Dearborn St
+  lat: 41.885112
+  lon: -87.629888
+  community_area: Loop
   since: 1925
   why: Chicago's oldest active nonprofit theater. Its yearly A Christmas Carol is a family tradition.
   tips: [A Christmas Carol runs each holiday season]
@@ -1600,6 +2025,9 @@ classics:
   type: experience
   area: Streeterville
   address: 800 E Grand Ave
+  lat: 41.891306
+  lon: -87.605814
+  community_area: Near North Side
   since: 1986
   why: A Shakespeare company on Navy Pier with a courtyard theater modeled on Elizabethan playhouses.
   tips: [Family-friendly abridged shows some seasons]
@@ -1611,6 +2039,9 @@ classics:
   type: experience
   area: Streeterville
   address: 600 E Grand Ave
+  lat: 41.8918
+  lon: -87.604145
+  community_area: Near North Side
   since: 1916
   why: A century-old pier with a Ferris wheel, boat tours and summer fireworks over the lake.
   tips: [Summer fireworks on select nights, Free to walk the pier]
@@ -1622,6 +2053,9 @@ classics:
   type: experience
   area: Loop
   address: 55 N Michigan Ave
+  lat: 41.883875
+  lon: -87.624229
+  community_area: Loop
   why: Free outdoor skating under the skyline next to the Bean, a winter ritual downtown.
   tips: [Free admission; skate rental extra, Reserve a time on weekends]
   ages: all
@@ -1632,6 +2066,9 @@ classics:
   type: experience
   area: Loop
   address: 337 E Randolph St
+  lat: 41.883954
+  lon: -87.619117
+  community_area: Loop
   why: A quarter-mile ice ribbon that winds through the park, with skyline views at every turn.
   tips: [Skate rental available, Check for weather closures]
   ages: all
@@ -1642,6 +2079,9 @@ classics:
   type: experience
   area: Lakeview
   address: 3733 N Southport Ave
+  lat: 41.949703
+  lon: -87.663622
+  community_area: Lake View
   since: 1929
   why: A 1929 movie palace with a ceiling of twinkling stars and drifting clouds. It shows classics and indie films, and its holiday sing-along is a tradition.
   tips: [Holiday double feature with a sing-along in December]
