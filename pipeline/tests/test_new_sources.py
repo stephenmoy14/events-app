@@ -61,3 +61,13 @@ def test_localist_price_text():
     assert play.price_min == 10 and play.is_free is None
     assert category_group(play.category, play.title) == "theater"
     assert _cost("Free with RSVP") == 0 and _cost(None) is None
+
+
+def test_park_specific_label_beats_holiday():
+    rows = [{"activity_id": "1", "type": "Event", "title": "City-Wide Symphony Orchestra Holiday Concert",
+             "start_date": "2026-12-12T19:00:00.000", "category": "Music, Night Out in the Parks, Winter Holidays"},
+            {"activity_id": "2", "type": "Event", "title": "Holiday Skate with Santa",
+             "start_date": "2026-12-12T13:00:00.000", "category": "Holidays, Ice Skating"}]
+    a, b = park().parse_rows(rows)
+    assert a.category == "Winter Holidays / Music" and category_group(a.category, a.title) == "music"
+    assert category_group(b.category, b.title) == "community"

@@ -20,6 +20,9 @@ PAGE = 1000
 
 # Labels that describe the program, not the kind of event.
 NOISE_LABELS = {"night out in the parks"}
+# Seasonal labels say when, not what: they go first so the specific label ("Music") wins
+# (the category matcher reads labels from the last one back).
+SEASONAL_LABELS = {"holidays", "winter holidays", "black history month", "bunny events", "festivals"}
 DEFAULT_SKIP_CATEGORIES = ["Out of School Programs"]          # after-school sessions for enrolled kids
 DEFAULT_SKIP_TITLES = [r"first responder", r"\bstaff\b", r"internal"]  # restricted audiences
 
@@ -67,6 +70,7 @@ class ParkDistrictFetcher(Fetcher):
                 continue
             end_at = _local(r.get("end_date"), self.tz)
             labels = [p.strip() for p in raw_cat.split(",") if p.strip() and p.strip().lower() not in NOISE_LABELS]
+            labels.sort(key=lambda lab: lab.lower() not in SEASONAL_LABELS)   # stable: seasonal first
             fee = _number(r.get("fee"))
             lat, lon = _number(r.get("latitude")), _number(r.get("longitude"))
             out.append(Event(
