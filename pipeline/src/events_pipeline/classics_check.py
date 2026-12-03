@@ -32,6 +32,7 @@ NOMINATIM = "https://nominatim.openstreetmap.org/search"
 INSPECTIONS = "https://data.cityofchicago.org/resource/4ijn-s7e5.json"
 UA = os.environ.get("USER_AGENT", "ChicagoEventsApp/0.1 (github.com/stephenmoy14/events-app)")
 CLOSED_RESULTS = {"out of business", "business not located"}
+RECENT_DAYS = 548   # an "Out of Business" older than ~18 months is usually a previous owner
 FOOD_TYPES = {"eat", "drink"}
 
 
@@ -62,6 +63,8 @@ class Checker:
     def locate(self, c: dict) -> dict:
         """Prefer a match on the place's own name (that's where closure tags live), else the address."""
         out: dict = {}
+        if c.get("lat") is not None:
+            return {"matched": "manual", "lat": c["lat"], "lon": c["lon"]}
         by_name = self._nominatim(f"{c['name']}, {full_address(c)}")
         hit = by_name[0] if by_name else None
         if hit is None:
@@ -101,9 +104,12 @@ class Checker:
         if not rows:
             return {"found": False}
         latest = rows[0]
-        return {"found": True, "name": latest.get("dba_name"), "date": (latest.get("inspection_date") or "")[:10],
-                "result": latest.get("results"),
-                "closed": (latest.get("results") or "").lower() in CLOSED_RESULTS}
+        date = (latest.get("inspection_date") or "")[:10]
+        from datetime import date as _d
+        age = (_d.today() - _d.fromisoformat(date)).days if date else 9999
+        return {"found": True, "name": latest.get("dba_name"), "date": date, "result": latest.get("results"),
+                "closed": (latest.get("results") or "").lower() in CLOSED_RESULTS and age <= RECENT_DAYS,
+                "stale": age > RECENT_DAYS}
 
     def website(self, url: str | None) -> dict | None:
         if not url:
@@ -136,6 +142,7 @@ def check_all(classics: list[dict], city: dict, only: set[str] | None = None) ->
         res["website"] = ck.website(c.get("website"))
         res["flags"] = flags(c, res)
         results.append(res)
+        print("RESULT " + json.dumps(res), flush=True)
         print(f"{c['slug']:32} {res.get('matched','?'):7} {res.get('community_area') or '-':24} {'; '.join(res['flags']) or 'ok'}",
               flush=True)
     return results
@@ -150,8 +157,10 @@ def flags(c: dict, r: dict) -> list[str]:
     insp = r.get("inspection") or {}
     if insp.get("closed"):
         out.append(f"inspection {insp['date']}: {insp['result']} ({insp.get('name')})")
+    elif insp.get("found") is False or insp.get("stale"):
+        out.append("no recent city inspection at this address (check by hand)")
     w = r.get("website") or {}
-    if w and w.get("status") not in (200, 403, 429):
+    if w and w.get("status") not in (200, 202, 301, 302, 307, 308, 403, 429):
         out.append(f"website {w.get('status') or w.get('error')}")
     if w.get("says_closed"):
         out.append("website mentions closing")

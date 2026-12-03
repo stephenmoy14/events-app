@@ -17,6 +17,7 @@
 #   website   official site, when known
 #   ages      all | 21+
 #   months    for seasonal places: months it's open or at its best (1–12)
+#   lat, lon  only when the address can't be found on the map (trails, suburbs)
 #
 # Content rule: family-friendly writing; no adult entertainment; bars and 21+ clubs are fine
 # but tagged 21+. The daily spotlight only picks "all" places.
@@ -176,9 +177,9 @@ classics:
   name: Ann Sather
   type: eat
   area: Lakeview
-  address: 909 W Belmont Ave
+  address: 3042 N Broadway
   since: 1945
-  why: A Swedish breakfast spot best known for its warm, gooey cinnamon rolls.
+  why: A Swedish breakfast spot best known for its warm, gooey cinnamon rolls. After 81 years on Belmont Avenue it moved down the street in 2026.
   tips: [Cinnamon rolls come as a side with most breakfasts, Swedish pancakes with lingonberries]
   website: https://www.annsather.com
   ages: all
@@ -188,6 +189,8 @@ classics:
   type: eat
   area: Elmwood Park (suburb)
   address: 7500 W North Ave, Elmwood Park, IL
+  lat: 41.9097
+  lon: -87.8155
   since: 1961
   why: A walk-up stand many locals call the best Italian beef around, paired with a cup of lemon ice.
   tips: [Cash only, Get a beef and an Italian ice, Lines move fast]
@@ -312,16 +315,6 @@ classics:
   since: 1930
   why: A family bakery on the Southwest Side known for coffee cakes, paczki and decorated cakes for every family occasion.
   tips: [Paczki Day lines start early]
-  ages: all
-
-- slug: dinkels-bakery
-  name: Dinkel's Bakery
-  type: eat
-  area: North Center
-  address: 3329 N Lincoln Ave
-  since: 1922
-  why: A German bakery on Lincoln Avenue known for stollen, strudel and donuts, run by the same family for generations.
-  tips: [Stollen around the holidays]
   ages: all
 
 - slug: ricobenes
@@ -517,27 +510,6 @@ classics:
   since: 1993
   why: A punk-rock bar with a legendary whiskey list and DJs spinning records.
   tips: [Ask the bartender for a whiskey recommendation]
-  ages: 21+
-
-- slug: southport-lanes
-  name: Southport Lanes
-  type: drink
-  tags: [experience]
-  area: Lakeview
-  address: 3325 N Southport Ave
-  since: 1922
-  why: A historic tavern with a back room of old-style bowling lanes where pinsetters once worked by hand.
-  tips: [Reserve a lane on weekends]
-  ages: 21+
-
-- slug: schallers-pump
-  name: Schaller's Pump
-  type: drink
-  area: Bridgeport
-  address: 3714 S Halsted St
-  since: 1881
-  why: Often called the oldest continuously operating tavern in Chicago, a Bridgeport institution near the ballpark.
-  tips: [Good stop before a White Sox game, Kitchen serves classic bar food]
   ages: 21+
 
 - slug: murphys-bleachers
@@ -1281,6 +1253,8 @@ classics:
   type: outdoors
   area: Loop
   address: Chicago Riverwalk at Michigan Ave
+  lat: 41.8879
+  lon: -87.6245
   why: A walkway along the main branch of the river with cafes, wine bars, kayak rentals and a front-row view of downtown architecture.
   tips: [Best from May to October, Architecture boats leave from here]
   ages: all
@@ -1291,6 +1265,8 @@ classics:
   type: outdoors
   area: Lakefront
   address: Lakefront Trail at North Ave Beach
+  lat: 41.9147
+  lon: -87.6243
   why: An 18-mile path along Lake Michigan from the North Side to the South Side, for walking, biking and running with the skyline beside you.
   tips: [Divvy bikes at many entrances, Sunrise over the lake is worth it]
   ages: all
