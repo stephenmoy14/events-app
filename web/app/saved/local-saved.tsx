@@ -5,9 +5,10 @@ import type { EventRow } from "@/lib/events";
 import { readLocalSaves, SAVES_CHANGED } from "@/lib/local-saves";
 import { SaveStar } from "../save-star";
 
-const TZ = "America/Chicago";
-const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long", month: "long", day: "numeric" });
-const timeFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
+import { tzOf } from "@/lib/cities";
+
+const dayFmt = (tz: string) => new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "long", month: "long", day: "numeric" });
+const timeFmt = (tz: string) => new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" });
 
 /** Saved events for someone who isn't signed in (stored on this device). */
 export function LocalSaved() {
@@ -49,10 +50,10 @@ export function LocalSaved() {
       <ul className="events plain">
         {events.map((e) => (
           <li key={e.id} className="event" id={`ev-${e.id}`}>
-            <span className="time">{timeFmt.format(new Date(e.start_at)).replace(" AM", "am").replace(" PM", "pm").replace(":00", "")}</span>
+            <span className="time">{timeFmt(tzOf(e.city)).format(new Date(e.start_at)).replace(" AM", "am").replace(" PM", "pm").replace(":00", "")}</span>
             <div className="body">
               <a className="title" href={`/e/${e.id}`}>{e.title}</a>
-              <p className="where">{dayFmt.format(new Date(e.start_at))}{e.venue_name ? `, ${e.venue_name}` : ""}</p>
+              <p className="where">{dayFmt(tzOf(e.city)).format(new Date(e.start_at))}{e.venue_name ? `, ${e.venue_name}` : ""}</p>
             </div>
             <div className="ev-actions">
               <SaveStar id={e.id} title={e.title} signedIn={false} initialSaved />

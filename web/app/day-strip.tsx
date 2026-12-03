@@ -1,17 +1,17 @@
-import { addDays, chicagoMidnight, TZ } from "@/lib/dates";
+import { addDays, dayDate, dayFormat } from "@/lib/dates";
 import { type Filters, hrefWith, PAGE_SIZE } from "@/lib/events";
 import { DayLink } from "./day-link";
 import { ScrollToCurrent } from "./scroll-to-current";
 import { Star } from "./star";
 
-const short = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short" });
-const long = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long", month: "long", day: "numeric" });
+const short = dayFormat({ weekday: "short" });
+const long = dayFormat({ weekday: "long", month: "long", day: "numeric" });
 const dayNum = (ymd: string) => String(Number(ymd.slice(8)));
 
 export function dayLabel(ymd: string, today: string): string {
   if (ymd === today) return "Today";
   if (ymd === addDays(today, 1)) return "Tomorrow";
-  return long.format(chicagoMidnight(ymd)).split(",")[0];
+  return long.format(dayDate(ymd)).split(",")[0];
 }
 
 /** The range drawn as a stretch of 'L' line: each day is a stop with its event count. */
@@ -26,7 +26,7 @@ export function DayStrip({ f, days, day, today, counts }: {
   return (
     <nav className="strip" aria-label="Choose a day">
       {prev ? (
-        <DayLink className="arrow" href={go(prev)} aria-label={`Previous day, ${long.format(chicagoMidnight(prev))}`}>‹</DayLink>
+        <DayLink className="arrow" href={go(prev)} aria-label={`Previous day, ${long.format(dayDate(prev))}`}>‹</DayLink>
       ) : (
         <span className="arrow off" aria-hidden="true">‹</span>
       )}
@@ -40,9 +40,9 @@ export function DayStrip({ f, days, day, today, counts }: {
                 href={go(d)}
                 className={current ? "current" : undefined}
                 aria-current={current ? "date" : undefined}
-                aria-label={`${long.format(chicagoMidnight(d))}: ${n} ${n === 1 ? "event" : "events"}`}
+                aria-label={`${long.format(dayDate(d))}: ${n} ${n === 1 ? "event" : "events"}`}
               >
-                <span className="wk">{d === today ? "Today" : short.format(chicagoMidnight(d))}</span>
+                <span className="wk">{d === today ? "Today" : short.format(dayDate(d))}</span>
                 <span className="node" aria-hidden="true">{d === today ? <Star size={18} /> : null}</span>
                 <span className="num">{dayNum(d)}</span>
                 {Object.keys(counts).length ? <span className="n">{n.toLocaleString("en-US")}</span> : null}
@@ -52,7 +52,7 @@ export function DayStrip({ f, days, day, today, counts }: {
         })}
       </ol>
       {next ? (
-        <DayLink className="arrow" href={go(next)} aria-label={`Next day, ${long.format(chicagoMidnight(next))}`}>›</DayLink>
+        <DayLink className="arrow" href={go(next)} aria-label={`Next day, ${long.format(dayDate(next))}`}>›</DayLink>
       ) : (
         <span className="arrow off" aria-hidden="true">›</span>
       )}

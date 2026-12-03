@@ -15,7 +15,7 @@ export function Spotlight({ c }: { c: Classic | null }) {
       <p className="sp-why">{c.why}</p>
       <p className="sp-links">
         <Link href={`/c/${c.slug}`}>More about it</Link>
-        <Link href="/classics">All Chicago classics</Link>
+        <Link href={`/${c.city ?? "chicago"}/classics`}>All classics</Link>
       </p>
     </aside>
   );

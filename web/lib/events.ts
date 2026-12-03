@@ -1,3 +1,4 @@
+import { type CitySlug, CITIES, DEFAULT_CITY } from "./cities";
 import { addDays, chicagoDate, chicagoMidnight, isAllDay, PRICE_OPTIONS, type PriceKey, rangeFor, TIME_OPTIONS, type TimeKey, type When, WHEN_OPTIONS, weekday } from "./dates";
 import { isCategory, type CategoryKey } from "./categories";
 import { areaFor } from "./neighborhoods";
@@ -5,6 +6,7 @@ import { SAMPLE_EVENTS, SAMPLE_NEIGHBORHOODS } from "./sample";
 
 export type EventRow = {
   id: string;
+  city?: string;          // the event's city (missing on rows from before multi-city = Chicago)
   title: string;
   start_at: string;
   end_at: string | null;
@@ -33,6 +35,7 @@ export type Filters = {
   neighborhoods: string[];  // community areas (any of them)
   q: string;
   limit: number;
+  city: CitySlug;
 };
 
 const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -40,7 +43,7 @@ const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v);
 export const PAGE_SIZE = 150;
 export const WINDOW_DAYS = 61; // calendar covers today + 60 (matches the upcoming_events view)
 const COLUMNS =
-  "id,title,start_at,end_at,venue_name,neighborhood,price_min,price_max,is_free,category_group,url,source_name,lat,lon";
+  "id,title,start_at,end_at,venue_name,neighborhood,price_min,price_max,is_free,category_group,url,source_name,lat,lon,city";
 
 type Params = Record<string, string | string[] | undefined>;
 
@@ -50,19 +53,19 @@ const inList = (values: string[]) => `in.(${values.map((v) => `"${v.replace(/["\
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
 const all = (v: string | string[] | undefined) => (Array.isArray(v) ? v : v ? [v] : []);
 
-export function parseFilters(params: Params): Filters {
+export function parseFilters(params: Params, city: CitySlug = DEFAULT_CITY): Filters {
   const when = first(params.when);
   const day = first(params.day);
   const limit = Number.parseInt(first(params.limit), 10);
   const price = first(params.price) || (first(params.free) === "1" ? "free" : "any"); // free=1: older links
-  const f = parseRaw(params, when, day, limit, price);
+  const f = { ...parseRaw(params, when, day, limit, price), city };
   // Searching a neighborhood ("Pilsen", "Wicker Park") means filtering by it.
-  const area = areaFor(f.q);
+  const area = areaFor(f.q, city);
   if (area) return { ...f, q: "", neighborhoods: [...new Set([...f.neighborhoods, area])] };
   return f;
 }
 
-function parseRaw(params: Params, when: string, day: string, limit: number, price: string): Filters {
+function parseRaw(params: Params, when: string, day: string, limit: number, price: string): Omit<Filters, "city"> {
   return {
     when: (WHEN_OPTIONS.some((w) => w.key === when) ? when : "week") as When,
     from: isDate(first(params.from)) ? first(params.from) : null,
@@ -98,7 +101,7 @@ export function hrefWith(f: Filters, change: Partial<Filters> = {}, hash = ""): 
   g.neighborhoods.forEach((h) => p.append("hood", h));
   if (g.q) p.set("q", g.q);
   if (g.limit !== PAGE_SIZE) p.set("limit", String(g.limit));
-  return `/?${p}${hash}`;
+  return `/${g.city}?${p}${hash}`;
 }
 
 export type DayView = {
@@ -142,7 +145,9 @@ export class LoadError extends Error {
 }
 
 export async function getDayView(f: Filters, now = new Date()): Promise<DayView> {
-  const today = chicagoDate(now);
+  const tz = CITIES[f.city].tz;
+  const mid = (d: string) => chicagoMidnight(d, tz);
+  const today = chicagoDate(now, tz);
   const [from, to] = rangeFor(f.when, today, f);
   const days: string[] = [];
   for (let d = from; d < to; d = addDays(d, 1)) days.push(d);
@@ -152,15 +157,16 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
   // With a search, the whole range instead (results are grouped by day on the page).
   const searching = !!f.q;
   const startIso = searching
-    ? (from === today ? now.toISOString() : chicagoMidnight(from).toISOString())
-    : day === today ? now.toISOString() : chicagoMidnight(day).toISOString();
-  const endIso = searching ? chicagoMidnight(to).toISOString() : chicagoMidnight(addDays(day, 1)).toISOString();
+    ? (from === today ? now.toISOString() : mid(from).toISOString())
+    : day === today ? now.toISOString() : mid(day).toISOString();
+  const endIso = searching ? mid(to).toISOString() : mid(addDays(day, 1)).toISOString();
 
   const cfg = supabaseConfig();
-  if (!cfg) return sampleView(f, now, today, days, day, startIso, endIso);
+  if (!cfg) return sampleView(f, now, today, days, day, startIso, endIso, tz);
 
   const qs = new URLSearchParams();
   qs.set("select", COLUMNS);
+  qs.set("city", `eq.${f.city}`);
   qs.set("start_at", `lt.${endIso}`);
   const conditions = [`or(start_at.gte.${startIso},end_at.gte.${startIso})`];
   if (f.q) conditions.push(`or(title.ilike.*${f.q}*,venue_name.ilike.*${f.q}*,neighborhood.ilike.*${f.q}*)`);
@@ -184,9 +190,10 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
 
   // The whole range, counted once per event (for the header).
   const rs = new URLSearchParams();
-  const rangeStart = from === today ? now.toISOString() : chicagoMidnight(from).toISOString();
+  const rangeStart = from === today ? now.toISOString() : mid(from).toISOString();
   rs.set("select", "id");
-  rs.set("start_at", `lt.${chicagoMidnight(to).toISOString()}`);
+  rs.set("city", `eq.${f.city}`);
+  rs.set("start_at", `lt.${mid(to).toISOString()}`);
   const rc = [`or(start_at.gte.${rangeStart},end_at.gte.${rangeStart})`];
   if (f.q) rc.push(`or(title.ilike.*${f.q}*,venue_name.ilike.*${f.q}*,neighborhood.ilike.*${f.q}*)`);
   if (f.price === "free") rs.set("is_free", "is.true");
@@ -217,10 +224,11 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
         p_q: f.q || null,
         p_hours: f.times.length ? allowedHours(f.times) : null,
         p_weekend_any: f.weekendAny,
+        p_city: f.city,
       }),
     }),
     fetch(`${cfg.url}/rest/v1/upcoming_events?${rs}`, { headers: { ...headers, Prefer: "count=exact" }, cache: "no-store" }),
-    fetch(`${cfg.url}/rest/v1/upcoming_events?select=id&limit=1`, { headers: { ...headers, Prefer: "count=exact" }, next: { revalidate: 300 } }),
+    fetch(`${cfg.url}/rest/v1/upcoming_events?select=id&limit=1&city=eq.${f.city}`, { headers: { ...headers, Prefer: "count=exact" }, next: { revalidate: 300 } }),
   ]);
   if (!eventsRes.ok) throw new LoadError(eventsRes.status, await eventsRes.text());
   // Counts are a nice-to-have: without them (e.g. before migration 0008) the page still works.
@@ -255,10 +263,10 @@ export function timeFilterHours(f: Filters, day: string): number[] | null {
   return allowedHours(f.times);
 }
 
-export async function getNeighborhoods(): Promise<string[]> {
+export async function getNeighborhoods(city: CitySlug = DEFAULT_CITY): Promise<string[]> {
   const cfg = supabaseConfig();
-  if (!cfg) return SAMPLE_NEIGHBORHOODS;
-  const res = await fetch(`${cfg.url}/rest/v1/upcoming_neighborhoods?select=neighborhood&order=neighborhood.asc`, {
+  if (!cfg) return city === "chicago" ? SAMPLE_NEIGHBORHOODS : [];
+  const res = await fetch(`${cfg.url}/rest/v1/upcoming_neighborhoods?select=neighborhood&order=neighborhood.asc&city=eq.${city}`, {
     headers: { apikey: cfg.key },
     next: { revalidate: 900 },
   });
@@ -268,10 +276,12 @@ export async function getNeighborhoods(): Promise<string[]> {
 
 // ---------------------------------------------------------------- sample data (no Supabase)
 
-function sampleView(f: Filters, now: Date, today: string, days: string[], day: string, startIso: string, endIso: string): DayView {
+function sampleView(f: Filters, now: Date, today: string, days: string[], day: string, startIso: string, endIso: string, tz: string): DayView {
+  const mid = (d: string) => chicagoMidnight(d, tz);
+  if (f.city !== "chicago") return { today, days, day, counts: {}, events: [], total: 0, rangeTotal: 0, allTotal: 0, sample: true, searching: !!f.q };
   const q = f.q.toLowerCase();
   const rows = SAMPLE_EVENTS.map((e) => {
-    const s = chicagoMidnight(addDays(today, e.day)).getTime() + e.minutes * 60_000;
+    const s = mid(addDays(today, e.day)).getTime() + e.minutes * 60_000;
     return {
       ...e.row,
       start_at: new Date(s).toISOString(),
@@ -284,7 +294,7 @@ function sampleView(f: Filters, now: Date, today: string, days: string[], day: s
     .filter((e) => !q || [e.title, e.venue_name, e.neighborhood].some((v) => v?.toLowerCase().includes(q)))
     .sort((a, b) => a.start_at.localeCompare(b.start_at));
 
-  const hourOf = (iso: string) => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", hour: "numeric", hourCycle: "h23" }).format(new Date(iso)));
+  const hourOf = (iso: string) => Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).format(new Date(iso)));
   const timeOk = (e: EventRow, d: string) => {
     const hours = timeFilterHours(f, d);
     return !hours || (!isAllDay(e.start_at, e.end_at) && hours.includes(hourOf(e.start_at)));
@@ -294,15 +304,15 @@ function sampleView(f: Filters, now: Date, today: string, days: string[], day: s
   const counts: Record<string, number> = {};
   for (let i = 0; i < WINDOW_DAYS; i++) {
     const d = addDays(today, i);
-    const s = d === today ? now.toISOString() : chicagoMidnight(d).toISOString();
-    const n = rows.filter((e) => overlaps(e, s, chicagoMidnight(addDays(d, 1)).toISOString(), d)).length;
+    const s = d === today ? now.toISOString() : mid(d).toISOString();
+    const n = rows.filter((e) => overlaps(e, s, mid(addDays(d, 1)).toISOString(), d)).length;
     if (n) counts[d] = n;
   }
   const events = rows.filter((e) => overlaps(e, startIso, endIso, day));
   const rangeTotal = rows.filter((e) =>
-    days.some((d) => overlaps(e, d === today ? now.toISOString() : chicagoMidnight(d).toISOString(), chicagoMidnight(addDays(d, 1)).toISOString(), d)),
+    days.some((d) => overlaps(e, d === today ? now.toISOString() : mid(d).toISOString(), mid(addDays(d, 1)).toISOString(), d)),
   ).length;
-  const list = f.q ? rows.filter((e) => days.some((d) => overlaps(e, d === today ? now.toISOString() : chicagoMidnight(d).toISOString(), chicagoMidnight(addDays(d, 1)).toISOString(), d))) : events;
+  const list = f.q ? rows.filter((e) => days.some((d) => overlaps(e, d === today ? now.toISOString() : mid(d).toISOString(), mid(addDays(d, 1)).toISOString(), d))) : events;
   return { today, days, day, counts, events: list.slice(0, f.limit), total: list.length, rangeTotal, allTotal: SAMPLE_EVENTS.length, sample: true, searching: !!f.q };
 }
 

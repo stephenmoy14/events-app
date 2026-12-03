@@ -1,13 +1,19 @@
 import Link from "next/link";
 import { category, SOURCE_NAMES } from "@/lib/categories";
-import { chicagoDate, formatTime, isAllDay, TZ } from "@/lib/dates";
+import { chicagoDate, formatTime, isAllDay } from "@/lib/dates";
+import { tzOf } from "@/lib/cities";
 import { googleCalendarUrl } from "@/lib/calendar-links";
 import type { EventRow } from "@/lib/events";
 import { SITE_URL } from "@/lib/site";
 import { EventMenu } from "./event-menu";
 import { SaveStar } from "./save-star";
 
-const shortDate = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "short", day: "numeric" });
+const shortDates = new Map<string, Intl.DateTimeFormat>();
+const shortDate = (tz: string) => {
+  let f = shortDates.get(tz);
+  if (!f) shortDates.set(tz, (f = new Intl.DateTimeFormat("en-US", { timeZone: tz, month: "short", day: "numeric" })));
+  return f;
+};
 
 /** One event in a list. `save` adds the save button: signed in → toggles; signed out → sign in. */
 export function EventItem({ e, untilFor, save, classic }: {
@@ -17,20 +23,21 @@ export function EventItem({ e, untilFor, save, classic }: {
   classic?: { slug: string; name: string } | null;
 }) {
   const cat = category(e.category_group);
-  const allDay = isAllDay(e.start_at, e.end_at);
+  const tz = tzOf(e.city);
+  const allDay = isAllDay(e.start_at, e.end_at, tz);
   const where = [e.venue_name, e.neighborhood && !e.venue_name?.includes(e.neighborhood) ? e.neighborhood : null]
     .filter(Boolean)
     .join(", ");
   const price = priceText(e);
-  let when = allDay ? "All day" : formatTime(e.start_at);
+  let when = allDay ? "All day" : formatTime(e.start_at, tz);
   if (untilFor && e.end_at) {
     // Started on an earlier day: show when it ends instead of when it began.
     const end = new Date(e.end_at);
-    const endsAtMidnight = formatTime(e.end_at) === "11:59pm";
+    const endsAtMidnight = formatTime(e.end_at, tz) === "11:59pm";
     when =
-      chicagoDate(end) === untilFor
-        ? endsAtMidnight ? "All day" : `Until ${formatTime(e.end_at)}`
-        : `Until ${shortDate.format(end)}`;
+      chicagoDate(end, tz) === untilFor
+        ? endsAtMidnight ? "All day" : `Until ${formatTime(e.end_at, tz)}`
+        : `Until ${shortDate(tz).format(end)}`;
   }
   return (
     <li className="event" id={`ev-${e.id}`}>

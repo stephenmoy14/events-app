@@ -3,6 +3,7 @@ import { chicagoDate } from "./dates";
 import { SAMPLE_CLASSICS } from "./sample";
 
 export type Classic = {
+  city?: string;
   slug: string; name: string; type: ClassicType; tags: string[]; area: string; community_area: string | null;
   address: string; lat: number; lon: number; since: number | null; why: string; tips: string[];
   website: string | null; ages: "all" | "21+"; months: number[] | null;
@@ -20,10 +21,11 @@ export const isClassicType = (t: string | undefined): t is ClassicType => !!t &&
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** All classics still in the file and not closed. Empty list if the table isn't there yet. */
-export async function getClassics(): Promise<Classic[]> {
+export async function getClassics(city?: string): Promise<Classic[]> {
   const cfg = supabaseConfig();
-  if (!cfg) return SAMPLE_CLASSICS as Classic[];
-  const r = await fetch(`${cfg.url}/rest/v1/classics?select=*&in_file=is.true&status=neq.closed&order=name`, {
+  if (!cfg) return !city || city === "chicago" ? (SAMPLE_CLASSICS as Classic[]) : [];
+  const where = city ? `&city=eq.${encodeURIComponent(city)}` : "";
+  const r = await fetch(`${cfg.url}/rest/v1/classics?select=*&in_file=is.true&status=neq.closed&order=name${where}`, {
     headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}` },
     next: { revalidate: 600 },
   }).catch(() => null);
@@ -68,6 +70,7 @@ function hash(s: string): number {
  * (the Christkindlmarket in December, beaches in July).
  */
 export function spotlight(all: Classic[], dayIso = chicagoDate(new Date())): Classic | null {
+  // dayIso is "today" in the city being browsed (the page passes it).
   const eligible = all.filter((c) => c.ages === "all" && goodNow(c, Number(dayIso.slice(5, 7))));
   if (!eligible.length) return null;
   const order = [...all].sort((a, b) => hash(a.slug) - hash(b.slug));
@@ -135,8 +138,9 @@ export function nameWords(name: string): string[] {
 }
 
 /** Map links: free, no API. */
+const CITY_SUFFIX: Record<string, string> = { chicago: ", Chicago, IL", ny: ", New York, NY" };
 export const hoursUrl = (c: Classic) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.name}, ${c.address}${/,/.test(c.address) ? "" : ", Chicago, IL"}`)}`;
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.name}, ${c.address}${/,/.test(c.address) ? "" : CITY_SUFFIX[c.city ?? "chicago"] ?? ""}`)}`;
 export const directionsUrl = (c: Pick<Classic, "lat" | "lon">) =>
   `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}`;
 

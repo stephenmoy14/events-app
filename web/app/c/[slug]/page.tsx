@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flag } from "@/app/flag";
 import { CLASSIC_TYPES, directionsUrl, eventsAt, getClassic, getClassics, hoursUrl, seasonText } from "@/lib/classics";
-import { chicagoDate, formatTime, isAllDay, TZ } from "@/lib/dates";
+import { chicagoDate, formatTime, isAllDay } from "@/lib/dates";
+import { tzOf } from "@/lib/cities";
 import { SITE_URL } from "@/lib/site";
 import { ClassicsNearby, EatNearby } from "../../nearby";
 import { ReportForm } from "../../report-form";
@@ -11,7 +12,7 @@ import { ReportForm } from "../../report-form";
 export const revalidate = 600;
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ reported?: string }> };
-const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", month: "short", day: "numeric" });
+const dayFmt = (tz: string) => new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric" });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getClassic((await params).slug);
@@ -29,14 +30,16 @@ export default async function ClassicPage({ params, searchParams }: Props) {
   const events = await eventsAt(c);
   const season = seasonText(c);
   const here = `/c/${c.slug}`;
-  const today = chicagoDate(new Date());
+  const tz = tzOf(c.city);
+  const list = `/${c.city ?? "chicago"}/classics`;
+  const today = chicagoDate(new Date(), tz);
 
   return (
     <div className="shell narrow">
       <header className="masthead">
         <h1 className="page-title">Classics</h1>
         <Flag />
-        <p className="crumbs"><Link href="/classics">All classics</Link> › <Link href={`/classics?type=${c.type}`}>{CLASSIC_TYPES[c.type]}</Link></p>
+        <p className="crumbs"><Link href={list}>All classics</Link> › <Link href={`${list}?type=${c.type}`}>{CLASSIC_TYPES[c.type]}</Link></p>
         <h2 className="list-title">{c.name}</h2>
         <p className="summary">
           {CLASSIC_TYPES[c.type]} · {c.area}{c.since ? ` · since ${c.since}` : ""}{c.ages === "21+" ? " · 21+" : ""}
@@ -67,8 +70,8 @@ export default async function ClassicPage({ params, searchParams }: Props) {
               {events.map((e) => (
                 <li key={e.id}>
                   <span className="me-when">
-                    {chicagoDate(new Date(e.start_at)) === today ? "Today" : dayFmt.format(new Date(e.start_at))}
-                    {isAllDay(e.start_at, e.end_at) ? "" : `, ${formatTime(e.start_at)}`}
+                    {chicagoDate(new Date(e.start_at), tz) === today ? "Today" : dayFmt(tz).format(new Date(e.start_at))}
+                    {isAllDay(e.start_at, e.end_at, tz) ? "" : `, ${formatTime(e.start_at, tz)}`}
                   </span>
                   <Link href={`/e/${e.id}`}>{e.title}</Link>
                 </li>

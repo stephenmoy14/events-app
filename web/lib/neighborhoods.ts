@@ -81,9 +81,9 @@ export function areaLabel(name: string): string {
 }
 
 /** If text is a neighborhood's name or everyday name, the community area it means. */
-export function areaFor(text: string): string | null {
+export function areaFor(text: string, city: string = "chicago"): string | null {
   const t = text.trim().toLowerCase();
-  if (!t) return null;
+  if (!t || city !== "chicago") return null;   // New York's neighborhood names arrive in step 5
   for (const { areas } of SIDES) for (const a of areas) if (a.toLowerCase() === t) return a;
   for (const [area, names] of Object.entries(ALSO_KNOWN_AS)) if (names.some((n) => n.toLowerCase() === t)) return area;
   return null;

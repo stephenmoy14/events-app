@@ -1,14 +1,15 @@
 import { getSavedEvents } from "@/lib/account";
 import { classicMatcher, getClassics } from "@/lib/classics";
 import { Flag } from "@/app/flag";
-import { chicagoDate, chicagoMidnight, TZ } from "@/lib/dates";
+import { chicagoDate, dayDate, dayFormat } from "@/lib/dates";
+import { tzOf } from "@/lib/cities";
 import { dayLabel } from "../day-strip";
 import { EventItem } from "../event-item";
 import { LocalSaved } from "./local-saved";
 
 export const dynamic = "force-dynamic";
 
-const longDate = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "long", day: "numeric" });
+const longDate = dayFormat({ month: "long", day: "numeric" });
 
 export default async function Saved() {
   const [{ user, events, savedCount }, classics] = await Promise.all([getSavedEvents(), getClassics()]);
@@ -34,7 +35,8 @@ export default async function Saved() {
   const today = chicagoDate(new Date());
   const byDay = new Map<string, typeof events>();
   for (const e of events) {
-    const d = chicagoDate(new Date(e.start_at)) < today ? today : chicagoDate(new Date(e.start_at));
+    const own = chicagoDate(new Date(e.start_at), tzOf(e.city));
+    const d = own < today ? today : own;
     if (!byDay.has(d)) byDay.set(d, []);
     byDay.get(d)!.push(e);
   }
@@ -64,7 +66,7 @@ export default async function Saved() {
                 <h2 id={`d-${d}`}>
                   <span className="marker" aria-hidden="true" />
                   <span className="day">{dayLabel(d, today)}</span>
-                  <span className="date">{longDate.format(chicagoMidnight(d))}</span>
+                  <span className="date">{longDate.format(dayDate(d))}</span>
                 </h2>
                 <ul className="events">
                   {list.map((e) => (

@@ -26,7 +26,7 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
   // state); changes made in the form keep them, and the sheet's scroll, as they are.
   const k = hrefWith(filters, { day });
   return (
-    <form id="filters" className="filters" method="get" action="/" aria-label="Filter events">
+    <form id="filters" className="filters" method="get" action={`/${filters.city}`} aria-label="Filter events">
       <div hidden>
       <Stable k={k}>
       {/* Keep the chosen day and custom dates when other filters change; dropped when "When" changes. */}

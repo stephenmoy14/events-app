@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 type Suggestion = { kind: "venue" | "area" | "event" | "category"; label: string; value: string; events?: number; hint?: string };
@@ -13,6 +14,7 @@ export function SearchBox({ defaultValue }: { defaultValue: string }) {
   const [active, setActive] = useState(-1);
   const input = useRef<HTMLInputElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const city = usePathname().split("/")[1] || "chicago";
 
   useEffect(() => {
     clearTimeout(timer.current);
@@ -22,14 +24,14 @@ export function SearchBox({ defaultValue }: { defaultValue: string }) {
       return;
     }
     timer.current = setTimeout(async () => {
-      const res = await fetch(`/api/suggest?q=${encodeURIComponent(q)}`).catch(() => null);
+      const res = await fetch(`/api/suggest?city=${city}&q=${encodeURIComponent(q)}`).catch(() => null);
       const j = res?.ok ? await res.json() : { suggestions: [] };
       setItems(j.suggestions ?? []);
       setActive(-1);
       setOpen(true);
     }, 180);
     return () => clearTimeout(timer.current);
-  }, [value, defaultValue]);
+  }, [value, defaultValue, city]);
 
   function choose(s: Suggestion) {
     const form = input.current?.form;

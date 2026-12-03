@@ -12,40 +12,45 @@ const laptop = { width: 1000, height: 760 };
 // [name, viewport, path, fullPage, before-screenshot action]
 const openSheet = async (p) => { await p.click(".sheet-toggle"); await p.waitForTimeout(150); };
 const shots = [
-  ["desktop-week", desktop, "/?when=week", false],
-  ["desktop-filtered", desktop, "/?when=week&cat=music&cat=comedy&price=20&time=evening&time=night&wkend=1", false],
-  ["mobile-week", phone, "/?when=week", false],
-  ["mobile-scrolled", phone, "/?when=week", false, async (p) => p.evaluate(() => window.scrollTo(0, 700))],
-  ["mobile-filtered", phone, "/?when=week&cat=music&price=20&time=evening&wkend=1", false],
-  ["mobile-sheet", phone, "/?when=week&cat=music", false, openSheet],
-  ["mobile-sheet-lower", phone, "/?when=week&cat=music", false, async (p) => { await openSheet(p); await p.evaluate(() => document.querySelector(".sheet-body").scrollTo(0, 700)); }],
-  ["mobile-custom-sheet", phone, "/?when=custom&from=__DAY2__&to=__DAY6__", false, openSheet],
+  ["desktop-week", desktop, "/chicago?when=week", false],
+  ["desktop-filtered", desktop, "/chicago?when=week&cat=music&cat=comedy&price=20&time=evening&time=night&wkend=1", false],
+  ["mobile-week", phone, "/chicago?when=week", false],
+  ["mobile-scrolled", phone, "/chicago?when=week", false, async (p) => p.evaluate(() => window.scrollTo(0, 700))],
+  ["mobile-filtered", phone, "/chicago?when=week&cat=music&price=20&time=evening&wkend=1", false],
+  ["mobile-sheet", phone, "/chicago?when=week&cat=music", false, openSheet],
+  ["mobile-sheet-lower", phone, "/chicago?when=week&cat=music", false, async (p) => { await openSheet(p); await p.evaluate(() => document.querySelector(".sheet-body").scrollTo(0, 700)); }],
+  ["mobile-custom-sheet", phone, "/chicago?when=custom&from=__DAY2__&to=__DAY6__", false, openSheet],
   ["mobile-login", phone, "/login", false],
-  ["mobile-menu", phone, "/?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
-  ["mobile-saved-nudge", phone, "/?when=week", false, async (p) => { await p.click(".event .save"); await p.waitForTimeout(300); }],
+  ["mobile-pick-city", phone, "/?pick=1", false],
+  ["desktop-pick-city", desktop, "/?pick=1", false],
+  ["mobile-city-menu", phone, "/chicago?when=week", false, async (p) => { await p.click(".city-switch > summary"); await p.waitForTimeout(150); }],
+  ["legacy-redirect", phone, "/?when=week&cat=music", false],
+  ["mobile-menu", phone, "/chicago?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
+  ["mobile-saved-nudge", phone, "/chicago?when=week", false, async (p) => { await p.click(".event .save"); await p.waitForTimeout(300); }],
   ["mobile-event-page", phone, "/e/__FIRST__", false],
-  ["mobile-calendar-open", phone, "/?when=custom", false, async (p) => { await openSheet(p); }],
-  ["mobile-calendar-picking", phone, "/?when=custom&from=__DAY2__&to=__DAY2__&pick=1", false, async (p) => { await openSheet(p); }],
-  ["mobile-calendar-picked", phone, "/?when=custom&from=__DAY2__&to=__DAY6__", false, async (p) => { await openSheet(p); }],
-  ["mobile-where", phone, "/?when=week&hood=Lower%20West%20Side", false, async (p) => { await openSheet(p); await p.evaluate(() => document.querySelector(".hood-field").scrollIntoView()); }],
-  ["mobile-suggest", phone, "/?when=week", false, async (p) => { await p.fill("#q", "pil"); await p.waitForTimeout(800); }],
-  ["mobile-search", phone, "/?when=week&q=jazz", false],
-  ["mobile-pilsen", phone, "/?when=week&q=pilsen", false],
-  ["mobile-list-picker", phone, "/?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.click("text=Add to a shared list"); await p.waitForTimeout(600); }],
+  ["mobile-calendar-open", phone, "/chicago?when=custom", false, async (p) => { await openSheet(p); }],
+  ["mobile-calendar-picking", phone, "/chicago?when=custom&from=__DAY2__&to=__DAY2__&pick=1", false, async (p) => { await openSheet(p); }],
+  ["mobile-calendar-picked", phone, "/chicago?when=custom&from=__DAY2__&to=__DAY6__", false, async (p) => { await openSheet(p); }],
+  ["mobile-where", phone, "/chicago?when=week&hood=Lower%20West%20Side", false, async (p) => { await openSheet(p); await p.evaluate(() => document.querySelector(".hood-field").scrollIntoView()); }],
+  ["mobile-suggest", phone, "/chicago?when=week", false, async (p) => { await p.fill("#q", "pil"); await p.waitForTimeout(800); }],
+  ["mobile-search", phone, "/chicago?when=week&q=jazz", false],
+  ["mobile-pilsen", phone, "/chicago?when=week&q=pilsen", false],
+  ["mobile-list-picker", phone, "/chicago?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.click("text=Add to a shared list"); await p.waitForTimeout(600); }],
   ["mobile-lists", phone, "/lists", false],
-  ["mobile-classics", phone, "/classics", false],
+  ["mobile-classics", phone, "/chicago/classics", false],
   ["mobile-classic-event", phone, "/e/__GREENMILL__", false, async (p) => { await p.evaluate(() => window.scrollTo(0, 500)); }],
-  ["laptop-home", laptop, "/?when=week", false],
-  ["laptop-classics", laptop, "/classics", false],
+  ["laptop-home", laptop, "/chicago?when=week", false],
+  ["laptop-classics", laptop, "/chicago/classics", false],
   ["mobile-classic-page", phone, "/c/green-mill", false],
-  ["desktop-home-spotlight", desktop, "/?when=week", false],
+  ["desktop-home-spotlight", desktop, "/chicago?when=week", false],
   // dark-* run with the device set to dark mode
-  ["dark-desktop-filtered", desktop, "/?when=week&cat=music&cat=comedy&price=20", false],
-  ["dark-mobile-week", phone, "/?when=week", false],
-  ["dark-mobile-sheet", phone, "/?when=week&cat=music", false, openSheet],
-  ["dark-mobile-calendar", phone, "/?when=custom&from=__DAY2__&to=__DAY2__&pick=1", false, openSheet],
-  ["dark-mobile-menu", phone, "/?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
+  ["dark-desktop-filtered", desktop, "/chicago?when=week&cat=music&cat=comedy&price=20", false],
+  ["dark-mobile-week", phone, "/chicago?when=week", false],
+  ["dark-mobile-sheet", phone, "/chicago?when=week&cat=music", false, openSheet],
+  ["dark-mobile-calendar", phone, "/chicago?when=custom&from=__DAY2__&to=__DAY2__&pick=1", false, openSheet],
+  ["dark-mobile-menu", phone, "/chicago?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
   ["dark-mobile-event-page", phone, "/e/__FIRST__", false],
+  ["dark-desktop-pick-city", desktop, "/?pick=1", false],
 ];
 
 const dayN = (n) => new Date(Date.now() + n * 86400_000).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
@@ -63,6 +68,7 @@ for (const [name, viewport, path, fullPage, action] of shots) {
     url = url.replace("__GREENMILL__", gm?.id ?? "none");
   }
   await page.goto(base + url, { waitUntil: "networkidle" });
+  if (name === "legacy-redirect") console.log(`REDIRECT ${url} -> ${page.url().replace(base, "")}`);
   if (action) await action(page);
   await page.waitForTimeout(200);
   await page.screenshot({ path: `${out}/${name}.jpg`, type: "jpeg", quality: 70, fullPage });
@@ -71,7 +77,7 @@ for (const [name, viewport, path, fullPage, action] of shots) {
 // Jump check: tapping filters should leave the page and the sheet where they were.
 async function jumpCheck(label, viewport, prep, scroller) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1 });
-  await page.goto(base + "/?when=week", { waitUntil: "networkidle" });
+  await page.goto(base + "/chicago?when=week", { waitUntil: "networkidle" });
   await prep(page);
   const before = await page.evaluate(scroller);
   const steps = [];
@@ -102,7 +108,7 @@ await jumpCheck("desktop", desktop, async (p) => {
 // Day arrows: from the top the page stays put; from deep in the list it returns to the list top.
 {
   const page = await browser.newPage({ viewport: desktop, deviceScaleFactor: 1 });
-  await page.goto(base + "/?when=week", { waitUntil: "networkidle" });
+  await page.goto(base + "/chicago?when=week", { waitUntil: "networkidle" });
   const res = [];
   for (const start of [0, 1500]) {
     await page.evaluate((y) => window.scrollTo(0, y), start);

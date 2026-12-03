@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Flag } from "@/app/flag";
 import { getAccount } from "@/lib/account";
-import { chicagoDate, chicagoMidnight, TZ } from "@/lib/dates";
+import { chicagoDate, dayDate, dayFormat } from "@/lib/dates";
+import { tzOf } from "@/lib/cities";
 import { getSharedList } from "@/lib/lists";
 import { classicMatcher, getClassics } from "@/lib/classics";
 import { dayLabel } from "../../day-strip";
@@ -13,7 +14,7 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ code: string }> };
 
-const longDate = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "long", day: "numeric" });
+const longDate = dayFormat({ month: "long", day: "numeric" });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const list = await getSharedList((await params).code);
@@ -31,7 +32,8 @@ export default async function SharedListPage({ params }: Props) {
   const today = chicagoDate(new Date());
   const byDay = new Map<string, typeof list.events>();
   for (const e of list.events) {
-    const d = chicagoDate(new Date(e.start_at)) < today ? today : chicagoDate(new Date(e.start_at));
+    const own = chicagoDate(new Date(e.start_at), tzOf(e.city));
+    const d = own < today ? today : own;
     if (!byDay.has(d)) byDay.set(d, []);
     byDay.get(d)!.push(e);
   }
@@ -92,7 +94,7 @@ export default async function SharedListPage({ params }: Props) {
                 <h2 id={`d-${d}`}>
                   <span className="marker" aria-hidden="true" />
                   <span className="day">{dayLabel(d, today)}</span>
-                  <span className="date">{longDate.format(chicagoMidnight(d))}</span>
+                  <span className="date">{longDate.format(dayDate(d))}</span>
                 </h2>
                 <ul className="events">
                   {events.map((e) => (

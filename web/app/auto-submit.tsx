@@ -22,8 +22,9 @@ export function AutoSubmit({ formId }: { formId: string }) {
     const go = () => {
       const params = new URLSearchParams();
       for (const [k, v] of new FormData(form)) if (typeof v === "string" && v !== "") params.append(k, v);
-      markFormNav(`/?${params}`);
-      startTransition(() => router.push(`/?${params}`, { scroll: false }));
+      const base = form.getAttribute("action") || "/";
+      markFormNav(`${base}?${params}`);
+      startTransition(() => router.push(`${base}?${params}`, { scroll: false }));
     };
     const onChange = (e: Event) => {
       const t = e.target as HTMLInputElement;

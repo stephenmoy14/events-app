@@ -1,5 +1,6 @@
 import { SOURCE_NAMES } from "./categories";
 import { isAllDay } from "./dates";
+import { tzOf } from "./cities";
 import type { EventRow } from "./events";
 
 const stamp = (d: Date) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""); // 20261120T010000Z
@@ -12,7 +13,7 @@ const ymd = (iso: string) =>
 function span(e: EventRow): { allDay: boolean; start: Date; end: Date } {
   const start = new Date(e.start_at);
   const end = e.end_at ? new Date(e.end_at) : new Date(start.getTime() + 2 * 3600_000);
-  return { allDay: isAllDay(e.start_at, e.end_at), start, end };
+  return { allDay: isAllDay(e.start_at, e.end_at, tzOf(e.city)), start, end };
 }
 
 function nextDay(yyyymmdd: string): string {

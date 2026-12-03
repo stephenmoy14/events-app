@@ -45,7 +45,7 @@ export async function getSavedEvents(): Promise<{ user: User | null; events: Eve
 export function filtersQuery(params: URLSearchParams): string {
   const keep = new URLSearchParams();
   for (const [k, v] of params) {
-    if (["when", "from", "to", "cat", "price", "time", "wkend", "hood", "q"].includes(k) && v) keep.append(k, v);
+    if (["city", "when", "from", "to", "cat", "price", "time", "wkend", "hood", "q"].includes(k) && v) keep.append(k, v);
   }
   return keep.toString();
 }

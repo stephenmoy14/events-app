@@ -4,7 +4,8 @@ import Link from "next/link";
 import { getAccount } from "@/lib/account";
 import { googleCalendarUrl } from "@/lib/calendar-links";
 import { category, SOURCE_NAMES } from "@/lib/categories";
-import { chicagoDate, chicagoMidnight, formatTime, isAllDay, TZ } from "@/lib/dates";
+import { chicagoDate, dayDate, dayFormat, formatTime, isAllDay } from "@/lib/dates";
+import { tzOf } from "@/lib/cities";
 import { getEventsByIds } from "@/lib/events";
 import { classicMatcher, CLASSIC_TYPES, getClassics } from "@/lib/classics";
 import { ClassicsNearby, EatNearby } from "../../nearby";
@@ -18,13 +19,14 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ id: string }> };
 
-const fullDate = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long", month: "long", day: "numeric" });
+const fullDate = dayFormat({ weekday: "long", month: "long", day: "numeric" });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
   const [e] = await getEventsByIds([id]).catch(() => []);
   if (!e) return { title: "Event not found | Chicago, for last-minute planners" };
-  const when = `${fullDate.format(new Date(e.start_at))}${isAllDay(e.start_at, e.end_at) ? "" : `, ${formatTime(e.start_at)}`}`;
+  const tz = tzOf(e.city);
+  const when = `${fullDate.format(dayDate(chicagoDate(new Date(e.start_at), tz)))}${isAllDay(e.start_at, e.end_at, tz) ? "" : `, ${formatTime(e.start_at, tz)}`}`;
   const description = [when, e.venue_name, priceText(e)].filter(Boolean).join(" · ");
   return {
     title: `${e.title} | Chicago, for last-minute planners`,
@@ -49,14 +51,16 @@ export default async function EventPage({ params }: Props) {
         <main className="panel">
           <h2>This event has ended</h2>
           <p>It’s no longer listed. Plenty else is on, though.</p>
-          <p><Link href="/?when=week">See what’s on this week</Link></p>
+          <p><Link href="/chicago?when=week">See what’s on this week</Link></p>
         </main>
       </div>
     );
   }
 
-  const day = chicagoDate(new Date(e.start_at));
-  const allDay = isAllDay(e.start_at, e.end_at);
+  const tz = tzOf(e.city);
+  const home = `/${e.city ?? "chicago"}`;
+  const day = chicagoDate(new Date(e.start_at), tz);
+  const allDay = isAllDay(e.start_at, e.end_at, tz);
   const cat = category(e.category_group);
   const source = SOURCE_NAMES[e.source_name] ?? e.source_name;
   const price = priceText(e);
@@ -78,8 +82,8 @@ export default async function EventPage({ params }: Props) {
         <dl className="ep-facts">
           <dt>When</dt>
           <dd>
-            {fullDate.format(chicagoMidnight(day))}
-            {allDay ? ", all day" : `, ${formatTime(e.start_at)}${e.end_at ? ` to ${formatTime(e.end_at)}` : ""}`}
+            {fullDate.format(dayDate(day))}
+            {allDay ? ", all day" : `, ${formatTime(e.start_at, tz)}${e.end_at ? ` to ${formatTime(e.end_at, tz)}` : ""}`}
           </dd>
           {e.venue_name ? (<><dt>Where</dt><dd>{e.venue_name}{e.neighborhood ? `, ${e.neighborhood}` : ""}</dd></>) : null}
           {price ? (<><dt>Price</dt><dd className={e.is_free ? "price free" : "price"}>{price}</dd></>) : null}
@@ -96,7 +100,7 @@ export default async function EventPage({ params }: Props) {
         </div>
 
         <p className="ep-more">
-          <Link href={`/?when=custom&from=${day}&to=${day}&day=${day}`}>Everything else on {fullDate.format(chicagoMidnight(day))}</Link>
+          <Link href={`${home}?when=custom&from=${day}&to=${day}&day=${day}`}>Everything else on {fullDate.format(dayDate(day))}</Link>
         </p>
         {classic ? (
           <section className="about-venue">

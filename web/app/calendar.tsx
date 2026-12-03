@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { addDays, chicagoMidnight, TZ, weekday } from "@/lib/dates";
+import { addDays, dayDate, dayFormat, weekday } from "@/lib/dates";
 import { type Filters, hrefWith, PAGE_SIZE, WINDOW_DAYS } from "@/lib/events";
 
 const monthName = new Intl.DateTimeFormat("en-US", { timeZone: "UTC", month: "long", year: "numeric" });
-const longDay = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long", month: "long", day: "numeric" });
-const boxDay = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", month: "short", day: "numeric" });
+const longDay = dayFormat({ weekday: "long", month: "long", day: "numeric" });
+const boxDay = dayFormat({ weekday: "short", month: "short", day: "numeric" });
 
 /**
  * Range picker for "Custom": tap a start date, then an end date. Each date shows how many
@@ -33,12 +33,12 @@ export function RangeCalendar({ f, today, range, counts }: {
       <summary className="cal-boxes">
         <span className={`box ${!f.from || !choosingEnd ? (picked ? "" : "active") : ""}`}>
           <small>From</small>
-          {f.from ? boxDay.format(chicagoMidnight(start)) : "Pick a date"}
+          {f.from ? boxDay.format(dayDate(start)) : "Pick a date"}
         </span>
         <span className="arrow-to" aria-hidden="true">→</span>
         <span className={`box ${choosingEnd ? "active" : ""}`}>
           <small>To</small>
-          {picked ? boxDay.format(chicagoMidnight(end)) : choosingEnd ? "Pick a date" : "–"}
+          {picked ? boxDay.format(dayDate(end)) : choosingEnd ? "Pick a date" : "–"}
         </span>
         {picked ? <span className="change">Change</span> : null}
       </summary>
@@ -87,7 +87,7 @@ export function RangeCalendar({ f, today, range, counts }: {
                         <Link
                           scroll={false}
                           href={linkFor(d)}
-                          aria-label={`${longDay.format(chicagoMidnight(d))}${hasCounts ? `: ${n} ${n === 1 ? "event" : "events"}` : ""}`}
+                          aria-label={`${longDay.format(dayDate(d))}${hasCounts ? `: ${n} ${n === 1 ? "event" : "events"}` : ""}`}
                           aria-pressed={inRange || undefined}
                         >
                           <span className="dn">{Number(d.slice(8))}</span>

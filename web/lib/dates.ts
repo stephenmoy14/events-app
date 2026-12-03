@@ -1,13 +1,32 @@
+/** Chicago's time zone; other cities pass their own (see lib/cities.ts). */
 export const TZ = "America/Chicago";
 
-/** YYYY-MM-DD for an instant, in Chicago. */
-export function chicagoDate(d: Date): string {
-  return new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+/** YYYY-MM-DD for an instant, in a city's time zone (Chicago by default). */
+export function chicagoDate(d: Date, tz: string = TZ): string {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+}
+export const localDate = chicagoDate;
+
+/**
+ * A calendar day (YYYY-MM-DD) as a Date at noon UTC. Format it with timeZone "UTC" to get
+ * day names and dates ("Friday", "December 5") that are right in every city.
+ */
+export function dayDate(ymd: string): Date {
+  const [y, m, d] = ymd.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d, 12));
+}
+const fmtCache = new Map<string, Intl.DateTimeFormat>();
+/** Cached formatter for calendar days (timeZone UTC; pass dayDate(ymd)). */
+export function dayFormat(opts: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const key = JSON.stringify(opts);
+  let f = fmtCache.get(key);
+  if (!f) fmtCache.set(key, (f = new Intl.DateTimeFormat("en-US", { ...opts, timeZone: "UTC" })));
+  return f;
 }
 
-/** Minutes east of UTC for Chicago at a given instant (-300 or -360). */
-function chicagoOffsetMinutes(d: Date): number {
-  const parts = new Intl.DateTimeFormat("en-US", { timeZone: TZ, timeZoneName: "longOffset" })
+/** Minutes east of UTC for a time zone at a given instant. */
+function chicagoOffsetMinutes(d: Date, tz: string = TZ): number {
+  const parts = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "longOffset" })
     .formatToParts(d)
     .find((p) => p.type === "timeZoneName")?.value ?? "GMT-06:00";
   const m = parts.match(/GMT([+-])(\d{2}):(\d{2})/);
@@ -16,11 +35,11 @@ function chicagoOffsetMinutes(d: Date): number {
   return sign * (Number(m[2]) * 60 + Number(m[3]));
 }
 
-/** The UTC instant of local midnight at the start of a Chicago date (YYYY-MM-DD). */
-export function chicagoMidnight(ymd: string): Date {
+/** The UTC instant of local midnight at the start of a date (YYYY-MM-DD) in a time zone. */
+export function chicagoMidnight(ymd: string, tz: string = TZ): Date {
   const [y, mo, d] = ymd.split("-").map(Number);
-  const guess = new Date(Date.UTC(y, mo - 1, d, 6));            // ~midnight Chicago
-  const offset = chicagoOffsetMinutes(guess);
+  const guess = new Date(Date.UTC(y, mo - 1, d, 6));            // ~midnight in US time zones
+  const offset = chicagoOffsetMinutes(guess, tz);
   return new Date(Date.UTC(y, mo - 1, d) - offset * 60_000);
 }
 
@@ -87,25 +106,28 @@ export function rangeFor(when: When, today: string, custom?: { from: string | nu
   }
 }
 
-const timeFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "numeric", minute: "2-digit" });
+const timeFmts = new Map<string, Intl.DateTimeFormat>();
 
-export function formatTime(iso: string): string {
-  return timeFmt.format(new Date(iso)).replace(":00", "").replace(" AM", "am").replace(" PM", "pm");
+/** "7:30pm" in a city's time zone (Chicago by default). */
+export function formatTime(iso: string, tz: string = TZ): string {
+  let f = timeFmts.get(tz);
+  if (!f) timeFmts.set(tz, (f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", minute: "2-digit" })));
+  return f.format(new Date(iso)).replace(":00", "").replace(" AM", "am").replace(" PM", "pm");
 }
 
 /** All-day listings start at local midnight and last most of a day. */
-export function isAllDay(startIso: string, endIso: string | null): boolean {
+export function isAllDay(startIso: string, endIso: string | null, tz: string = TZ): boolean {
   const start = new Date(startIso);
-  const local = new Intl.DateTimeFormat("en-US", { timeZone: TZ, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(start);
+  const local = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(start);
   if (local !== "00:00") return false;
   return !endIso || new Date(endIso).getTime() - start.getTime() >= 20 * 3600_000;
 }
 
 export function dayHeading(ymd: string, today: string): { name: string; date: string } {
-  const d = chicagoMidnight(ymd);
-  const date = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "long", day: "numeric" }).format(d);
+  const d = dayDate(ymd);
+  const date = dayFormat({ month: "long", day: "numeric" }).format(d);
   if (ymd === today) return { name: "Today", date };
   if (ymd === addDays(today, 1)) return { name: "Tomorrow", date };
-  const name = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long" }).format(d);
+  const name = dayFormat({ weekday: "long" }).format(d);
   return { name, date };
 }

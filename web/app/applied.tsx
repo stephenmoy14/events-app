@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { category } from "@/lib/categories";
-import { chicagoMidnight, PRICE_OPTIONS, TIME_OPTIONS, TZ, WHEN_OPTIONS } from "@/lib/dates";
+import { dayDate, dayFormat, PRICE_OPTIONS, TIME_OPTIONS, WHEN_OPTIONS } from "@/lib/dates";
 import { type Filters, hrefWith, PAGE_SIZE } from "@/lib/events";
 
-const shortDay = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "short", day: "numeric" });
+const shortDay = dayFormat({ month: "short", day: "numeric" });
 
 /** What's filtered right now, as chips; × removes one. */
 export function AppliedFilters({ f, day, range, children }: {
@@ -17,7 +17,7 @@ export function AppliedFilters({ f, day, range, children }: {
     key: "when",
     label:
       f.when === "custom" && f.from
-        ? range[0] === range[1] ? shortDay.format(chicagoMidnight(range[0])) : `${shortDay.format(chicagoMidnight(range[0]))} – ${shortDay.format(chicagoMidnight(range[1]))}`
+        ? range[0] === range[1] ? shortDay.format(dayDate(range[0])) : `${shortDay.format(dayDate(range[0]))} – ${shortDay.format(dayDate(range[1]))}`
         : when,
   });
   for (const c of f.categories) {

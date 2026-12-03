@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useCurrentCity } from "./city-switcher";
 
-const TABS = [
-  { href: "/", label: "Events", match: (p: string) => p === "/" || p.startsWith("/e/") },
-  { href: "/classics", label: "Classics", match: (p: string) => p.startsWith("/classics") || p.startsWith("/c/") },
-  { href: "/saved", label: "Saved", match: (p: string) => p.startsWith("/saved") },
-  { href: "/lists", label: "Lists", match: (p: string) => p.startsWith("/lists") || p.startsWith("/l/") },
-];
-
-/** Section tabs; the current one is underlined in flag blue. */
-export function NavTabs() {
+/** Section tabs; the current one is underlined in flag blue. Events and Classics are per city. */
+export function NavTabs({ remembered }: { remembered?: string }) {
   const path = usePathname() ?? "/";
+  const city = useCurrentCity(remembered);
+  const base = city ? `/${city}` : "";
+  const TABS = [
+    { href: base || "/", label: "Events", match: (p: string) => (!!base && (p === base || p.startsWith("/e/"))) },
+    { href: city ? `${base}/classics` : "/classics", label: "Classics", match: (p: string) => /^\/[a-z]+\/classics/.test(p) || p.startsWith("/c/") },
+    { href: "/saved", label: "Saved", match: (p: string) => p.startsWith("/saved") },
+    { href: "/lists", label: "Lists", match: (p: string) => p.startsWith("/lists") || p.startsWith("/l/") },
+  ];
   return (
     <nav className="tabs" aria-label="Sections">
       {TABS.map((t) => {
