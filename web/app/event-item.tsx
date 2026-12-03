@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { category, SOURCE_NAMES } from "@/lib/categories";
 import { chicagoDate, formatTime, isAllDay, TZ } from "@/lib/dates";
 import { googleCalendarUrl } from "@/lib/calendar-links";
@@ -35,9 +36,9 @@ export function EventItem({ e, untilFor, save, classic }: {
     <li className="event" id={`ev-${e.id}`}>
       <time className="time" dateTime={e.start_at}>{when}</time>
       <div className="body">
-        <a className="title" href={e.url} target="_blank" rel="noopener noreferrer">
+        <Link className="title" href={`/e/${e.id}`}>
           {e.title}
-        </a>
+        </Link>
         {where || classic ? (
           <p className="where">
             {where}
@@ -54,7 +55,9 @@ export function EventItem({ e, untilFor, save, classic }: {
             {cat.label}
           </span>
           {price ? <span className={e.is_free ? "price free" : "price"}>{price}</span> : null}
-          <span className="src">via {SOURCE_NAMES[e.source_name] ?? e.source_name}</span>
+          <a className="src" href={e.url} target="_blank" rel="noopener noreferrer" title="Tickets and details on the source site">
+            via {SOURCE_NAMES[e.source_name] ?? e.source_name} <span aria-hidden="true">↗</span>
+          </a>
         </p>
       </div>
       <div className="ev-actions">

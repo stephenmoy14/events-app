@@ -1453,3 +1453,7 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
 .report .button { justify-self: start; }
 .report .hp { position: absolute; left: -9999px; }
 .report-thanks { margin-top: 32px; padding: 12px 14px; border-radius: 10px; background: var(--busy1); font-weight: 600; }
+
+/* "via Eventbrite ↗" goes straight to the source; the title opens our event page. */
+a.src { color: var(--muted); text-decoration: none; }
+a.src:hover { color: var(--ink); text-decoration: underline; }
