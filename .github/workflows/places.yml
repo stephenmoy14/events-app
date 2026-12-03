@@ -1,0 +1,33 @@
+name: Places refresh
+
+# Restaurants, cafés and bars for "Eat nearby", from OpenStreetMap. Monthly, or by hand.
+on:
+  schedule:
+    - cron: "41 9 3 * *"      # 3rd of each month, ~4am Chicago
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only show what would be saved"
+        type: boolean
+        default: false
+
+concurrency:
+  group: places
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e pipeline
+      - name: Refresh places
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          if [ "$DRY_RUN" = "true" ]; then python -m events_pipeline.places --dry-run; else python -m events_pipeline.places; fi

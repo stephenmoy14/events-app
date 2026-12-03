@@ -113,3 +113,18 @@ def test_classics_file_loads_and_is_complete():
         assert r["type"] in {"eat", "drink", "music", "see", "architecture", "outdoors", "neighborhood", "experience"}, r["slug"]
         assert r["ages"] in ("all", "21+") and r["lat"] and r["lon"] and r["why"], r["slug"]
         assert all(1 <= m <= 12 for m in r["months"] or []), r["slug"]
+
+
+def test_places_parse_skips_chains_closed_and_unnamed():
+    from events_pipeline.places import parse
+    els = [
+        {"type": "node", "id": 1, "lat": 41.9, "lon": -87.6, "tags": {"amenity": "restaurant", "name": "Lou Mitchell's", "cuisine": "american;breakfast", "addr:housenumber": "565", "addr:street": "West Jackson Boulevard"}},
+        {"type": "way", "id": 2, "center": {"lat": 41.8, "lon": -87.7}, "tags": {"amenity": "fast_food", "name": "Jim's Original", "cuisine": "hot_dog"}},
+        {"type": "node", "id": 3, "lat": 41.9, "lon": -87.6, "tags": {"amenity": "fast_food", "name": "McDonald's", "brand": "McDonald's"}},
+        {"type": "node", "id": 4, "lat": 41.9, "lon": -87.6, "tags": {"amenity": "bar", "name": "Gone Bar", "disused:amenity": "bar"}},
+        {"type": "node", "id": 5, "lat": 41.9, "lon": -87.6, "tags": {"amenity": "cafe"}},
+    ]
+    rows = parse(els)
+    assert [r["name"] for r in rows] == ["Lou Mitchell's", "Jim's Original"]
+    assert rows[0]["cuisine"] == "American, Breakfast" and rows[0]["address"] == "565 West Jackson Boulevard"
+    assert rows[1]["osm_id"] == "way/2" and rows[1]["lat"] == 41.8
