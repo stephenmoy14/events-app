@@ -1,0 +1,1673 @@
+# Chicago Classics: long-standing places worth knowing, not just this week's events.
+#
+# This file holds the writing. Live status (open / temporarily closed / closed, flags from
+# the weekly checks, visitor reports) lives in the database, so it can change without a
+# code change. See the Phase 9 plan in the project.
+#
+# Fields
+#   slug      url name (/c/<slug>), never change once live
+#   name      display name
+#   type      eat | drink | music | see | architecture | outdoors | neighborhood | experience
+#   tags      optional extra types or facets
+#   area      neighborhood people know it by
+#   address   street address in Chicago unless it says otherwise (used to find it on the map)
+#   since     year it opened (or the building/institution began); omit if unsure
+#   why       why it's a classic, 1–2 sentences, our own words
+#   tips      short practical notes
+#   website   official site, when known
+#   ages      all | 21+
+#   months    for seasonal places: months it's open or at its best (1–12)
+#
+# Content rule: family-friendly writing; no adult entertainment; bars and 21+ clubs are fine
+# but tagged 21+. The daily spotlight only picks "all" places.
+
+classics:
+
+# ------------------------------------------------------------------------------ eat
+
+- slug: lou-mitchells
+  name: Lou Mitchell's
+  type: eat
+  area: West Loop
+  address: 565 W Jackson Blvd
+  since: 1923
+  why: A diner at the start of Route 66 that has been serving double-yolk eggs and fluffy omelets for a century. Regulars and road-trippers share the counter.
+  tips: [Free donut holes while you wait in line, Breakfast and lunch only]
+  website: https://loumitchellsrestaurant.com
+  ages: all
+
+- slug: als-beef-taylor
+  name: "Al's #1 Italian Beef"
+  type: eat
+  area: Little Italy
+  address: 1079 W Taylor St
+  since: 1938
+  why: One of the shops that made the Italian beef sandwich a Chicago signature. The Taylor Street original still serves it at a stand-up counter.
+  tips: [Order it "dipped" with hot giardiniera, Eat it leaning over the counter like everyone else]
+  ages: all
+
+- slug: mr-beef
+  name: Mr. Beef on Orleans
+  type: eat
+  area: River North
+  address: 666 N Orleans St
+  since: 1979
+  why: A no-frills Italian beef stand that became famous far beyond Chicago as the inspiration for TV's The Bear.
+  tips: [Cash and card, Small dining room; go off-peak]
+  ages: all
+
+- slug: pequods
+  name: Pequod's Pizza
+  type: eat
+  area: Lincoln Park
+  address: 2207 N Clybourn Ave
+  why: Known for its pan pizza with a ring of caramelized, nearly burnt cheese around the crust, a style people line up for.
+  tips: [Expect a wait on weekends, Order the caramelized crust well done if you like it crispy]
+  website: https://pequodspizza.com
+  ages: all
+
+- slug: pizzeria-uno
+  name: Pizzeria Uno (original)
+  type: eat
+  area: River North
+  address: 29 E Ohio St
+  since: 1943
+  why: Widely credited as the birthplace of Chicago deep-dish pizza. The original basement dining room is still serving it.
+  tips: [Deep dish takes about 45 minutes; order early, Sister restaurant Pizzeria Due is a block away]
+  ages: all
+
+- slug: superdawg
+  name: Superdawg Drive-In
+  type: eat
+  area: Norwood Park
+  address: 6363 N Milwaukee Ave
+  since: 1948
+  why: A family-run drive-in with carhop service and two giant hot dog statues on the roof. The Superdawg comes in a little box with pickled green tomato.
+  tips: [Eat in your car with tray service, Try the Whoopskidawg]
+  website: https://www.superdawg.com
+  ages: all
+
+- slug: margies-candies
+  name: Margie's Candies
+  type: eat
+  area: Logan Square
+  address: 1960 N Western Ave
+  since: 1921
+  why: An old-fashioned ice cream parlor with handmade candies and sundaes served in giant clamshell dishes, still in the same family.
+  tips: [Sundaes are big enough to share, Cash is handy]
+  ages: all
+
+- slug: mannys-deli
+  name: Manny's Cafeteria & Delicatessen
+  type: eat
+  area: South Loop
+  address: 1141 S Jefferson St
+  since: 1942
+  why: A cafeteria-style Jewish deli where politicians, cops and families have shared tables for generations. The corned beef is piled high.
+  tips: [Grab a tray and order at the line, Potato pancakes on the side]
+  website: https://www.mannysdeli.com
+  ages: all
+
+- slug: valois
+  name: Valois
+  type: eat
+  area: Hyde Park
+  address: 1518 E 53rd St
+  since: 1921
+  why: A "see your food" cafeteria where you point at what you want. A Hyde Park institution where students, neighbors and professors eat side by side.
+  tips: [Cash only, Breakfast all day]
+  ages: all
+
+- slug: calumet-fisheries
+  name: Calumet Fisheries
+  type: eat
+  area: East Side
+  address: 3259 E 95th St
+  since: 1948
+  why: A tiny shack by the 95th Street bridge that smokes fish and shrimp over wood. It won a James Beard "America's Classics" award.
+  tips: [Takeout only; eat by the river, Smoked shrimp and fried perch are favorites]
+  ages: all
+
+- slug: billy-goat-tavern
+  name: Billy Goat Tavern
+  type: eat
+  area: Streeterville
+  address: 430 N Michigan Ave
+  since: 1934
+  why: A grill on lower Michigan Avenue made famous by newspaper reporters and a classic comedy sketch. Order a "cheezborger" and chips.
+  tips: [It's on the lower level below Michigan Ave, Double cheeseburger is the order]
+  website: https://www.billygoattavern.com
+  ages: all
+
+- slug: the-berghoff
+  name: The Berghoff
+  type: eat
+  area: Loop
+  address: 17 W Adams St
+  since: 1898
+  why: A German restaurant with a dark-wood bar that has fed downtown Chicago since 1898. Its root beer and schnitzel are traditions.
+  tips: [Try the house root beer, Bar side is first come first served]
+  website: https://theberghoff.com
+  ages: all
+
+- slug: twin-anchors
+  name: Twin Anchors
+  type: eat
+  area: Old Town
+  address: 1655 N Sedgwick St
+  since: 1932
+  why: A neighborhood tavern-restaurant known for fall-off-the-bone ribs, tucked on a quiet Old Town corner.
+  tips: [No reservations; expect a wait, Ribs come with zesty or mild sauce]
+  website: https://twinanchorsribs.com
+  ages: all
+
+- slug: gene-and-georgetti
+  name: Gene & Georgetti
+  type: eat
+  area: River North
+  address: 500 N Franklin St
+  since: 1941
+  why: An old-school Chicago steakhouse under the L tracks, family-owned since 1941.
+  tips: [Try the chicken Vesuvio, Reservations recommended]
+  website: https://geneandgeorgetti.com
+  ages: all
+
+- slug: ann-sather
+  name: Ann Sather
+  type: eat
+  area: Lakeview
+  address: 909 W Belmont Ave
+  since: 1945
+  why: A Swedish breakfast spot best known for its warm, gooey cinnamon rolls.
+  tips: [Cinnamon rolls come as a side with most breakfasts, Swedish pancakes with lingonberries]
+  website: https://www.annsather.com
+  ages: all
+
+- slug: johnnies-beef
+  name: Johnnie's Beef
+  type: eat
+  area: Elmwood Park (suburb)
+  address: 7500 W North Ave, Elmwood Park, IL
+  since: 1961
+  why: A walk-up stand many locals call the best Italian beef around, paired with a cup of lemon ice.
+  tips: [Cash only, Get a beef and an Italian ice, Lines move fast]
+  ages: all
+
+- slug: gene-and-judes
+  name: Gene & Jude's
+  type: eat
+  area: River Grove (suburb)
+  address: 2720 N River Rd, River Grove, IL
+  since: 1946
+  why: A stand-up hot dog stand with a short menu and a long line. The dog comes "depression style" with fries piled on top.
+  tips: [No ketchup, Cash only, Eat at the counter]
+  ages: all
+
+- slug: lems-bar-b-q
+  name: Lem's Bar-B-Q
+  type: eat
+  area: Greater Grand Crossing
+  address: 311 E 75th St
+  since: 1954
+  why: A South Side barbecue landmark with an aquarium-style glass smoker. It's known for rib tips and hot links.
+  tips: [Takeout only, Rib tip and hot link combo]
+  ages: all
+
+- slug: daleys-restaurant
+  name: Daley's Restaurant
+  type: eat
+  area: Woodlawn
+  address: 6257 S Cottage Grove Ave
+  since: 1892
+  why: Often called Chicago's oldest restaurant, serving comfort food and breakfast in Woodlawn for well over a century.
+  tips: [Breakfast plates are big, Friendly counter service]
+  ages: all
+
+- slug: original-rainbow-cone
+  name: The Original Rainbow Cone
+  type: eat
+  area: Beverly
+  address: 9233 S Western Ave
+  since: 1926
+  why: A pink shop serving a five-flavor slab of ice cream (chocolate, strawberry, Palmer House, pistachio and orange sherbet) on one cone.
+  tips: [Best on a warm evening, Ask for it in a cup if it's hot out]
+  ages: all
+
+- slug: jims-original
+  name: Jim's Original
+  type: eat
+  area: Near West Side
+  address: 1250 S Union Ave
+  since: 1939
+  why: The stand that made the Maxwell Street Polish, a grilled sausage with onions and mustard, open around the clock.
+  tips: [Open 24 hours, Fries come with every sandwich]
+  ages: all
+
+- slug: home-run-inn
+  name: Home Run Inn (original)
+  type: eat
+  area: Little Village
+  address: 4254 W 31st St
+  since: 1947
+  why: The original location of a family pizzeria that began in a Little Village tavern. Its thin, buttery crust became a city favorite.
+  tips: [Thin crust cut in squares, the Chicago tavern way]
+  ages: all
+
+- slug: carnitas-uruapan
+  name: Carnitas Uruapan
+  type: eat
+  area: Pilsen
+  address: 1725 W 18th St
+  since: 1975
+  why: A Pilsen counter that sells carnitas by the pound, the Michoacán way. It's a James Beard "America's Classics" winner.
+  tips: [Order by the pound with tortillas and salsa, Weekends are busiest]
+  ages: all
+
+- slug: chiu-quon-bakery
+  name: Chiu Quon Bakery
+  type: eat
+  area: Chinatown
+  address: 2242 S Wentworth Ave
+  since: 1986
+  why: Chinatown's longtime bakery for barbecue pork buns, egg tarts and mooncakes.
+  tips: [Cash is easiest, Egg tarts sell out]
+  ages: all
+
+- slug: greek-islands
+  name: Greek Islands
+  type: eat
+  area: Greektown
+  address: 200 S Halsted St
+  since: 1971
+  why: A Greektown anchor where servers shout "Opa!" as they set flaming saganaki cheese alight at your table.
+  tips: [Order the saganaki, Family-style platters are good for groups]
+  website: https://greekislands.net
+  ages: all
+
+- slug: athenian-room
+  name: Athenian Room
+  type: eat
+  area: Lincoln Park
+  address: 807 W Webster Ave
+  since: 1972
+  why: A small Greek spot famous for its lemon-and-oregano chicken and the Greek fries soaked in its juices.
+  tips: [Get the Greek chicken with Greek fries]
+  ages: all
+
+- slug: pizza-oven-grinder
+  name: Chicago Pizza and Oven Grinder Co.
+  type: eat
+  area: Lincoln Park
+  address: 2121 N Clark St
+  since: 1972
+  why: Home of the "pizza pot pie," baked in a bowl and flipped at your table, in a cozy garden-level dining room.
+  tips: [Expect a wait, Cash is handy]
+  ages: all
+
+- slug: webers-bakery
+  name: Weber's Bakery
+  type: eat
+  area: Garfield Ridge
+  address: 7055 W Archer Ave
+  since: 1930
+  why: A family bakery on the Southwest Side known for coffee cakes, paczki and decorated cakes for every family occasion.
+  tips: [Paczki Day lines start early]
+  ages: all
+
+- slug: dinkels-bakery
+  name: Dinkel's Bakery
+  type: eat
+  area: North Center
+  address: 3329 N Lincoln Ave
+  since: 1922
+  why: A German bakery on Lincoln Avenue known for stollen, strudel and donuts, run by the same family for generations.
+  tips: [Stollen around the holidays]
+  ages: all
+
+- slug: ricobenes
+  name: Ricobene's
+  type: eat
+  area: Bridgeport
+  address: 252 W 26th St
+  since: 1946
+  why: A Bridgeport favorite for the breaded steak sandwich, smothered in red sauce and cheese.
+  tips: [The breaded steak is enormous; share or save half]
+  ages: all
+
+- slug: tufanos
+  name: Tufano's Vernon Park Tap
+  type: eat
+  area: Little Italy
+  address: 1073 W Vernon Park Pl
+  since: 1930
+  why: A family-run Italian restaurant on a side street off Taylor, with handwritten menus and red-sauce classics.
+  tips: [Cash only, Lemon chicken is a favorite]
+  ages: all
+
+- slug: white-palace-grill
+  name: White Palace Grill
+  type: eat
+  area: South Loop
+  address: 1159 S Canal St
+  since: 1939
+  why: A 24-hour diner that has served cab drivers, night owls and families for decades.
+  tips: [Open 24 hours, Breakfast anytime]
+  ages: all
+
+- slug: garrett-popcorn
+  name: Garrett Popcorn Shops
+  type: eat
+  area: Magnificent Mile
+  address: 625 N Michigan Ave
+  since: 1949
+  why: Caramel corn and cheddar popcorn mixed together, known as the Chicago Mix. It's the smell of downtown.
+  tips: [Order the Chicago Mix, Lines are shorter on weekday mornings]
+  website: https://www.garrettpopcorn.com
+  ages: all
+
+- slug: elis-cheesecake
+  name: Eli's Cheesecake Bakery Café
+  type: eat
+  area: Dunning
+  address: 6701 W Forest Preserve Dr
+  since: 1980
+  why: The bakery behind Chicago's signature cheesecake, served at presidential inaugurations, with a café and factory tours.
+  tips: [Check for tour times, Slices of the day at the café]
+  website: https://www.elicheesecake.com
+  ages: all
+
+- slug: gibsons
+  name: Gibsons Bar & Steakhouse
+  type: eat
+  area: Gold Coast
+  address: 1028 N Rush St
+  since: 1989
+  why: A buzzing Rush Street steakhouse with huge portions and a famous carrot cake.
+  tips: [Reserve ahead, One slice of cake feeds a table]
+  ages: all
+
+- slug: vito-and-nicks
+  name: Vito & Nick's
+  type: eat
+  area: Ashburn
+  address: 8433 S Pulaski Rd
+  why: The classic South Side tavern-style pizzeria, with cracker-thin crust cut in squares and a wood-paneled room.
+  tips: [Cash only, Sausage pizza is the standard]
+  ages: all
+
+- slug: maries-pizza
+  name: Marie's Pizza & Liquors
+  type: eat
+  area: Albany Park
+  address: 4127 W Lawrence Ave
+  since: 1940
+  why: A retro pizzeria and lounge with tavern-style thin crust and a room that feels unchanged in decades.
+  tips: [Thin crust, Holiday lights stay up year-round]
+  ages: all
+
+- slug: frontera-grill
+  name: Frontera Grill
+  type: eat
+  area: River North
+  address: 445 N Clark St
+  since: 1987
+  why: Rick Bayless's restaurant brought regional Mexican cooking to national attention. It's still a lively, colorful dining room.
+  tips: [Reservations go fast; the bar takes walk-ins]
+  website: https://www.rickbayless.com
+  ages: all
+
+- slug: marios-italian-lemonade
+  name: Mario's Italian Lemonade
+  type: eat
+  area: Little Italy
+  address: 1068 W Taylor St
+  since: 1954
+  why: A summer-only stand on Taylor Street scooping Italian ice with chunks of real fruit. When the line forms, summer has started.
+  tips: [Cash only, Lemon is the classic]
+  ages: all
+  months: [5, 6, 7, 8, 9]
+
+- slug: old-fashioned-donuts
+  name: Old Fashioned Donuts
+  type: eat
+  area: Roseland
+  address: 11248 S Michigan Ave
+  since: 1972
+  why: A South Side shop known for giant apple fritters and donuts made the same way for decades.
+  tips: [Go early; favorites sell out, Cash is handy]
+  ages: all
+
+- slug: roesers-bakery
+  name: Roeser's Bakery
+  type: eat
+  area: Humboldt Park
+  address: 3216 W North Ave
+  since: 1911
+  why: One of the city's oldest family-run bakeries, making cakes, cookies and pastries on North Avenue for over a century.
+  tips: [Butter cookies and decorated cakes]
+  ages: all
+
+- slug: jimmys-red-hots
+  name: Jimmy's Red Hots
+  type: eat
+  area: Humboldt Park
+  address: 4000 W Grand Ave
+  since: 1954
+  why: A West Side hot dog stand with hand-cut fries piled on the dog. Ketchup is famously not offered.
+  tips: [Cash only, Fries come piled on top]
+  ages: all
+
+# ------------------------------------------------------------------------------ drink (21+)
+
+- slug: old-town-ale-house
+  name: Old Town Ale House
+  type: drink
+  area: Old Town
+  address: 219 W North Ave
+  since: 1958
+  why: A cozy, slightly worn neighborhood bar across from Second City, long a hangout for actors, writers and night owls.
+  tips: [Cash is handy]
+  ages: 21+
+
+- slug: simons-tavern
+  name: Simon's Tavern
+  type: drink
+  area: Andersonville
+  address: 5210 N Clark St
+  since: 1934
+  why: A Swedish-heritage tavern under a neon herring sign. In winter it pours warm glögg.
+  tips: [Glögg season is November through January]
+  ages: 21+
+
+- slug: rainbo-club
+  name: Rainbo Club
+  type: drink
+  area: Ukrainian Village
+  address: 1150 N Damen Ave
+  since: 1936
+  why: A long-running neighborhood bar with a curved booth room and a photo booth, a fixture of the city's art and music scene.
+  tips: [Cash only, Bring cash for the photo booth too]
+  ages: 21+
+
+- slug: map-room
+  name: The Map Room
+  type: drink
+  area: Bucktown
+  address: 1949 N Hoyne Ave
+  since: 1992
+  why: A "travelers' tavern" with maps on the walls and a deep beer list, one of the city's early craft beer bars.
+  tips: [Coffee in the morning, beer later]
+  ages: 21+
+
+- slug: hopleaf
+  name: Hopleaf
+  type: drink
+  area: Andersonville
+  address: 5148 N Clark St
+  since: 1992
+  why: A Belgian-style bar and restaurant credited with helping start Chicago's craft beer culture. It's famous for mussels and frites.
+  tips: [Moules-frites, Upstairs dining room is quieter]
+  ages: 21+
+
+- slug: delilahs
+  name: Delilah's
+  type: drink
+  area: Lincoln Park
+  address: 2771 N Lincoln Ave
+  since: 1993
+  why: A punk-rock bar with a legendary whiskey list and DJs spinning records.
+  tips: [Ask the bartender for a whiskey recommendation]
+  ages: 21+
+
+- slug: southport-lanes
+  name: Southport Lanes
+  type: drink
+  tags: [experience]
+  area: Lakeview
+  address: 3325 N Southport Ave
+  since: 1922
+  why: A historic tavern with a back room of old-style bowling lanes where pinsetters once worked by hand.
+  tips: [Reserve a lane on weekends]
+  ages: 21+
+
+- slug: schallers-pump
+  name: Schaller's Pump
+  type: drink
+  area: Bridgeport
+  address: 3714 S Halsted St
+  since: 1881
+  why: Often called the oldest continuously operating tavern in Chicago, a Bridgeport institution near the ballpark.
+  tips: [Good stop before a White Sox game, Kitchen serves classic bar food]
+  ages: 21+
+
+- slug: murphys-bleachers
+  name: Murphy's Bleachers
+  type: drink
+  area: Wrigleyville
+  address: 3655 N Sheffield Ave
+  why: The bar right across from Wrigley Field's bleacher gate, a pre- and post-game tradition for Cubs fans.
+  tips: [Packed on game days; go early]
+  ages: 21+
+
+- slug: matchbox
+  name: The Matchbox
+  type: drink
+  area: West Town
+  address: 770 N Milwaukee Ave
+  since: 1946
+  why: A bar so narrow you can touch both walls, famous for its gimlets and its tiny size.
+  tips: [Order a gimlet, Go early; it fills up fast]
+  ages: 21+
+
+- slug: laschets-inn
+  name: Laschet's Inn
+  type: drink
+  tags: [eat]
+  area: North Center
+  address: 2119 W Irving Park Rd
+  since: 1971
+  why: A German tavern and restaurant with steins on the walls and hearty plates of schnitzel and sauerbraten.
+  tips: [Big portions, German beer on tap]
+  ages: 21+
+
+- slug: resis-bierstube
+  name: Resi's Bierstube
+  type: drink
+  tags: [eat]
+  area: North Center
+  address: 2034 W Irving Park Rd
+  since: 1965
+  why: A German beer hall with a leafy beer garden out back, pouring imports and serving brats and pretzels.
+  tips: [Beer garden is the place in summer]
+  ages: 21+
+
+- slug: signature-lounge
+  name: The Signature Lounge
+  type: drink
+  tags: [see]
+  area: Streeterville
+  address: 875 N Michigan Ave
+  why: A lounge on the 96th floor of the former John Hancock Center with sweeping views. Many visitors trade the observation deck ticket for a drink here.
+  tips: [Go at sunset, Check the age policy before bringing kids]
+  ages: 21+
+
+- slug: pops-for-champagne
+  name: Pops for Champagne
+  type: drink
+  area: River North
+  address: 601 N State St
+  since: 1982
+  why: A sparkling-wine bar with a downstairs jazz-age lounge, known for a long list of bubbles by the glass.
+  tips: [Downstairs is cozier]
+  ages: 21+
+
+- slug: green-door-tavern
+  name: Green Door Tavern
+  type: drink
+  area: River North
+  address: 678 N Orleans St
+  since: 1921
+  why: A tavern in an 1870s wood-frame building that survived the post-fire building rules, with a slanted floor and walls full of memorabilia.
+  tips: [Basement speakeasy-style bar on some nights]
+  ages: 21+
+
+- slug: phyllis-musical-inn
+  name: Phyllis' Musical Inn
+  type: drink
+  tags: [music]
+  area: Wicker Park
+  address: 1800 W Division St
+  since: 1954
+  why: A tiny family-run bar with live music most nights, a survivor from when Division Street was a row of Polish taverns.
+  tips: [Small cover some nights, Patio in summer]
+  ages: 21+
+
+# ------------------------------------------------------------------------------ music
+
+- slug: green-mill
+  name: Green Mill
+  type: music
+  area: Uptown
+  address: 4802 N Broadway
+  since: 1907
+  why: A jazz club with plush booths and a long bar that has hosted live jazz nightly for decades. The Sunday poetry slam started here.
+  tips: [Cash cover, Get there early on weekends for a seat, Sunday night Uptown Poetry Slam]
+  website: https://greenmilljazz.com
+  ages: 21+
+
+- slug: kingston-mines
+  name: Kingston Mines
+  type: music
+  area: Lincoln Park
+  address: 2548 N Halsted St
+  since: 1968
+  why: Two stages of Chicago blues that trade off all night, so the music never stops.
+  tips: [Music runs late, Two rooms; wander between them]
+  website: https://kingstonmines.com
+  ages: 21+
+
+- slug: buddy-guys-legends
+  name: Buddy Guy's Legends
+  type: music
+  area: South Loop
+  address: 700 S Wabash Ave
+  since: 1989
+  why: The blues club owned by the guitar legend himself, with live blues nightly and Southern food. Buddy Guy plays a January residency.
+  tips: [January residency sells out fast, Food is served]
+  website: https://buddyguy.com
+  ages: 21+
+
+- slug: andys-jazz-club
+  name: Andy's Jazz Club
+  type: music
+  area: River North
+  address: 11 E Hubbard St
+  since: 1977
+  why: A comfortable downtown jazz room with sets from early evening to late night, and dinner while you listen.
+  tips: [Early sets are good before dinner downtown]
+  website: https://andysjazzclub.com
+  ages: 21+
+
+- slug: jazz-showcase
+  name: Jazz Showcase
+  type: music
+  area: South Loop
+  address: 806 S Plymouth Ct
+  since: 1947
+  why: One of the country's oldest jazz clubs, bringing touring and local jazz greats to an intimate room in Dearborn Station.
+  tips: [Sunday matinee is family-friendly, Reserve for big names]
+  website: https://www.jazzshowcase.com
+  ages: all
+
+- slug: metro
+  name: Metro
+  type: music
+  area: Wrigleyville
+  address: 3730 N Clark St
+  since: 1982
+  why: A rock club in a 1920s building where countless bands played early Chicago shows on their way up.
+  tips: [Many shows are all ages; check the listing]
+  website: https://metrochicago.com
+  ages: all
+
+- slug: empty-bottle
+  name: Empty Bottle
+  type: music
+  area: Ukrainian Village
+  address: 1035 N Western Ave
+  since: 1992
+  why: A beloved indie and experimental music club, small enough that every show feels close-up.
+  tips: [Free shows some Mondays]
+  website: https://www.emptybottle.com
+  ages: 21+
+
+- slug: hideout
+  name: The Hideout
+  type: music
+  area: Bucktown
+  address: 1354 W Wabansia Ave
+  why: A tiny old house on an industrial block that became a home for alt-country, folk, talk shows and community nights.
+  tips: [Check the calendar; every night is different]
+  website: https://www.hideoutchicago.com
+  ages: 21+
+
+- slug: old-town-school
+  name: Old Town School of Folk Music
+  type: music
+  tags: [experience]
+  area: Lincoln Square
+  address: 4544 N Lincoln Ave
+  since: 1957
+  why: A music school and concert hall for folk and world music, with concerts, sing-alongs and drop-in classes for all ages.
+  tips: [Wiggleworms classes for little kids, Concerts in a warm listening room]
+  website: https://www.oldtownschool.org
+  ages: all
+
+- slug: symphony-center
+  name: Symphony Center (Chicago Symphony Orchestra)
+  type: music
+  tags: [architecture]
+  area: Loop
+  address: 220 S Michigan Ave
+  since: 1904
+  why: Home of one of the world's great orchestras, in Orchestra Hall on Michigan Avenue.
+  tips: [Gallery seats are affordable, Look for open rehearsals and student tickets]
+  website: https://cso.org
+  ages: all
+
+- slug: lyric-opera
+  name: Lyric Opera of Chicago
+  type: music
+  tags: [architecture]
+  area: Loop
+  address: 20 N Wacker Dr
+  since: 1954
+  why: World-class opera in the grand Civic Opera House, an Art Deco building on the river from 1929.
+  tips: [Projected English titles above the stage]
+  website: https://www.lyricopera.org
+  ages: all
+
+- slug: rosas-lounge
+  name: Rosa's Lounge
+  type: music
+  area: Logan Square
+  address: 3420 W Armitage Ave
+  since: 1984
+  why: A friendly family-run blues bar where the owner's mother greeted guests for decades. Live blues fills a small room.
+  tips: [Blues lessons and jams on some nights]
+  website: https://www.rosaslounge.com
+  ages: 21+
+
+- slug: aragon-ballroom
+  name: Aragon Ballroom
+  type: music
+  tags: [architecture]
+  area: Uptown
+  address: 1106 W Lawrence Ave
+  since: 1926
+  why: A 1920s ballroom built to look like a Spanish courtyard under a starry sky, now a big rock and dance concert hall.
+  tips: [Check age limits for each show]
+  ages: all
+
+- slug: thalia-hall
+  name: Thalia Hall
+  type: music
+  tags: [architecture]
+  area: Pilsen
+  address: 1807 S Allport St
+  since: 1892
+  why: An 1890s Pilsen hall modeled on Prague's opera house, restored as a concert venue.
+  tips: [Many shows are 17+ or 21+; check the listing]
+  website: https://www.thaliahallchicago.com
+  ages: all
+
+- slug: ravinia
+  name: Ravinia Festival
+  type: music
+  tags: [outdoors]
+  area: Highland Park (suburb)
+  address: 418 Sheridan Rd, Highland Park, IL
+  since: 1904
+  why: The country's oldest outdoor music festival. Bring a picnic to the lawn and listen to the Chicago Symphony on a summer night.
+  tips: [Metra drops you at the gate, Lawn tickets are the classic way to go]
+  website: https://www.ravinia.org
+  ages: all
+  months: [6, 7, 8, 9]
+
+# ------------------------------------------------------------------------------ see
+
+- slug: art-institute
+  name: Art Institute of Chicago
+  type: see
+  area: Loop
+  address: 111 S Michigan Ave
+  since: 1879
+  why: One of the world's great art museums, from Seurat's A Sunday on La Grande Jatte to Nighthawks and American Gothic, guarded by its two bronze lions.
+  tips: [Illinois residents get free admission on select days, The Thorne Miniature Rooms are a hidden favorite]
+  website: https://www.artic.edu
+  ages: all
+
+- slug: field-museum
+  name: Field Museum
+  type: see
+  area: Museum Campus
+  address: 1400 S DuSable Lake Shore Dr
+  since: 1893
+  why: A natural history museum with SUE the T. rex, ancient Egypt and a hall of gems.
+  tips: [Free days for Illinois residents, Plan half a day]
+  website: https://www.fieldmuseum.org
+  ages: all
+
+- slug: shedd-aquarium
+  name: Shedd Aquarium
+  type: see
+  area: Museum Campus
+  address: 1200 S DuSable Lake Shore Dr
+  since: 1930
+  why: A grand 1930 aquarium on the lakefront with a coral reef, beluga whales and sea otters.
+  tips: [Buy timed tickets ahead, Weekday mornings are calmer]
+  website: https://www.sheddaquarium.org
+  ages: all
+
+- slug: adler-planetarium
+  name: Adler Planetarium
+  type: see
+  area: Museum Campus
+  address: 1300 S DuSable Lake Shore Dr
+  since: 1930
+  why: America's first planetarium, at the tip of Northerly Island, with the best skyline view in the city from its front steps.
+  tips: [Walk out to the end for skyline photos]
+  website: https://www.adlerplanetarium.org
+  ages: all
+
+- slug: museum-of-science-and-industry
+  name: Museum of Science and Industry
+  type: see
+  area: Hyde Park
+  address: 5700 S DuSable Lake Shore Dr
+  since: 1933
+  why: A huge hands-on science museum in the 1893 World's Fair's Palace of Fine Arts, with a real German U-boat and a coal mine.
+  tips: [Christmas Around the World trees in December, Plan most of a day]
+  website: https://www.msichicago.org
+  ages: all
+
+- slug: chicago-history-museum
+  name: Chicago History Museum
+  type: see
+  area: Lincoln Park
+  address: 1601 N Clark St
+  since: 1856
+  why: The city's story from the Great Fire to the blues, with a hands-on gallery for kids.
+  tips: [Free for Illinois kids under 18 most days]
+  website: https://www.chicagohistory.org
+  ages: all
+
+- slug: dusable-museum
+  name: DuSable Black History Museum
+  type: see
+  area: Washington Park
+  address: 740 E 56th Pl
+  since: 1961
+  why: One of the country's first independent museums of African American history and culture, founded by Dr. Margaret Burroughs.
+  tips: [Inside Washington Park, near the Museum of Science and Industry]
+  website: https://www.dusablemuseum.org
+  ages: all
+
+- slug: national-museum-of-mexican-art
+  name: National Museum of Mexican Art
+  type: see
+  area: Pilsen
+  address: 1852 W 19th St
+  since: 1987
+  why: A free museum of Mexican art and culture. Its Day of the Dead exhibition each fall is a Chicago tradition.
+  tips: [Always free, Day of the Dead show runs September to December]
+  website: https://nationalmuseumofmexicanart.org
+  ages: all
+
+- slug: mca-chicago
+  name: Museum of Contemporary Art
+  type: see
+  area: Streeterville
+  address: 220 E Chicago Ave
+  since: 1967
+  why: One of the largest contemporary art museums in the country, with a broad staircase and a sculpture garden facing the lake.
+  tips: [Free for Illinois residents on Tuesdays]
+  website: https://mcachicago.org
+  ages: all
+
+- slug: chicago-cultural-center
+  name: Chicago Cultural Center
+  type: see
+  tags: [architecture]
+  area: Loop
+  address: 78 E Washington St
+  since: 1897
+  why: The former central library, with the world's largest Tiffany glass dome. It's free and open to the public with exhibits and concerts.
+  tips: [Always free, Look up in Preston Bradley Hall]
+  ages: all
+
+- slug: newberry-library
+  name: Newberry Library
+  type: see
+  area: Gold Coast
+  address: 60 W Walton St
+  since: 1887
+  why: A free research library with rare maps and manuscripts and public exhibitions, facing Washington Square Park.
+  tips: [Exhibition galleries are free, The book fair each summer is famous]
+  ages: all
+
+- slug: isac-museum
+  name: ISAC Museum (formerly the Oriental Institute)
+  type: see
+  area: Hyde Park
+  address: 1155 E 58th St
+  since: 1931
+  why: A free museum at the University of Chicago with treasures from ancient Egypt, Mesopotamia and Persia, including a giant winged bull.
+  tips: [Free, suggested donation]
+  ages: all
+
+- slug: swedish-american-museum
+  name: Swedish American Museum
+  type: see
+  area: Andersonville
+  address: 5211 N Clark St
+  since: 1976
+  why: A small museum of Swedish immigration in Andersonville with a hands-on children's museum of immigration upstairs.
+  tips: [Great for younger kids, St. Lucia celebration in December]
+  ages: all
+
+- slug: polish-museum
+  name: Polish Museum of America
+  type: see
+  area: West Town
+  address: 984 N Milwaukee Ave
+  since: 1935
+  why: One of the oldest ethnic museums in the country, in the heart of what was once Chicago's Polish Downtown.
+  tips: [Check hours before going]
+  ages: all
+
+- slug: nature-museum
+  name: Peggy Notebaert Nature Museum
+  type: see
+  area: Lincoln Park
+  address: 2430 N Cannon Dr
+  why: A nature museum run by the Chicago Academy of Sciences, founded 1857, with a walk-through butterfly haven.
+  tips: [The butterfly haven is warm year-round]
+  ages: all
+
+- slug: smart-museum
+  name: Smart Museum of Art
+  type: see
+  area: Hyde Park
+  address: 5550 S Greenwood Ave
+  since: 1974
+  why: The University of Chicago's free art museum, with a collection from ancient to contemporary.
+  tips: [Always free]
+  ages: all
+
+- slug: driehaus-museum
+  name: Richard H. Driehaus Museum
+  type: see
+  tags: [architecture]
+  area: River North
+  address: 40 E Erie St
+  since: 1883
+  why: A Gilded Age mansion, the Nickerson House, restored with its original marble, wood and Tiffany glass.
+  tips: [Look for the Tiffany dome]
+  ages: all
+
+- slug: hull-house-museum
+  name: Jane Addams Hull-House Museum
+  type: see
+  area: Near West Side
+  address: 800 S Halsted St
+  since: 1889
+  why: The original home of Jane Addams's settlement house, which shaped social work and reform in America. It's free.
+  tips: [Free, On the UIC campus]
+  ages: all
+
+- slug: pullman
+  name: Pullman National Historical Park
+  type: see
+  tags: [architecture]
+  area: Pullman
+  address: 11141 S Cottage Grove Ave
+  since: 1880
+  why: A planned 1880s company town for railroad car workers. It's now a national park with a visitor center and walkable brick rowhouse streets.
+  tips: [Metra Electric stops nearby, Free visitor center]
+  ages: all
+
+- slug: skydeck
+  name: Skydeck at Willis Tower
+  type: see
+  area: Loop
+  address: 233 S Wacker Dr
+  since: 1973
+  why: The 103rd-floor deck of the tower many still call the Sears Tower, with glass boxes called The Ledge that jut out over the street.
+  tips: [Clear days are worth the wait, Sunset is the busiest time]
+  website: https://theskydeck.com
+  ages: all
+
+- slug: 360-chicago
+  name: 360 Chicago
+  type: see
+  area: Streeterville
+  address: 875 N Michigan Ave
+  since: 1969
+  why: The observation deck of the former John Hancock Center, 94 floors above the Magnificent Mile, with views up the lakeshore.
+  tips: [Lake views are the draw here]
+  website: https://360chicago.com
+  ages: all
+
+- slug: wrigley-field
+  name: Wrigley Field
+  type: see
+  tags: [experience]
+  area: Wrigleyville
+  address: 1060 W Addison St
+  since: 1914
+  why: The second-oldest ballpark in the major leagues, with ivy on the outfield walls and a hand-turned scoreboard.
+  tips: [Ballpark tours run in the off-season too, Bleacher seats for the classic experience]
+  website: https://www.mlb.com/cubs
+  ages: all
+
+# ------------------------------------------------------------------------------ architecture
+
+- slug: the-rookery
+  name: The Rookery
+  type: architecture
+  area: Loop
+  address: 209 S LaSalle St
+  since: 1888
+  why: A Burnham and Root office building with a light-filled lobby later remodeled by Frank Lloyd Wright.
+  tips: [The lobby is open on weekdays, Tours available]
+  ages: all
+
+- slug: monadnock-building
+  name: Monadnock Building
+  type: architecture
+  area: Loop
+  address: 53 W Jackson Blvd
+  since: 1891
+  why: One of the tallest load-bearing brick buildings ever built, with walls six feet thick at the base, and a beautifully kept old-fashioned interior.
+  tips: [Walk the ground-floor hallway]
+  ages: all
+
+- slug: marquette-building
+  name: Marquette Building
+  type: architecture
+  area: Loop
+  address: 140 S Dearborn St
+  since: 1895
+  why: A classic Chicago School skyscraper with a lobby ringed by Tiffany glass-mosaic scenes of early Chicago history.
+  tips: [Free lobby exhibit on weekdays]
+  ages: all
+
+- slug: reliance-building
+  name: Reliance Building
+  type: architecture
+  area: Loop
+  address: 1 W Washington St
+  since: 1895
+  why: A glassy white terra-cotta tower that looks decades ahead of its time, a forerunner of the modern skyscraper. It's now a hotel.
+  ages: all
+
+- slug: board-of-trade
+  name: Chicago Board of Trade Building
+  type: architecture
+  area: Loop
+  address: 141 W Jackson Blvd
+  since: 1930
+  why: An Art Deco tower closing off the end of LaSalle Street's canyon, topped by a statue of Ceres, goddess of grain.
+  tips: [Best view is looking south down LaSalle]
+  ages: all
+
+- slug: carbide-and-carbon
+  name: Carbide & Carbon Building
+  type: architecture
+  area: Loop
+  address: 230 N Michigan Ave
+  since: 1929
+  why: A dark green and gold Art Deco tower said to be designed to look like a champagne bottle. It's now a hotel.
+  ages: all
+
+- slug: tribune-tower
+  name: Tribune Tower
+  type: architecture
+  area: Magnificent Mile
+  address: 435 N Michigan Ave
+  since: 1925
+  why: A Gothic tower with fragments of famous buildings from around the world embedded in its walls at street level.
+  tips: [Look for the labeled stones around the base]
+  ages: all
+
+- slug: wrigley-building
+  name: Wrigley Building
+  type: architecture
+  area: Magnificent Mile
+  address: 400 N Michigan Ave
+  since: 1924
+  why: The gleaming white terra-cotta clock tower at the river's edge, lit up brilliantly at night.
+  tips: [See it lit at night from the Michigan Avenue bridge]
+  ages: all
+
+- slug: water-tower
+  name: Chicago Water Tower
+  type: architecture
+  area: Magnificent Mile
+  address: 806 N Michigan Ave
+  since: 1869
+  why: One of the few buildings to survive the Great Chicago Fire of 1871. It's now a small free gallery.
+  tips: [Free photography gallery inside]
+  ages: all
+
+- slug: robie-house
+  name: Frederick C. Robie House
+  type: architecture
+  area: Hyde Park
+  address: 5757 S Woodlawn Ave
+  since: 1910
+  why: Frank Lloyd Wright's Prairie-style masterpiece, with long low lines meant to echo the Midwest landscape.
+  tips: [Guided tours; book ahead]
+  website: https://flwright.org
+  ages: all
+
+- slug: flw-home-and-studio
+  name: Frank Lloyd Wright Home and Studio
+  type: architecture
+  area: Oak Park (suburb)
+  address: 951 Chicago Ave, Oak Park, IL
+  since: 1889
+  why: Where Wright lived and worked for 20 years. The surrounding blocks have the world's largest collection of his buildings.
+  tips: [Walking tours of the neighborhood, Green Line to Oak Park]
+  website: https://flwright.org
+  ages: all
+
+- slug: marina-city
+  name: Marina City
+  type: architecture
+  area: River North
+  address: 300 N State St
+  since: 1964
+  why: The "corncob" towers on the river, a 1960s city-within-a-city with spiral parking below the apartments.
+  tips: [Best seen from the river or the Riverwalk]
+  ages: all
+
+- slug: crown-hall
+  name: S.R. Crown Hall
+  type: architecture
+  area: Bronzeville
+  address: 3360 S State St
+  since: 1956
+  why: Mies van der Rohe's glass-and-steel hall on the IIT campus, a single open room that became a model for modern architecture.
+  tips: [Campus walking tours by IIT]
+  ages: all
+
+- slug: flamingo
+  name: Federal Plaza and Calder's Flamingo
+  type: architecture
+  area: Loop
+  address: 219 S Dearborn St
+  since: 1974
+  why: Alexander Calder's bright red Flamingo stands among Mies van der Rohe's black steel federal buildings.
+  ages: all
+
+- slug: daley-plaza-picasso
+  name: The Picasso at Daley Plaza
+  type: architecture
+  area: Loop
+  address: 50 W Washington St
+  since: 1967
+  why: The untitled Picasso sculpture that Chicago adopted as its own. Kids slide down its base.
+  tips: [Home of the Christkindlmarket in winter]
+  ages: all
+
+- slug: auditorium-theatre
+  name: Auditorium Theatre
+  type: architecture
+  tags: [music]
+  area: Loop
+  address: 50 E Ida B. Wells Dr
+  since: 1889
+  why: Adler and Sullivan's opera house, famous for its acoustics and golden arches lit with thousands of bulbs.
+  tips: [Tours available on some days]
+  ages: all
+
+- slug: chicago-theatre
+  name: The Chicago Theatre
+  type: architecture
+  tags: [music]
+  area: Loop
+  address: 175 N State St
+  since: 1921
+  why: The movie palace behind the famous CHICAGO marquee, now hosting concerts and comedy.
+  tips: [Backstage tours are offered]
+  ages: all
+
+- slug: glessner-house
+  name: Glessner House
+  type: architecture
+  area: Prairie District
+  address: 1800 S Prairie Ave
+  since: 1887
+  why: A fortress-like granite house by H.H. Richardson on what was once Chicago's millionaires' row. Its quiet courtyard is hidden from the street.
+  tips: [Guided tours]
+  ages: all
+
+- slug: holy-trinity-cathedral
+  name: Holy Trinity Orthodox Cathedral
+  type: architecture
+  area: Ukrainian Village
+  address: 1121 N Leavitt St
+  since: 1903
+  why: A small Russian Orthodox cathedral designed by Louis Sullivan, inspired by village churches in Russia.
+  tips: [Respect services; visit at tour times]
+  ages: all
+
+- slug: fourth-presbyterian
+  name: Fourth Presbyterian Church
+  type: architecture
+  area: Magnificent Mile
+  address: 126 E Chestnut St
+  since: 1914
+  why: A Gothic church with a peaceful cloistered courtyard right on busy Michigan Avenue.
+  tips: [The courtyard is a quiet break from shopping]
+  ages: all
+
+- slug: bahai-temple
+  name: Bahá'í House of Worship
+  type: architecture
+  area: Wilmette (suburb)
+  address: 100 Linden Ave, Wilmette, IL
+  since: 1953
+  why: A lace-like white dome surrounded by gardens, open to visitors of all faiths.
+  tips: [Gardens are lovely in summer, Free]
+  ages: all
+
+- slug: union-station
+  name: Chicago Union Station
+  type: architecture
+  area: West Loop
+  address: 225 S Canal St
+  since: 1925
+  why: A Beaux-Arts station whose Great Hall has a soaring skylight. Its grand staircase appears in famous movie scenes.
+  tips: [The Great Hall is free to walk in]
+  ages: all
+
+- slug: old-st-patricks
+  name: Old St. Patrick's Church
+  type: architecture
+  area: West Loop
+  address: 700 W Adams St
+  since: 1856
+  why: Chicago's oldest public building, a survivor of the Great Fire with Celtic-style stained glass inside.
+  tips: [Respect services]
+  ages: all
+
+# ------------------------------------------------------------------------------ outdoors
+
+- slug: millennium-park
+  name: Millennium Park and Cloud Gate
+  type: outdoors
+  area: Loop
+  address: 201 E Randolph St
+  since: 2004
+  why: Downtown's front yard, home of Cloud Gate ("the Bean"), the Crown Fountain faces and free summer concerts at the Pritzker Pavilion.
+  tips: [Free concerts in summer, Crown Fountain is a summer splash spot]
+  ages: all
+
+- slug: chicago-riverwalk
+  name: Chicago Riverwalk
+  type: outdoors
+  area: Loop
+  address: Chicago Riverwalk at Michigan Ave
+  why: A walkway along the main branch of the river with cafes, wine bars, kayak rentals and a front-row view of downtown architecture.
+  tips: [Best from May to October, Architecture boats leave from here]
+  ages: all
+  months: [5, 6, 7, 8, 9, 10]
+
+- slug: lakefront-trail
+  name: Lakefront Trail
+  type: outdoors
+  area: Lakefront
+  address: Lakefront Trail at North Ave Beach
+  why: An 18-mile path along Lake Michigan from the North Side to the South Side, for walking, biking and running with the skyline beside you.
+  tips: [Divvy bikes at many entrances, Sunrise over the lake is worth it]
+  ages: all
+
+- slug: north-avenue-beach
+  name: North Avenue Beach
+  type: outdoors
+  area: Lincoln Park
+  address: 1600 N Lake Shore Dr
+  why: The city's busiest beach, with volleyball courts, a boat-shaped beach house and a postcard skyline view.
+  tips: [Lifeguards in summer only]
+  ages: all
+  months: [6, 7, 8]
+
+- slug: montrose-point
+  name: Montrose Point Bird Sanctuary
+  type: outdoors
+  area: Uptown
+  address: 4400 N Simonds Dr
+  why: A small wild patch on the lakefront, nicknamed the Magic Hedge, where hundreds of bird species stop during migration.
+  tips: [Best in spring and fall migration, Bring binoculars]
+  ages: all
+
+- slug: lincoln-park-zoo
+  name: Lincoln Park Zoo
+  type: outdoors
+  area: Lincoln Park
+  address: 2001 N Clark St
+  since: 1868
+  why: One of the oldest zoos in the country and still free, right in the middle of the city. ZooLights fills it with holiday lights each winter.
+  tips: [Always free, ZooLights from late November through early January]
+  website: https://www.lpzoo.org
+  ages: all
+
+- slug: lincoln-park-conservatory
+  name: Lincoln Park Conservatory
+  type: outdoors
+  area: Lincoln Park
+  address: 2391 N Stockton Dr
+  since: 1895
+  why: A Victorian glasshouse full of palms, ferns and orchids. It's free and a warm escape in winter.
+  tips: [Free, Holiday flower show in December]
+  ages: all
+
+- slug: garfield-park-conservatory
+  name: Garfield Park Conservatory
+  type: outdoors
+  area: East Garfield Park
+  address: 300 N Central Park Ave
+  since: 1908
+  why: One of the largest conservatories in the country, designed to look like a prairie haystack, with a fern room that feels prehistoric.
+  tips: [Free; reserve a time on busy days, Green Line to Conservatory stop]
+  ages: all
+
+- slug: osaka-garden
+  name: Garden of the Phoenix (Osaka Garden)
+  type: outdoors
+  area: Jackson Park
+  address: 6401 S Stony Island Ave
+  why: A Japanese garden on Wooded Island, on the site of Japan's pavilion at the 1893 World's Fair.
+  tips: [Free, Peaceful in the early morning]
+  ages: all
+
+- slug: promontory-point
+  name: Promontory Point
+  type: outdoors
+  area: Hyde Park
+  address: 5491 S Shore Dr
+  since: 1937
+  why: A man-made peninsula with stepped limestone blocks, a fieldhouse and one of the best skyline views from the South Side.
+  tips: [Sunset picnics in summer]
+  ages: all
+
+- slug: buckingham-fountain
+  name: Buckingham Fountain
+  type: outdoors
+  area: Grant Park
+  address: 301 S Columbus Dr
+  since: 1927
+  why: One of the largest fountains in the world, with water shows during the day and color light shows at night in season.
+  tips: [Runs roughly May through mid-October]
+  ages: all
+  months: [5, 6, 7, 8, 9, 10]
+
+- slug: lily-pool
+  name: Alfred Caldwell Lily Pool
+  type: outdoors
+  area: Lincoln Park
+  address: 125 W Fullerton Pkwy
+  since: 1938
+  why: A hidden Prairie-style garden around a quiet pond next to the zoo, a National Historic Landmark.
+  tips: [Free, Open spring through fall]
+  ages: all
+  months: [4, 5, 6, 7, 8, 9, 10]
+
+- slug: graceland-cemetery
+  name: Graceland Cemetery
+  type: outdoors
+  tags: [architecture]
+  area: Uptown
+  address: 4001 N Clark St
+  since: 1860
+  why: A Victorian garden cemetery where many of the architects who built Chicago are buried, among striking monuments.
+  tips: [Walking tours by the Chicago Architecture Center]
+  ages: all
+
+- slug: chicago-botanic-garden
+  name: Chicago Botanic Garden
+  type: outdoors
+  area: Glencoe (suburb)
+  address: 1000 Lake Cook Rd, Glencoe, IL
+  since: 1972
+  why: 385 acres of gardens on islands in a lake, including a Japanese garden. In winter it hosts a light show.
+  tips: [Free entry; parking is paid, Lightscape in winter]
+  website: https://www.chicagobotanic.org
+  ages: all
+
+- slug: morton-arboretum
+  name: The Morton Arboretum
+  type: outdoors
+  area: Lisle (suburb)
+  address: 4100 IL-53, Lisle, IL
+  since: 1922
+  why: A 1,700-acre outdoor tree museum with trails, a children's garden and fall colors worth the drive.
+  tips: [Fall color in October, Illumination lights in winter]
+  website: https://mortonarb.org
+  ages: all
+
+# ------------------------------------------------------------------------------ neighborhoods
+
+- slug: chinatown
+  name: Chinatown
+  type: neighborhood
+  area: Chinatown
+  address: 2206 S Wentworth Ave
+  why: A walkable neighborhood of bakeries, dim sum and shops under the Chinatown Gate, with a riverside park and pagoda.
+  tips: [Red Line Cermak-Chinatown stop, Ping Tom Park along the river]
+  ages: all
+
+- slug: pilsen
+  name: Pilsen
+  type: neighborhood
+  area: Pilsen
+  address: 1800 W 18th St
+  why: A Mexican American neighborhood covered in murals, with panaderías, taquerias and galleries along 18th Street.
+  tips: [Walk 16th Street for murals, Pink Line 18th St station is painted too]
+  ages: all
+
+- slug: little-village
+  name: Little Village (26th Street)
+  type: neighborhood
+  area: Little Village
+  address: 3100 W 26th St
+  why: One of the busiest Mexican American commercial streets in the country, starting at its welcome arch.
+  tips: [Weekend afternoons are liveliest]
+  ages: all
+
+- slug: devon-avenue
+  name: Devon Avenue
+  type: neighborhood
+  area: West Ridge
+  address: 2600 W Devon Ave
+  why: The center of Chicago's South Asian community, with sari shops, sweets and some of the best Indian and Pakistani food in the region.
+  tips: [Go hungry, Weekends are busiest]
+  ages: all
+
+- slug: argyle-street
+  name: Argyle Street
+  type: neighborhood
+  area: Uptown
+  address: 1100 W Argyle St
+  why: Chicago's Little Saigon, with pho, banh mi and Asian groceries steps from the Red Line.
+  tips: [Red Line Argyle stop]
+  ages: all
+
+- slug: andersonville
+  name: Andersonville
+  type: neighborhood
+  area: Andersonville
+  address: 5200 N Clark St
+  why: A Swedish-rooted neighborhood with independent shops, cafés and bakeries along Clark Street, marked by a Swedish flag water tower.
+  tips: [Midsommarfest in June]
+  ages: all
+
+- slug: ukrainian-village
+  name: Ukrainian Village
+  type: neighborhood
+  area: Ukrainian Village
+  address: 2200 W Chicago Ave
+  why: Gold-domed churches, Ukrainian bakeries and a museum of Ukrainian culture among tree-lined blocks.
+  tips: [St. Nicholas Cathedral has 13 domes]
+  ages: all
+
+- slug: paseo-boricua
+  name: Paseo Boricua
+  type: neighborhood
+  area: Humboldt Park
+  address: 2600 W Division St
+  why: A stretch of Division Street framed by two giant steel Puerto Rican flags, with restaurants serving the jibarito, a Chicago invention.
+  tips: [Order a jibarito, Puerto Rican People's Parade in June]
+  ages: all
+
+- slug: bronzeville
+  name: Bronzeville
+  type: neighborhood
+  area: Bronzeville
+  address: 3501 S Martin Luther King Dr
+  why: The historic heart of Black Chicago, home to jazz clubs, writers and leaders during the Great Migration, with a Walk of Fame along King Drive.
+  tips: [Look for the Bronzeville Walk of Fame plaques]
+  ages: all
+
+- slug: lincoln-square
+  name: Lincoln Square
+  type: neighborhood
+  area: Lincoln Square
+  address: 4700 N Lincoln Ave
+  why: A German-rooted neighborhood with a European-style square, bakeries, the Old Town School and an annual Maifest.
+  tips: [Brown Line Western stop]
+  ages: all
+
+- slug: hyde-park
+  name: Hyde Park
+  type: neighborhood
+  area: Hyde Park
+  address: 5300 S Lake Park Ave
+  why: The University of Chicago's neighborhood, with Gothic campus buildings, bookstores, lakefront parks and some of the best architecture on the South Side.
+  tips: [Seminary Co-op and 57th Street Books for book lovers]
+  ages: all
+
+- slug: wicker-park
+  name: Wicker Park
+  type: neighborhood
+  area: Wicker Park
+  address: 1600 N Milwaukee Ave
+  why: The six-corner intersection of North, Milwaukee and Damen, packed with record shops, boutiques and cafés.
+  tips: [Blue Line Damen stop, The 606 trail runs just north]
+  ages: all
+
+# ------------------------------------------------------------------------------ experiences
+
+- slug: architecture-river-cruise
+  name: Chicago Architecture Center River Cruise
+  type: experience
+  area: Loop
+  address: 112 E Wacker Dr
+  why: A 90-minute boat tour past more than 50 buildings, narrated by volunteer docents. It's the best introduction to the city.
+  tips: [Runs roughly April through November, Sit up top for the view]
+  website: https://www.architecture.org
+  ages: all
+  months: [4, 5, 6, 7, 8, 9, 10, 11]
+
+- slug: christkindlmarket
+  name: Christkindlmarket
+  type: experience
+  area: Loop
+  address: 50 W Washington St
+  since: 1996
+  why: A German-style holiday market in Daley Plaza with wooden stalls, ornaments, sausages and hot spiced wine in a collectible boot mug.
+  tips: [Weekday afternoons are less crowded, Hot cocoa in the boot mug for kids]
+  website: https://www.christkindlmarket.com
+  ages: all
+  months: [11, 12]
+
+- slug: maxwell-street-market
+  name: Maxwell Street Market
+  type: experience
+  area: Near West Side
+  address: 800 S Desplaines St
+  why: The descendant of the legendary open-air market where Chicago blues took shape. Today it's a Sunday market of tacos, tools and treasures.
+  tips: [Sundays, Bring cash]
+  ages: all
+
+- slug: green-city-market
+  name: Green City Market
+  type: experience
+  area: Lincoln Park
+  address: 1817 N Clark St
+  since: 1998
+  why: The city's flagship farmers market, where Chicago chefs shop, on the south end of Lincoln Park.
+  tips: [Outdoors in season, Go early for the best produce]
+  website: https://greencitymarket.org
+  ages: all
+  months: [5, 6, 7, 8, 9, 10]
+
+- slug: second-city
+  name: The Second City
+  type: experience
+  area: Old Town
+  address: 1616 N Wells St
+  since: 1959
+  why: The improv theater where generations of comedy stars got their start, still running sketch revues nightly.
+  tips: [Mainstage shows suit teens and adults, Free improv set after some shows]
+  website: https://www.secondcity.com
+  ages: all
+
+- slug: neo-futurists
+  name: The Neo-Futurists
+  type: experience
+  area: Andersonville
+  address: 5153 N Ashland Ave
+  since: 1988
+  why: Home of a long-running show that tries to perform 30 plays in 60 minutes, with the order chosen by the audience.
+  tips: [Admission price is partly decided by a roll of a die]
+  website: https://neofuturists.org
+  ages: all
+
+- slug: steppenwolf
+  name: Steppenwolf Theatre
+  type: experience
+  area: Lincoln Park
+  address: 1650 N Halsted St
+  since: 1976
+  why: An ensemble theater company famous for intense, actor-driven productions and alumni who became stage and screen stars.
+  tips: [Rush tickets on the day of some shows]
+  website: https://www.steppenwolf.org
+  ages: all
+
+- slug: goodman-theatre
+  name: Goodman Theatre
+  type: experience
+  area: Loop
+  address: 170 N Dearborn St
+  since: 1925
+  why: Chicago's oldest active nonprofit theater. Its yearly A Christmas Carol is a family tradition.
+  tips: [A Christmas Carol runs each holiday season]
+  website: https://www.goodmantheatre.org
+  ages: all
+
+- slug: chicago-shakespeare
+  name: Chicago Shakespeare Theater
+  type: experience
+  area: Streeterville
+  address: 800 E Grand Ave
+  since: 1986
+  why: A Shakespeare company on Navy Pier with a courtyard theater modeled on Elizabethan playhouses.
+  tips: [Family-friendly abridged shows some seasons]
+  website: https://www.chicagoshakes.com
+  ages: all
+
+- slug: navy-pier
+  name: Navy Pier
+  type: experience
+  area: Streeterville
+  address: 600 E Grand Ave
+  since: 1916
+  why: A century-old pier with a Ferris wheel, boat tours and summer fireworks over the lake.
+  tips: [Summer fireworks on select nights, Free to walk the pier]
+  website: https://navypier.org
+  ages: all
+
+- slug: millennium-park-ice-rink
+  name: McCormick Tribune Ice Rink
+  type: experience
+  area: Loop
+  address: 55 N Michigan Ave
+  why: Free outdoor skating under the skyline next to the Bean, a winter ritual downtown.
+  tips: [Free admission; skate rental extra, Reserve a time on weekends]
+  ages: all
+  months: [11, 12, 1, 2, 3]
+
+- slug: maggie-daley-ice-ribbon
+  name: Maggie Daley Park Skating Ribbon
+  type: experience
+  area: Loop
+  address: 337 E Randolph St
+  why: A quarter-mile ice ribbon that winds through the park, with skyline views at every turn.
+  tips: [Skate rental available, Check for weather closures]
+  ages: all
+  months: [12, 1, 2]
+
+- slug: music-box-theatre
+  name: Music Box Theatre
+  type: experience
+  area: Lakeview
+  address: 3733 N Southport Ave
+  since: 1929
+  why: A 1929 movie palace with a ceiling of twinkling stars and drifting clouds. It shows classics and indie films, and its holiday sing-along is a tradition.
+  tips: [Holiday double feature with a sing-along in December]
+  website: https://musicboxtheatre.com
+  ages: all

@@ -1,0 +1,31 @@
+name: Classics check
+
+# Checks every Chicago Classic against OpenStreetMap, city food inspections and its website.
+# Flags only (run summary + classics_check.json artifact); it never changes anything.
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only these slugs (space-separated; blank = all)"
+        required: false
+        default: ""
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e pipeline
+      - name: Check classics
+        env:
+          ONLY: ${{ inputs.only }}
+        run: |
+          if [ -n "$ONLY" ]; then python -m events_pipeline.classics_check --only $ONLY; else python -m events_pipeline.classics_check; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classics-check
+          path: classics_check.json
