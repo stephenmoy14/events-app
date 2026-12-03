@@ -30,7 +30,7 @@ export function CitySwitcher({ remembered }: { remembered?: string }) {
   return (
     <details className="city-switch" ref={ref}>
       <summary className="brand" aria-label={city ? `${CITIES[city].name}: switch city` : "Pick a city"}>
-        <span aria-hidden="true" className="brand-star">✶</span> {city ? CITIES[city].name : "Pick a city"}
+        <span aria-hidden="true" className={city ? `brand-star star-${city}` : "brand-star none"}>✶</span> {city ? CITIES[city].name : "All cities"}
         <span className="caret" aria-hidden="true">▾</span>
       </summary>
       <div className="city-menu" role="menu">

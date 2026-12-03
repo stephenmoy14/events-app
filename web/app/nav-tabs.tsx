@@ -9,9 +9,12 @@ export function NavTabs({ remembered }: { remembered?: string }) {
   const path = usePathname() ?? "/";
   const city = useCurrentCity(remembered);
   const base = city ? `/${city}` : "";
+  // Before a city is chosen there is no Events or Classics to point at.
   const TABS = [
-    { href: base || "/", label: "Events", match: (p: string) => (!!base && (p === base || p.startsWith("/e/"))) },
-    { href: city ? `${base}/classics` : "/classics", label: "Classics", match: (p: string) => /^\/[a-z]+\/classics/.test(p) || p.startsWith("/c/") },
+    ...(city ? [
+      { href: base, label: "Events", match: (p: string) => p === base || p.startsWith("/e/") },
+      { href: `${base}/classics`, label: "Classics", match: (p: string) => /^\/[a-z]+\/classics/.test(p) || p.startsWith("/c/") },
+    ] : []),
     { href: "/saved", label: "Saved", match: (p: string) => p.startsWith("/saved") },
     { href: "/lists", label: "Lists", match: (p: string) => p.startsWith("/lists") || p.startsWith("/l/") },
   ];

@@ -1510,8 +1510,20 @@ a.city-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
 .cc-flag { grid-area: flag; width: 54px; height: 36px; border-radius: 4px; border: 1px solid var(--rule); }
 /* Simplified flags: Chicago's two blue stripes and red star; New York's blue, white and orange. */
 .flag-chicago {
-  background:
-    radial-gradient(circle at 50% 50%, #e4002b 0 5px, transparent 5.5px),
-    linear-gradient(#fff 0 17%, #41b6e6 17% 33%, #fff 33% 67%, #41b6e6 67% 83%, #fff 83%);
+  background: linear-gradient(#fff 0 17%, #41b6e6 17% 33%, #fff 33% 67%, #41b6e6 67% 83%, #fff 83%);
 }
 .flag-ny { background: linear-gradient(90deg, #003884 0 33.3%, #fff 33.3% 66.6%, #ff6b00 66.6%); }
+.brand-star.none { color: var(--muted); }
+.picker .summary { margin-top: 12px; }
+.flag-chicago { position: relative; }
+.flag-chicago::after {
+  content: "✶✶✶✶";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 8px;
+  letter-spacing: 1px;
+  color: #e4002b;
+  line-height: 1;
+}
