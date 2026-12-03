@@ -1381,3 +1381,7 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
   .spotlight { padding-right: 34px; }
   .sp-arrow { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 26px; line-height: 1; }
 }
+@media (max-width: 959px) {
+  .sp-kicker { display: block; white-space: nowrap; }
+  .sp-name { display: block; margin: 2px 0 0; }
+}
