@@ -16,19 +16,20 @@ import httpx
 
 OVERPASS = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
 UA = os.environ.get("USER_AGENT", "ChicagoEventsApp/0.1 (github.com/stephenmoy14/events-app)")
-# Chicago plus a little around it (south, west, north edges; the lake is the east edge).
-BBOX = (41.62, -87.96, 42.06, -87.52)
+# Each city's box comes from its config (places_bbox: [south, west, north, east]).
+CHICAGO_BBOX = (41.62, -87.96, 42.06, -87.52)
 KINDS = ("restaurant", "cafe", "bar", "pub", "ice_cream", "fast_food", "biergarten")
 
-QUERY = f"""
-[out:json][timeout:180];
-nwr["amenity"~"^({'|'.join(KINDS)})$"]["name"]({BBOX[0]},{BBOX[1]},{BBOX[2]},{BBOX[3]});
+def query(bbox) -> str:
+    return f"""
+[out:json][timeout:240];
+nwr["amenity"~"^({'|'.join(KINDS)})$"]["name"]({bbox[0]},{bbox[1]},{bbox[2]},{bbox[3]});
 out center tags;
 """
 
 
-def fetch() -> list[dict]:
-    r = httpx.post(OVERPASS, data={"data": QUERY}, headers={"User-Agent": UA}, timeout=240)
+def fetch(bbox=CHICAGO_BBOX) -> list[dict]:
+    r = httpx.post(OVERPASS, data={"data": query(bbox)}, headers={"User-Agent": UA}, timeout=300)
     r.raise_for_status()
     return r.json()["elements"]
 
@@ -63,20 +64,27 @@ def parse(elements: list[dict], keep_chains: bool = False) -> list[dict]:
     return out
 
 
-def save(conn, rows: list[dict]) -> str:
+def save(conn, rows: list[dict], city: str = "chicago") -> str:
     if conn.execute("select to_regclass('public.places')").fetchone()[0] is None:
         return "skipped (run migration 0015)"
+    from .db import has_column
+    with_city = has_column(conn, "places", "city")
+    for r in rows:
+        r["city"] = city
     with conn.cursor() as cur:
         cur.executemany(
-            """insert into places (osm_id, name, kind, cuisine, lat, lon, address, website, refreshed_at)
-               values (%(osm_id)s, %(name)s, %(kind)s, %(cuisine)s, %(lat)s, %(lon)s, %(address)s, %(website)s, now())
+            """insert into places (osm_id, name, kind, cuisine, lat, lon, address, website, refreshed_at"""
+            + (", city" if with_city else "") + """)
+               values (%(osm_id)s, %(name)s, %(kind)s, %(cuisine)s, %(lat)s, %(lon)s, %(address)s, %(website)s, now()"""
+            + (", %(city)s" if with_city else "") + ")" + """
                on conflict (osm_id) do update set name = excluded.name, kind = excluded.kind,
                  cuisine = excluded.cuisine, lat = excluded.lat, lon = excluded.lon,
                  address = excluded.address, website = excluded.website, refreshed_at = now()""",
             rows,
         )
     # Places gone from OSM (closed, renamed into a chain…) since this refresh started.
-    gone = conn.execute("delete from places where refreshed_at < now() - interval '1 hour'").rowcount
+    gone = conn.execute("delete from places where refreshed_at < now() - interval '1 hour'"
+                        + (" and city = %s" if with_city else ""), ([city] if with_city else [])).rowcount
     conn.commit()
     return f"{len(rows)} places saved, {gone} removed"
 
@@ -84,8 +92,11 @@ def save(conn, rows: list[dict]) -> str:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--city", default="chicago")
     args = ap.parse_args(argv)
-    rows = parse(fetch())
+    from .config import load_city
+    bbox = tuple(load_city(args.city).get("places_bbox") or CHICAGO_BBOX)
+    rows = parse(fetch(bbox))
     kinds: dict[str, int] = {}
     for r in rows:
         kinds[r["kind"]] = kinds.get(r["kind"], 0) + 1
@@ -95,7 +106,7 @@ def main(argv: list[str] | None = None) -> int:
             print(" ", r)
         return 0
     from . import db
-    note = save(db.connect(), rows)
+    note = save(db.connect(), rows, args.city)
     print(note)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         open(os.environ["GITHUB_STEP_SUMMARY"], "a").write(f"## Places refresh\n\n{note}. Kinds: {kinds}\n")

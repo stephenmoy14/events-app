@@ -34,13 +34,20 @@ jobs:
         env:
           ONLY: ${{ inputs.only }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          CITIES: ${{ vars.CITIES || 'chicago' }}
         run: |
-          if [ -n "$ONLY" ]; then python -m events_pipeline.classics_check --only $ONLY; else python -m events_pipeline.classics_check --save; fi
+          status=0
+          for city in $CITIES; do
+            [ -f "../config/cities/${city}_classics.yaml" ] || [ -f "config/cities/${city}_classics.yaml" ] || continue
+            if [ -n "$ONLY" ]; then python -m events_pipeline.classics_check --city "$city" --only $ONLY || status=$?
+            else python -m events_pipeline.classics_check --city "$city" --save --out "classics_check_$city.json" || status=$?; fi
+          done
+          exit $status
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
           name: classics-check
-          path: classics_check.json
+          path: classics_check*.json
 
   suggest:
     if: ${{ github.event.schedule == '13 14 2 1,4,7,10 *' || (github.event_name == 'workflow_dispatch' && inputs.suggest) }}
@@ -55,4 +62,5 @@ jobs:
       - name: Suggest new classics
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: python -m events_pipeline.classics_suggest
+          CITIES: ${{ vars.CITIES || 'chicago' }}
+        run: for city in $CITIES; do python -m events_pipeline.classics_suggest --city "$city"; done

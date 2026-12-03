@@ -46,18 +46,20 @@ def connect() -> psycopg.Connection:
     return psycopg.connect(url)
 
 
-def source_id(conn: psycopg.Connection, name: str, cfg: dict | None = None) -> int:
+def source_id(conn: psycopg.Connection, name: str, cfg: dict | None = None, city: str = "chicago") -> int:
     """The source's row id. A source added to the city config gets its row on first run."""
     row = conn.execute("select id from sources where name = %s", (name,)).fetchone()
     if row is not None:
         return row[0]
     if cfg is None:
         raise RuntimeError(f"source '{name}' not in sources table")
+    with_city = has_column(conn, "sources", "city")
     row = conn.execute(
-        "insert into sources (name, type, base_url, cadence) values (%s, %s, %s, %s) "
+        "insert into sources (name, type, base_url, cadence" + (", city" if with_city else "") + ") "
+        "values (%s, %s, %s, %s" + (", %s" if with_city else "") + ") "
         "on conflict (name) do update set name = excluded.name returning id",
         (name, cfg.get("source_type", "api"), cfg.get("base_url") or cfg.get("dataset"),
-         cfg.get("cadence", "daily")),
+         cfg.get("cadence", "daily"), *([city] if with_city else [])),
     ).fetchone()
     conn.commit()
     return row[0]

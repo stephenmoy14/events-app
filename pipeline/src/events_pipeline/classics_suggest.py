@@ -2,7 +2,7 @@
 
 Venues that keep showing up in our events over the past year (many events on many different
 days) and aren't classics yet. Suggestions only: add the ones you like to
-config/cities/chicago_classics.yaml (or ask Claude to write them up).
+config/cities/<city>_classics.yaml (or ask Claude to write them up).
 
     python -m events_pipeline.classics_suggest
 """
@@ -27,6 +27,7 @@ select min(venue_name) as venue, count(*) as events, count(distinct (start_at at
        avg(lat)::float8 as lat, avg(lon)::float8 as lon, mode() within group (order by neighborhood) as area
 from events
 where venue_name is not null and duplicate_of is null and start_at > now() - interval '365 days'
+  and source_id in (select id from sources where coalesce(to_jsonb(sources) ->> 'city', 'chicago') = %(city)s)
 group by lower(regexp_replace(venue_name, '[^a-zA-Z0-9 ]', '', 'g'))
 having count(distinct (start_at at time zone 'America/Chicago')::date) >= 10
 order by days desc
@@ -51,13 +52,17 @@ def area_names(root: Path) -> set[str]:
     return names
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--city", default="chicago")
+    args = ap.parse_args(argv)
     root = _find_root()
-    classics = load(root)
+    classics = load(root, args.city)
     known = [(words(c["name"]), c["lat"], c["lon"]) for c in classics]
     areas = area_names(root)
     conn = db.connect()
-    rows = conn.execute(QUERY).fetchall()
+    rows = conn.execute(QUERY, {"city": args.city}).fetchall()
     out = []
     for venue, events, days, lat, lon, area in rows:
         if SKIP.search(venue or ""):
@@ -78,7 +83,7 @@ def main() -> int:
         out.append((venue, events, days, area))
     lines = [f"## Classics suggestions: {len(out)} busy venues that aren't classics yet", "",
              "Venues with events on at least 10 different days in the past year. Add any that are true "
-             "long-standing Chicago places to `config/cities/chicago_classics.yaml`.", "",
+             f"long-standing places to `config/cities/{args.city}_classics.yaml`.", "",
              "| Venue | Area | Days with events | Events |", "|---|---|---|---|"]
     lines += [f"| {v} | {a or ''} | {d} | {e} |" for v, e, d, a in out[:40]]
     text = "\n".join(lines)

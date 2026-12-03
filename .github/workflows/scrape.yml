@@ -47,11 +47,20 @@ jobs:
           # Workflow inputs go through env vars, never pasted straight into the script.
           SOURCE: ${{ inputs.source }}
           FORCE: ${{ inputs.force }}
+          CITIES: ${{ vars.CITIES || 'chicago' }}
         run: |
           args=()
           if [ -n "$SOURCE" ]; then args+=(--source "$SOURCE"); fi
           if [ "$FORCE" = "true" ]; then args+=(--force); fi
-          python -m events_pipeline.run "${args[@]}"
+          # Each city in turn (cities with a config in config/cities and listed here).
+          status=0
+          for city in $CITIES; do
+            if [ -n "$SOURCE" ] && ! grep -q "^  $SOURCE:" "../config/cities/$city.yaml"; then continue; fi
+            echo "::group::$city"
+            python -m events_pipeline.run --city "$city" "${args[@]}" || status=$?
+            echo "::endgroup::"
+          done
+          exit $status
       # Free AI guess for events still in "Other" (small model runs on this runner; no API,
       # no key). Never fails the scrape.
       - name: AI categories for "Other"

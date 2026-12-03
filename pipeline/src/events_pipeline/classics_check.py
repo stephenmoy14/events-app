@@ -41,17 +41,23 @@ RECENT_DAYS = 548   # an "Out of Business" older than ~18 months is usually a pr
 FOOD_TYPES = {"eat", "drink"}
 
 
-def load_classics(root: Path) -> list[dict]:
-    return yaml.safe_load((root / "config/cities/chicago_classics.yaml").read_text(encoding="utf-8"))["classics"]
+def load_classics(root: Path, city: str = "chicago") -> list[dict]:
+    from .classics import load as _load
+    raw = yaml.safe_load((root / "config" / "cities" / f"{city}_classics.yaml").read_text(encoding="utf-8"))
+    return raw["classics"] if raw else _load(root, city)
 
 
-def full_address(c: dict) -> str:
+CITY_SUFFIX = {"chicago": "Chicago, IL", "ny": "New York, NY"}
+
+
+def full_address(c: dict, city: str = "chicago") -> str:
     a = c["address"]
-    return a if re.search(r",\s*[A-Z]{2}\b", a) else f"{a}, Chicago, IL"
+    return a if re.search(r",\s*[A-Z]{2}\b", a) else f"{a}, {CITY_SUFFIX.get(city, 'Chicago, IL')}"
 
 
 class Checker:
-    def __init__(self):
+    def __init__(self, city: str = "chicago"):
+        self.city = city
         self.http = httpx.Client(timeout=25, follow_redirects=True, headers={"User-Agent": UA})
         self._last = 0.0
 
@@ -70,10 +76,10 @@ class Checker:
         out: dict = {}
         if c.get("lat") is not None:
             return {"matched": "manual", "lat": c["lat"], "lon": c["lon"]}
-        by_name = self._nominatim(f"{c['name']}, {full_address(c)}")
+        by_name = self._nominatim(f"{c['name']}, {full_address(c, self.city)}")
         hit = by_name[0] if by_name else None
         if hit is None:
-            by_addr = self._nominatim(full_address(c))
+            by_addr = self._nominatim(full_address(c, self.city))
             hit = by_addr[0] if by_addr else None
             out["matched"] = "address" if hit else "none"
         else:
@@ -130,7 +136,8 @@ class Checker:
 
 def check_all(classics: list[dict], city: dict, only: set[str] | None = None) -> list[dict]:
     areas = Neighborhoods.from_config(city)
-    ck = Checker()
+    slug = city.get("city", "chicago")
+    ck = Checker(slug)
     results = []
     for c in classics:
         if only and c["slug"] not in only:
@@ -142,7 +149,7 @@ def check_all(classics: list[dict], city: dict, only: set[str] | None = None) ->
             res["locate_error"] = type(exc).__name__
         if res.get("lat") is not None and areas:
             res["community_area"] = areas.lookup(res["lat"], res["lon"])
-        if c["type"] in FOOD_TYPES or "eat" in c.get("tags", []):
+        if slug == "chicago" and (c["type"] in FOOD_TYPES or "eat" in c.get("tags", [])):   # NYC: step 6
             res["inspection"] = ck.inspection(c)
         res["website"] = ck.website(c.get("website"))
         res["flags"] = flags(c, res)
@@ -177,11 +184,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default="classics_check.json")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--save", action="store_true", help="write results to the database (weekly run)")
+    ap.add_argument("--city", default="chicago")
     args = ap.parse_args(argv)
-    city = load_city("chicago")
+    city = load_city(args.city)
     from .config import _find_root
     root = _find_root()
-    results = check_all(load_classics(root), city, set(args.only) if args.only else None)
+    results = check_all(load_classics(root, args.city), city, set(args.only) if args.only else None)
     Path(args.out).write_text(json.dumps(results, indent=1), encoding="utf-8")
     alerts = {r["slug"]: [f for f in r["flags"] if not f.startswith("note:")] for r in results}
     flagged = [r for r in results if alerts[r["slug"]]]
@@ -218,7 +226,8 @@ def save(results: list[dict], alerts: dict[str, list[str]]) -> tuple[list[tuple[
     if conn.execute("select to_regclass('public.classic_reports')").fetchone()[0] is None:
         print("::warning::run migration 0016 to save check results and collect reports")
         return [], []
-    before = dict(conn.execute("select slug, check_flags from classics").fetchall())
+    before = dict(conn.execute("select slug, check_flags from classics where slug = any(%s)",
+                               ([r["slug"] for r in results],)).fetchall())
     new_flags = []
     for r in results:
         flags = alerts[r["slug"]]
@@ -229,7 +238,8 @@ def save(results: list[dict], alerts: dict[str, list[str]]) -> tuple[list[tuple[
     rows = conn.execute(
         """select c.name, r.kind, r.note, r.created_at, r.created_at > now() - interval '8 days'
            from classic_reports r join classics c using (slug)
-           where not r.resolved order by r.created_at desc limit 50""").fetchall()
+           where not r.resolved and c.slug = any(%s) order by r.created_at desc limit 50""",
+        ([r["slug"] for r in results],)).fetchall()
     conn.commit()
     reports = [{"name": n, "kind": k, "note": note, "created_at": t, "fresh": fresh} for n, k, note, t, fresh in rows]
     return new_flags, reports

@@ -13,6 +13,8 @@ country_code: US
 # listings that sources tag as Chicago). Covers the suburbs.
 center: [41.8781, -87.6298]
 radius_km: 60
+# Box for Eat nearby restaurants (OpenStreetMap): [south, west, north, east]
+places_bbox: [41.62, -87.96, 42.06, -87.52]
 
 # Neighborhood lookup from event coordinates. Downloaded automatically the first time if
 # missing; commit the file so runs don't re-download it.

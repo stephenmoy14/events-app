@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
 
         src_id = run_id = None
         if conn:
-            src_id = db.source_id(conn, name, cfg)
+            src_id = db.source_id(conn, name, cfg, city.get("city", "chicago"))
             if check_cadence:
                 last_ok = db.last_success(conn, src_id)
                 cadence = cfg.get("cadence", "daily")
@@ -104,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
         try:
             from . import classics
             from .config import _find_root
-            note = classics.sync(conn, _find_root())
+            note = classics.sync(conn, _find_root(), city.get("city", "chicago"))
             conn.commit()
             report.append({"source": "(classics)", "status": "ok", "note": note})
         except Exception as exc:

@@ -29,5 +29,9 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DRY_RUN: ${{ inputs.dry_run }}
+          CITIES: ${{ vars.CITIES || 'chicago' }}
         run: |
-          if [ "$DRY_RUN" = "true" ]; then python -m events_pipeline.places --dry-run; else python -m events_pipeline.places; fi
+          for city in $CITIES; do
+            if [ "$DRY_RUN" = "true" ]; then python -m events_pipeline.places --city "$city" --dry-run; else python -m events_pipeline.places --city "$city"; fi
+            sleep 30   # be gentle with the free Overpass server between cities
+          done
