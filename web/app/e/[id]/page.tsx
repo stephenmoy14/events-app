@@ -6,6 +6,8 @@ import { googleCalendarUrl } from "@/lib/calendar-links";
 import { category, SOURCE_NAMES } from "@/lib/categories";
 import { chicagoDate, chicagoMidnight, formatTime, isAllDay, TZ } from "@/lib/dates";
 import { getEventsByIds } from "@/lib/events";
+import { classicMatcher, CLASSIC_TYPES, getClassics } from "@/lib/classics";
+import { ClassicsNearby, EatNearby } from "../../nearby";
 import { SITE_URL } from "@/lib/site";
 import { SaveNudge } from "../../account-extras";
 import { priceText } from "../../event-item";
@@ -34,7 +36,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** One event, shareable: what it is, when, where, and ways to keep it. */
 export default async function EventPage({ params }: Props) {
   const { id } = await params;
-  const [[e], account] = await Promise.all([getEventsByIds([id]).catch(() => []), getAccount()]);
+  const [[e], account, classics] = await Promise.all([getEventsByIds([id]).catch(() => []), getAccount(), getClassics()]);
   const back = `/e/${id}`;
 
   if (!e) {
@@ -58,6 +60,8 @@ export default async function EventPage({ params }: Props) {
   const cat = category(e.category_group);
   const source = SOURCE_NAMES[e.source_name] ?? e.source_name;
   const price = priceText(e);
+  const classic = classicMatcher(classics)(e);
+  const at = e.lat != null && e.lon != null ? { lat: e.lat, lon: e.lon } : classic;
 
   return (
     <div className="shell narrow">
@@ -94,6 +98,17 @@ export default async function EventPage({ params }: Props) {
         <p className="ep-more">
           <Link href={`/?when=custom&from=${day}&to=${day}&day=${day}`}>Everything else on {fullDate.format(chicagoMidnight(day))}</Link>
         </p>
+        {classic ? (
+          <section className="about-venue">
+            <p className="sp-kicker"><span aria-hidden="true">★</span> About the venue · a Chicago classic</p>
+            <h3><Link href={`/c/${classic.slug}`}>{classic.name}</Link></h3>
+            <p className="sp-meta">{CLASSIC_TYPES[classic.type]} · {classic.area}{classic.since ? ` · since ${classic.since}` : ""}</p>
+            <p>{classic.why}</p>
+            {classic.tips.length ? <p className="field-note">Tip: {classic.tips[0]}</p> : null}
+          </section>
+        ) : null}
+        {at ? <EatNearby at={at} classics={classics} skip={classic?.slug} label={e.venue_name || "this event"} /> : null}
+        {at ? <ClassicsNearby at={at} classics={classics} skip={classic?.slug} /> : null}
         {!account.user ? <SaveNudge next={back} /> : null}
       </main>
     </div>

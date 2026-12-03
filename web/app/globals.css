@@ -1385,3 +1385,50 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
   .sp-kicker { display: block; white-space: nowrap; }
   .sp-name { display: block; margin: 2px 0 0; }
 }
+
+/* ---------- classic badge, about the venue, eat nearby ---------- */
+
+.classic-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1.5px solid var(--star);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--star);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
+.classic-badge:hover { background: var(--star); color: #fff /* on red */; }
+
+.about-venue {
+  margin-top: 26px;
+  padding: 14px 16px;
+  border: 2px solid var(--rule);
+  border-left: 6px solid var(--star);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.about-venue h3 { margin: 4px 0 2px; font-size: 21px; font-weight: 800; font-stretch: 112%; }
+.about-venue h3 a { text-decoration: none; color: var(--ink); }
+.about-venue h3 a:hover { text-decoration: underline; }
+.about-venue p { margin: 6px 0 0; line-height: 1.45; }
+
+.eat-list { list-style: none; margin: 0; padding: 0; }
+.eat-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "name mi" "detail mi";
+  column-gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.eat-name { grid-area: name; font-weight: 700; text-decoration: none; color: var(--ink); }
+.eat-name:hover { text-decoration: underline; }
+.eat-star { color: var(--star); }
+.eat-detail { grid-area: detail; font-size: 14px; color: var(--muted); }
+.eat-mi { grid-area: mi; align-self: center; font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.eat-more > summary { margin-top: 10px; font-weight: 700; cursor: pointer; }
+.osm-credit { margin-top: 10px; font-size: 13px; }

@@ -1,4 +1,5 @@
 import { getSavedEvents } from "@/lib/account";
+import { classicMatcher, getClassics } from "@/lib/classics";
 import { Flag } from "@/app/flag";
 import { chicagoDate, chicagoMidnight, TZ } from "@/lib/dates";
 import { dayLabel } from "../day-strip";
@@ -10,7 +11,8 @@ export const dynamic = "force-dynamic";
 const longDate = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "long", day: "numeric" });
 
 export default async function Saved() {
-  const { user, events, savedCount } = await getSavedEvents();
+  const [{ user, events, savedCount }, classics] = await Promise.all([getSavedEvents(), getClassics()]);
+  const classicOf = classicMatcher(classics);
   if (!user) {
     // Not signed in: show what's saved on this device, and why an account helps.
     return (
@@ -66,7 +68,7 @@ export default async function Saved() {
                 </h2>
                 <ul className="events">
                   {list.map((e) => (
-                    <EventItem key={e.id} e={e} save={{ signedIn: true, saved: true, back: "/saved" }} />
+                    <EventItem key={e.id} e={e} save={{ signedIn: true, saved: true, back: "/saved" }} classic={classicOf(e)} />
                   ))}
                 </ul>
               </section>

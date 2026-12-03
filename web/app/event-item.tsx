@@ -9,10 +9,11 @@ import { SaveStar } from "./save-star";
 const shortDate = new Intl.DateTimeFormat("en-US", { timeZone: TZ, month: "short", day: "numeric" });
 
 /** One event in a list. `save` adds the save button: signed in → toggles; signed out → sign in. */
-export function EventItem({ e, untilFor, save }: {
+export function EventItem({ e, untilFor, save, classic }: {
   e: EventRow;
   untilFor?: string;
   save?: { signedIn: boolean; saved: boolean; back: string };
+  classic?: { slug: string; name: string } | null;
 }) {
   const cat = category(e.category_group);
   const allDay = isAllDay(e.start_at, e.end_at);
@@ -37,7 +38,16 @@ export function EventItem({ e, untilFor, save }: {
         <a className="title" href={e.url} target="_blank" rel="noopener noreferrer">
           {e.title}
         </a>
-        {where ? <p className="where">{where}</p> : null}
+        {where || classic ? (
+          <p className="where">
+            {where}
+            {classic ? (
+              <a className="classic-badge" href={`/c/${classic.slug}`} title={`${classic.name} is a Chicago classic`}>
+                <span aria-hidden="true">★</span> Chicago classic
+              </a>
+            ) : null}
+          </p>
+        ) : null}
         <p className="meta">
           <span className="cat">
             <i className="dot" style={{ background: cat.color }} aria-hidden="true" />

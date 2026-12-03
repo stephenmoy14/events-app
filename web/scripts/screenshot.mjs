@@ -34,6 +34,7 @@ const shots = [
   ["mobile-list-picker", phone, "/?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.click("text=Add to a shared list"); await p.waitForTimeout(600); }],
   ["mobile-lists", phone, "/lists", false],
   ["mobile-classics", phone, "/classics", false],
+  ["mobile-classic-event", phone, "/e/__GREENMILL__", false, async (p) => { await p.evaluate(() => window.scrollTo(0, 500)); }],
   ["laptop-home", laptop, "/?when=week", false],
   ["laptop-classics", laptop, "/classics", false],
   ["mobile-classic-page", phone, "/c/green-mill", false],
@@ -55,6 +56,11 @@ for (const [name, viewport, path, fullPage, action] of shots) {
   if (url.includes("__FIRST__")) {
     const j = await (await fetch(base + "/api/events?when=week")).json();
     url = url.replace("__FIRST__", j.events?.[0]?.id ?? "none");
+  }
+  if (url.includes("__GREENMILL__")) {
+    const j = await (await fetch(base + "/api/events?when=month&q=jazz")).json();
+    const gm = (j.events ?? []).find((e) => /green mill/i.test(e.venue_name ?? ""));
+    url = url.replace("__GREENMILL__", gm?.id ?? "none");
   }
   await page.goto(base + url, { waitUntil: "networkidle" });
   if (action) await action(page);

@@ -7,7 +7,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { type Account, filtersQuery, getAccount } from "@/lib/account";
 import { Spotlight } from "./spotlight";
-import { getClassics, spotlight } from "@/lib/classics";
+import { classicMatcher, getClassics, spotlight } from "@/lib/classics";
 import { SaveNudge } from "./account-extras";
 import { EventItem } from "./event-item";
 import { AppliedFilters } from "./applied";
@@ -42,6 +42,7 @@ export default async function Page({ searchParams }: Props) {
   const name = dayLabel(day, today);
   const here = hrefWith(filters, { day });
   const save = (id: string) => ({ signedIn: !!account.user, saved: account.savedIds.has(id), back: here });
+  const classicOf = classicMatcher(classics);
 
   return (
     <div className="shell">
@@ -82,7 +83,7 @@ export default async function Page({ searchParams }: Props) {
         </AppliedFilters>
         <div id="events" className="events-anchor" />
         {searching ? (
-          <SearchResults filters={filters} events={events} total={total} days={days} today={today} save={save} />
+          <SearchResults filters={filters} events={events} total={total} days={days} today={today} save={save} classicOf={classicOf} />
         ) : (
         <>
         <DayStrip f={filters} days={days} day={day} today={today} counts={counts} />
@@ -106,7 +107,7 @@ export default async function Page({ searchParams }: Props) {
               </div>
             ) : (
               <ul className="events">
-                {sortForDay(onDay).map((e) => <EventItem key={e.id} e={e} save={save(e.id)} />)}
+                {sortForDay(onDay).map((e) => <EventItem key={e.id} e={e} save={save(e.id)} classic={classicOf(e)} />)}
               </ul>
             )}
 
@@ -114,7 +115,7 @@ export default async function Page({ searchParams }: Props) {
               <>
                 <h3 className="sub">Still running</h3>
                 <ul className="events">
-                  {ongoing.map((e) => <EventItem key={e.id} e={e} untilFor={day} save={save(e.id)} />)}
+                  {ongoing.map((e) => <EventItem key={e.id} e={e} untilFor={day} save={save(e.id)} classic={classicOf(e)} />)}
                 </ul>
               </>
             ) : null}
@@ -216,7 +217,8 @@ function DefaultFilters({ account, filters, here }: { account: Account; filters:
 }
 
 /** A search covers the whole range: matches grouped by day. */
-function SearchResults({ filters, events, total, days, today, save }: {
+function SearchResults({ filters, events, total, days, today, save, classicOf }: {
+  classicOf: (e: EventRow) => { slug: string; name: string } | null;
   filters: Filters;
   events: EventRow[];
   total: number;
@@ -255,7 +257,7 @@ function SearchResults({ filters, events, total, days, today, save }: {
             <span className="count">{list.length} {list.length === 1 ? "match" : "matches"}</span>
           </h2>
           <ul className="events">
-            {sortForDay(list).map((e) => <EventItem key={e.id} e={e} save={save(e.id)} />)}
+            {sortForDay(list).map((e) => <EventItem key={e.id} e={e} save={save(e.id)} classic={classicOf(e)} />)}
           </ul>
         </section>
       ))}

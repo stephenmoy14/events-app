@@ -1,0 +1,29 @@
+import { supabaseConfig } from "./events";
+
+export type Place = {
+  osm_id: string; name: string; kind: string; cuisine: string | null; lat: number; lon: number;
+  address: string | null; website: string | null; miles: number;
+};
+
+const KIND: Record<string, string> = {
+  restaurant: "Restaurant", cafe: "Café", bar: "Bar", pub: "Bar", ice_cream: "Ice cream",
+  fast_food: "Quick bite", biergarten: "Beer garden",
+};
+export const kindText = (p: Pick<Place, "kind" | "cuisine">) =>
+  [p.cuisine, KIND[p.kind] ?? p.kind].filter(Boolean).join(" · ");
+
+/** Restaurants, cafés and bars within a mile, nearest first (OpenStreetMap data). */
+export async function placesNear(lat: number, lon: number): Promise<Place[]> {
+  const cfg = supabaseConfig();
+  if (!cfg) return [];
+  const r = await fetch(`${cfg.url}/rest/v1/rpc/places_near`, {
+    method: "POST",
+    headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ p_lat: lat, p_lon: lon, p_miles: 1, p_limit: 60 }),
+    next: { revalidate: 3600 },
+  }).catch(() => null);
+  if (!r?.ok) return [];
+  return r.json();
+}
+
+export const mapsSearchUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;

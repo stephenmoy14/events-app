@@ -2,13 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flag } from "@/app/flag";
-import {
-  type Classic, CLASSIC_TYPES, directionsUrl, eventsAt, getClassic, getClassics, goodNow, hoursUrl, milesText,
-  nearby, seasonText,
-} from "@/lib/classics";
+import { CLASSIC_TYPES, directionsUrl, eventsAt, getClassic, getClassics, hoursUrl, seasonText } from "@/lib/classics";
 import { chicagoDate, formatTime, isAllDay, TZ } from "@/lib/dates";
 import { SITE_URL } from "@/lib/site";
-import { ClassicCard } from "../../classic-card";
+import { ClassicsNearby, EatNearby } from "../../nearby";
 
 export const revalidate = 600;
 
@@ -28,7 +25,6 @@ export default async function ClassicPage({ params }: Props) {
   const [c, all] = await Promise.all([getClassic(slug), getClassics()]);
   if (!c) notFound();
   const events = await eventsAt(c);
-  const near = nearby<Classic>(all.filter((x) => x.slug !== c.slug && goodNow(x)), c, (x) => x, 3);
   const season = seasonText(c);
   const here = `/c/${c.slug}`;
   const today = chicagoDate(new Date());
@@ -79,15 +75,8 @@ export default async function ClassicPage({ params }: Props) {
           </section>
         ) : null}
 
-        {near.list.length ? (
-          <section className="classic-section">
-            <h2>Classics nearby</h2>
-            {near.widened ? <p className="field-note">Few within walking distance; these are up to a mile away.</p> : null}
-            <ul className="classic-list">
-              {near.list.map(({ item, mi }) => <ClassicCard key={item.slug} c={item} distance={milesText(mi)} />)}
-            </ul>
-          </section>
-        ) : null}
+        <EatNearby at={c} classics={all} skip={c.slug} label={c.name} />
+        <ClassicsNearby at={c} classics={all} skip={c.slug} />
 
         {process.env.CONTACT_EMAIL ? (
           <p className="field-note classic-report">

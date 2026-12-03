@@ -4,6 +4,7 @@ import { Flag } from "@/app/flag";
 import { getAccount } from "@/lib/account";
 import { chicagoDate, chicagoMidnight, TZ } from "@/lib/dates";
 import { getSharedList } from "@/lib/lists";
+import { classicMatcher, getClassics } from "@/lib/classics";
 import { dayLabel } from "../../day-strip";
 import { EventItem } from "../../event-item";
 import { ShareLink } from "../../share-link";
@@ -23,7 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function SharedListPage({ params }: Props) {
   const { code } = await params;
-  const [list, account] = await Promise.all([getSharedList(code), getAccount()]);
+  const [list, account, classics] = await Promise.all([getSharedList(code), getAccount(), getClassics()]);
+  const classicOf = classicMatcher(classics);
   if (!list) notFound();
   const here = `/l/${code}`;
   const today = chicagoDate(new Date());
@@ -94,7 +96,7 @@ export default async function SharedListPage({ params }: Props) {
                 </h2>
                 <ul className="events">
                   {events.map((e) => (
-                    <EventItem key={e.id} e={e} save={{ signedIn: !!account.user, saved: account.savedIds.has(e.id), back: here }} />
+                    <EventItem key={e.id} e={e} save={{ signedIn: !!account.user, saved: account.savedIds.has(e.id), back: here }} classic={classicOf(e)} />
                   ))}
                 </ul>
               </section>

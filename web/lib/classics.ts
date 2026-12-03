@@ -139,3 +139,31 @@ export const hoursUrl = (c: Classic) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.name}, ${c.address}${/,/.test(c.address) ? "" : ", Chicago, IL"}`)}`;
 export const directionsUrl = (c: Pick<Classic, "lat" | "lon">) =>
   `https://www.google.com/maps/dir/?api=1&destination=${c.lat},${c.lon}`;
+
+/**
+ * Finds the classic an event takes place at: within ~160 m and sharing a name word with the
+ * venue (so a bar next door doesn't count). Events without coordinates match only when the
+ * venue name contains the classic's whole name.
+ */
+export function classicMatcher(classics: Classic[]): (e: EventRow) => Classic | null {
+  const venues = classics
+    .filter((c) => c.type !== "neighborhood")
+    .map((c) => ({ c, words: nameWords(c.name), plain: plainName(c.name) }));
+  return (e) => {
+    if (!e.venue_name) return null;
+    const vWords = nameWords(e.venue_name);
+    const vPlain = plainName(e.venue_name);
+    let best: { c: Classic; mi: number } | null = null;
+    for (const v of venues) {
+      if (e.lat != null && e.lon != null) {
+        const mi = miles(e.lat, e.lon, v.c.lat, v.c.lon);
+        if (mi <= 0.1 && v.words.some((w) => vWords.includes(w)) && (!best || mi < best.mi)) best = { c: v.c, mi };
+      } else if (v.plain.length >= 6 && vPlain.includes(v.plain)) {
+        return v.c;
+      }
+    }
+    return best?.c ?? null;
+  };
+}
+
+const plainName = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, "").replace(/^the /, "").replace(/[^a-z0-9]+/g, " ").trim();
