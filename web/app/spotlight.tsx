@@ -7,7 +7,8 @@ export function Spotlight({ c }: { c: Classic | null }) {
   return (
     <aside className="spotlight" aria-label="Today's Chicago classic">
       <p className="sp-kicker"><span aria-hidden="true">★</span> Today’s classic</p>
-      <h2 className="sp-name"><Link href={`/c/${c.slug}`}>{c.name}</Link></h2>
+      {/* The name's link covers the whole card (see .sp-name a::after), so a tap anywhere opens it. */}
+      <h2 className="sp-name"><Link href={`/c/${c.slug}`}>{c.name}<span className="sp-arrow" aria-hidden="true"> ›</span></Link></h2>
       <p className="sp-meta">
         {CLASSIC_TYPES[c.type]} · {c.area}{c.since ? ` · since ${c.since}` : ""}
       </p>

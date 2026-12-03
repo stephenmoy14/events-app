@@ -1367,3 +1367,13 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
   letter-spacing: -0.01em;
   line-height: 1;
 }
+
+/* Today's classic: the whole card is one link to the place's page. */
+.spotlight { position: relative; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s; }
+.spotlight:hover { border-color: var(--ink); box-shadow: 0 4px 14px var(--shadow); }
+.spotlight:hover .sp-name a { text-decoration: underline; }
+.sp-name a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
+.sp-name a:focus-visible { outline: none; }
+.spotlight:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
+.sp-links a { position: relative; z-index: 1; }   /* "All Chicago classics" stays its own link */
+.sp-arrow { color: var(--star); }
