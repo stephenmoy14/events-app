@@ -2,12 +2,16 @@
 
 Any WordPress site running The Events Calendar exposes:
     {base_url}/wp-json/tribe/events/v1/events?start_date=...&end_date=...&per_page=50&page=N
-Used for Choose Chicago today; add another site by adding a config entry, no new code.
+Used for Choose Chicago, Lincoln Park Zoo, the Chicago Cultural Alliance, the Chicago History
+Museum and DuSable; add another site by adding a config entry, no new code.
+Per-site options: default_venue (for sites that leave the venue blank), skip_categories
+(e.g. members-only), include_online (default false).
 Audit (2026-10-26): choosechicago.com robots.txt allows /wp-json/ but asks for a 20s crawl
 delay and disallows the ?ical= export, so use this API and set delay_seconds: 20.
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 
@@ -15,6 +19,8 @@ from ..models import Event
 from .base import Fetcher
 
 PAGE_SIZE = 50   # the plugin's default maximum
+_ONLINE = re.compile(r"^(virtual|online|zoom)\b", re.I)
+_ONLINE_TITLE = re.compile(r"\((online|virtual)\)", re.I)
 _STATE_NAMES = {"IL": "ILLINOIS"}
 
 
@@ -65,13 +71,24 @@ class TribeEventsFetcher(Fetcher):
         if start_at is None or not raw.get("url"):
             return None
         venue = raw.get("venue") if isinstance(raw.get("venue"), dict) else {}
+        if not venue.get("venue") and self.cfg.get("default_venue"):
+            d = self.cfg["default_venue"]
+            venue = {"venue": d.get("name"), "address": d.get("address"), "geo_lat": d.get("lat"), "geo_lng": d.get("lon")}
+        title = raw.get("title") or ""
+        cat_names = [c.get("name", "") for c in raw.get("categories") or []]
+        skip = {c.lower() for c in self.cfg.get("skip_categories", [])}
+        if skip and any(c.lower() in skip for c in cat_names):
+            return None                      # e.g. members-only events
+        if not self.cfg.get("include_online", self.source_name == "choose_chicago") and (
+                _ONLINE.search(venue.get("venue") or "") or _ONLINE_TITLE.search(title)):
+            return None
         state = (venue.get("stateprovince") or venue.get("state") or venue.get("province") or "").strip().upper()
         wanted = (self.city.get("state_code") or "").upper()
         if state and wanted and state not in (wanted, _STATE_NAMES.get(wanted, "")):
             return None                      # e.g. a Cincinnati game listed on a Chicago site
         price_min, price_max = _prices(raw)
         cost = (raw.get("cost") or "").strip().lower()
-        is_free = True if cost == "free" or (price_max is not None and price_max == 0) else (
+        is_free = True if cost.startswith("free") or (price_max is not None and price_max == 0) else (
             False if price_max else None)
         cats = raw.get("categories") or []
         image = raw.get("image") if isinstance(raw.get("image"), dict) else {}
@@ -82,7 +99,7 @@ class TribeEventsFetcher(Fetcher):
             # Recurring events share an id across dates; the URL includes the date, so it's
             # unique per occurrence.
             source_event_id=raw["url"],
-            title=raw.get("title") or "",
+            title=title,
             start_at=start_at,
             end_at=_utc(raw.get("utc_end_date")),
             venue_name=venue.get("venue"),

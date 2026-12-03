@@ -71,3 +71,29 @@ def test_park_specific_label_beats_holiday():
     a, b = park().parse_rows(rows)
     assert a.category == "Winter Holidays / Music" and category_group(a.category, a.title) == "music"
     assert category_group(b.category, b.title) == "community"
+
+
+from events_pipeline.sources.tribe_events import TribeEventsFetcher  # noqa: E402
+
+
+def tribe(name, **cfg):
+    return TribeEventsFetcher({**CITY, "state_code": "IL"}, {"base_url": "https://x.org", **cfg}, source_name=name)
+
+
+def raw(title, venue=None, cats=(), cost=""):
+    return {"title": title, "url": f"https://x.org/e/{title}", "utc_start_date": "2026-12-05 16:00:00",
+            "venue": venue or [], "categories": [{"name": c} for c in cats], "cost": cost}
+
+
+def test_tribe_default_venue_skip_categories_and_online():
+    f = tribe("chicago_history_museum", skip_categories=["Member Event"],
+              default_venue={"name": "Chicago History Museum", "address": "1601 N. Clark St.", "lat": 41.91, "lon": -87.63})
+    ev = f.parse(raw("America 250 Screening", cats=["Film Screening", "Free Event"], cost="Free, registration required"))
+    assert ev.venue_name == "Chicago History Museum" and ev.lat == 41.91 and ev.is_free is True
+    assert f.parse(raw("Members’ Holiday Party", cats=["Member Event"])) is None
+    assert f.parse(raw("American Prophets (ONLINE)", venue={"venue": "Virtual", "city": "Chicago"})) is None
+    assert f.parse(raw("Talk", venue={"venue": "Virtual"})) is None
+
+
+def test_choose_chicago_keeps_its_old_behavior_for_online():
+    assert tribe("choose_chicago").parse(raw("Webinar", venue={"venue": "Virtual"})) is not None

@@ -66,6 +66,42 @@ sources:
   #   cadence: daily
   #   base_url: https://example.com
 
+  # More sites on the same WordPress calendar plugin (checked 2026-12-02: API public,
+  # robots.txt allows it). Crawl delays follow each site's robots.txt.
+  lincoln_park_zoo:
+    enabled: true
+    fetcher: tribe_events
+    cadence: weekly
+    base_url: https://www.lpzoo.org
+    delay_seconds: 10
+    default_venue: {name: Lincoln Park Zoo, address: 2001 N. Clark St., lat: 41.9211, lon: -87.6340}
+
+  # ~30 member cultural centers and museums (DANK Haus, Haitian American Museum, Swedish
+  # American Museum, American Writers Museum, Puerto Rican Arts Alliance…)
+  chicago_cultural_alliance:
+    enabled: true
+    fetcher: tribe_events
+    cadence: weekly
+    base_url: https://www.chicagoculturalalliance.org
+    delay_seconds: 5
+
+  chicago_history_museum:
+    enabled: true
+    fetcher: tribe_events
+    cadence: weekly
+    base_url: https://www.chicagohistory.org
+    delay_seconds: 5
+    default_venue: {name: Chicago History Museum, address: 1601 N. Clark St., lat: 41.9119, lon: -87.6316}
+    skip_categories: [Member Event, Member Events, The Guild]
+
+  dusable_museum:
+    enabled: true
+    fetcher: tribe_events
+    cadence: weekly
+    base_url: https://dusablemuseum.org
+    delay_seconds: 10
+    default_venue: {name: DuSable Black History Museum, address: 740 E. 56th Pl., lat: 41.7918, lon: -87.6073}
+
   # Chicago Park District one-off events (city open data, refreshed daily). Classes and
   # leagues in the same dataset are skipped. Audit 2026-12-02.
   chicago_park_district:
