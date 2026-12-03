@@ -8,7 +8,12 @@ For each classic:
      "Out of Business" or "Business Not Located" is the strongest free closure signal.
   3. Website: does it still load?
 
-    python -m events_pipeline.classics_check [--out classics_check.json]
+    python -m events_pipeline.classics_check [--out classics_check.json] [--save]
+
+With --save (the weekly run): writes last_checked and the closure flags to the classics table
+and lists open visitor reports. Exits with code 2 when there's something NEW to look at (a
+closure flag that wasn't there last week, or a report from the past week), so GitHub emails
+you about that run; quiet weeks pass silently.
 
 Nominatim usage policy: at most 1 request a second, identifying User-Agent. Free.
 """
@@ -151,14 +156,14 @@ def check_all(classics: list[dict], city: dict, only: set[str] | None = None) ->
 def flags(c: dict, r: dict) -> list[str]:
     out = []
     if r.get("matched") in (None, "none"):
-        out.append("not found on map")
+        out.append("note: not found on map")
     if r.get("osm_closed"):
         out.append(f"map says closed {r['osm_closed']}")
     insp = r.get("inspection") or {}
     if insp.get("closed"):
         out.append(f"inspection {insp['date']}: {insp['result']} ({insp.get('name')})")
     elif insp.get("found") is False or insp.get("stale"):
-        out.append("no recent city inspection at this address (check by hand)")
+        out.append("note: no recent city inspection at this address")
     w = r.get("website") or {}
     if w and w.get("status") not in (200, 202, 301, 302, 307, 308, 403, 429):
         out.append(f"website {w.get('status') or w.get('error')}")
@@ -171,19 +176,63 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="classics_check.json")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--save", action="store_true", help="write results to the database (weekly run)")
     args = ap.parse_args(argv)
     city = load_city("chicago")
     from .config import _find_root
     root = _find_root()
     results = check_all(load_classics(root), city, set(args.only) if args.only else None)
     Path(args.out).write_text(json.dumps(results, indent=1), encoding="utf-8")
-    flagged = [r for r in results if r["flags"]]
-    summary = f"## Classics check: {len(results)} places, {len(flagged)} flagged\n\n| Place | Flags |\n|---|---|\n" + \
-        "\n".join(f"| {r['name']} | {'; '.join(r['flags'])} |" for r in flagged)
+    alerts = {r["slug"]: [f for f in r["flags"] if not f.startswith("note:")] for r in results}
+    flagged = [r for r in results if alerts[r["slug"]]]
+    new_flags, reports = [], []
+    if args.save:
+        new_flags, reports = save(results, alerts)
+    lines = [f"## Classics check: {len(results)} places, {len(flagged)} with closure signals"]
+    if new_flags:
+        lines += ["", f"### New this week ({len(new_flags)}): needs a look", ""] + [f"- **{n}**: {f}" for n, f in new_flags]
+    if reports:
+        lines += ["", f"### Open visitor reports ({len(reports)})", "", "| Place | Report | Note | Sent |", "|---|---|---|---|"]
+        lines += [f"| {r['name']} | {r['kind'].replace('_', ' ')} | {(r['note'] or '').replace('|', '/')[:120]} | {r['created_at']:%b %d} |" for r in reports]
+    if flagged:
+        lines += ["", "### All closure signals", "", "| Place | Signals |", "|---|---|"]
+        lines += [f"| {r['name']} | {'; '.join(alerts[r['slug']])} |" for r in flagged]
+    lines += ["", "To act on one: Supabase → Table Editor → classics → set status (and a note). "
+              "Mark reports done in classic_reports → resolved."]
+    summary = "\n".join(lines)
     print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8").write(summary + "\n")
+    fresh_reports = [r for r in reports if r["fresh"]]
+    if args.save and (new_flags or fresh_reports):
+        print(f"::warning::{len(new_flags)} new closure signal(s), {len(fresh_reports)} new report(s): see the run summary")
+        return 2
     return 0
+
+
+def save(results: list[dict], alerts: dict[str, list[str]]) -> tuple[list[tuple[str, str]], list[dict]]:
+    """Writes last_checked + flags; returns (new flags since last week, open reports)."""
+    from . import db
+
+    conn = db.connect()
+    if conn.execute("select to_regclass('public.classic_reports')").fetchone()[0] is None:
+        print("::warning::run migration 0016 to save check results and collect reports")
+        return [], []
+    before = dict(conn.execute("select slug, check_flags from classics").fetchall())
+    new_flags = []
+    for r in results:
+        flags = alerts[r["slug"]]
+        old = set(before.get(r["slug"]) or [])
+        new_flags += [(r["name"], f) for f in flags if f not in old]
+        conn.execute("update classics set last_checked = current_date, check_flags = %s where slug = %s",
+                     (flags, r["slug"]))
+    rows = conn.execute(
+        """select c.name, r.kind, r.note, r.created_at, r.created_at > now() - interval '8 days'
+           from classic_reports r join classics c using (slug)
+           where not r.resolved order by r.created_at desc limit 50""").fetchall()
+    conn.commit()
+    reports = [{"name": n, "kind": k, "note": note, "created_at": t, "fresh": fresh} for n, k, note, t, fresh in rows]
+    return new_flags, reports
 
 
 if __name__ == "__main__":

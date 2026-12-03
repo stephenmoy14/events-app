@@ -1,17 +1,27 @@
 name: Classics check
 
 # Checks every Chicago Classic against OpenStreetMap, city food inspections and its website.
-# Flags only (run summary + classics_check.json artifact); it never changes anything.
+# Weekly: saves last-checked dates and closure flags, lists open visitor reports in the run
+# summary, and fails (so GitHub emails you) only when something new needs a look.
+# It never changes a place's status; that's yours to decide.
 on:
+  schedule:
+    - cron: "37 12 * * 1"     # weekly check: Mondays, ~6:37am Chicago
+    - cron: "13 14 2 1,4,7,10 *"   # quarterly suggestions: Jan, Apr, Jul, Oct 2nd
   workflow_dispatch:
     inputs:
       only:
         description: "Only these slugs (space-separated; blank = all)"
         required: false
         default: ""
+      suggest:
+        description: "Also run the quarterly suggestions"
+        type: boolean
+        default: false
 
 jobs:
   check:
+    if: ${{ github.event.schedule != '13 14 2 1,4,7,10 *' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -23,9 +33,26 @@ jobs:
       - name: Check classics
         env:
           ONLY: ${{ inputs.only }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
-          if [ -n "$ONLY" ]; then python -m events_pipeline.classics_check --only $ONLY; else python -m events_pipeline.classics_check; fi
+          if [ -n "$ONLY" ]; then python -m events_pipeline.classics_check --only $ONLY; else python -m events_pipeline.classics_check --save; fi
       - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
         with:
           name: classics-check
           path: classics_check.json
+
+  suggest:
+    if: ${{ github.event.schedule == '13 14 2 1,4,7,10 *' || (github.event_name == 'workflow_dispatch' && inputs.suggest) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e pipeline
+      - name: Suggest new classics
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: python -m events_pipeline.classics_suggest

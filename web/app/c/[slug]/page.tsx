@@ -6,10 +6,11 @@ import { CLASSIC_TYPES, directionsUrl, eventsAt, getClassic, getClassics, hoursU
 import { chicagoDate, formatTime, isAllDay, TZ } from "@/lib/dates";
 import { SITE_URL } from "@/lib/site";
 import { ClassicsNearby, EatNearby } from "../../nearby";
+import { ReportForm } from "../../report-form";
 
 export const revalidate = 600;
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ reported?: string }> };
 const dayFmt = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "short", month: "short", day: "numeric" });
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -20,8 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
            openGraph: { title, description: c.why, url: `${SITE_URL}/c/${c.slug}`, type: "website" } };
 }
 
-export default async function ClassicPage({ params }: Props) {
+export default async function ClassicPage({ params, searchParams }: Props) {
   const { slug } = await params;
+  const { reported } = await searchParams;
   const [c, all] = await Promise.all([getClassic(slug), getClassics()]);
   if (!c) notFound();
   const events = await eventsAt(c);
@@ -78,13 +80,8 @@ export default async function ClassicPage({ params }: Props) {
         <EatNearby at={c} classics={all} skip={c.slug} label={c.name} />
         <ClassicsNearby at={c} classics={all} skip={c.slug} />
 
-        {process.env.CONTACT_EMAIL ? (
-          <p className="field-note classic-report">
-            Closed or something wrong?{" "}
-            <a href={`mailto:${process.env.CONTACT_EMAIL}?subject=${encodeURIComponent(`Classic: ${c.name}`)}`}>Let us know</a>.
-            {c.last_checked ? ` Last checked ${c.last_checked}.` : ""}
-          </p>
-        ) : null}
+        <ReportForm slug={c.slug} name={c.name} status={reported === "1" ? "sent" : reported === "0" ? "failed" : undefined} />
+        {c.last_checked ? <p className="field-note">Last checked {c.last_checked}.</p> : null}
       </main>
     </div>
   );

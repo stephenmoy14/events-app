@@ -1432,3 +1432,24 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
 .eat-mi { grid-area: mi; align-self: center; font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .eat-more > summary { margin-top: 10px; font-weight: 700; cursor: pointer; }
 .osm-credit { margin-top: 10px; font-size: 13px; }
+
+/* ---------- report a problem (classics) ---------- */
+.report { margin-top: 32px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.report > summary { font-weight: 700; cursor: pointer; color: var(--muted); }
+.report > summary:hover { color: var(--ink); }
+.report form { display: grid; gap: 12px; margin-top: 12px; max-width: 460px; }
+.report fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 6px; }
+.report legend { font-weight: 700; margin-bottom: 4px; }
+.report label { display: flex; gap: 8px; align-items: center; }
+.report-note { display: grid !important; gap: 4px; font-weight: 600; }
+.report textarea {
+  font: inherit;
+  padding: 8px 10px;
+  border: 2px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.report .button { justify-self: start; }
+.report .hp { position: absolute; left: -9999px; }
+.report-thanks { margin-top: 32px; padding: 12px 14px; border-radius: 10px; background: var(--busy1); font-weight: 600; }
