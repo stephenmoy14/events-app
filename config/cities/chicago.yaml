@@ -66,6 +66,37 @@ sources:
   #   cadence: daily
   #   base_url: https://example.com
 
+  # Chicago Park District one-off events (city open data, refreshed daily). Classes and
+  # leagues in the same dataset are skipped. Audit 2026-12-02.
+  chicago_park_district:
+    enabled: true
+    fetcher: park_district
+    cadence: daily
+    dataset: https://data.cityofchicago.org/resource/tn7v-6rnw.json
+    # skip_categories: [Out of School Programs]     # defaults shown
+    # skip_titles: ["first responder", "\\bstaff\\b"]
+
+  # DePaul (Localist). Only the art museum, music school, Theatre School and performances;
+  # the rest of the calendar is internal. Filter ids from /api/2/events/filters.
+  depaul:
+    enabled: true
+    fetcher: localist
+    cadence: weekly
+    base_url: https://events.depaul.edu
+    venue_prefix: DePaul
+    include_filters:
+      departments: [8624, 8651, 8656, 9192, 9236, 9244, 9249]   # Art Museum, School of Music (+ divisions), Theatre School
+      event_types: [94523]                                       # Performances
+
+  # Loyola (Localist): checked 2026-12-02, nearly all student-only ("sign in to see
+  # location"). Left off; turn on with include_filters if that changes.
+  loyola:
+    enabled: false
+    fetcher: localist
+    cadence: weekly
+    base_url: https://events.luc.edu
+    venue_prefix: Loyola
+
 # Venues that only host one kind of thing. Used when an event's own label and title don't
 # say what it is (an arena hosts concerts too, so a label always wins). Names match as
 # whole words, ignoring case, punctuation and "The". Add freely.

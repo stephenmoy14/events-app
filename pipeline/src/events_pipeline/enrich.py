@@ -48,7 +48,8 @@ _RULES: list[tuple[str, str]] = [
     ("arts", r"\barts?\b|fine art|museum|exhibit|gallery|galleries|dance|ballet|film|movie|cinema|photograph"
              r"|literar|poetry|\bbooks?\b|author|reading|craft"),
     ("sports", r"sport|basketball|football|baseball|hockey|soccer|\bnba\b|\bnfl\b|\bmlb\b|\bnhl\b|\bmls\b|wrestl"
-               r"|boxing|\bmma\b|\bufc\b|racing|tennis|golf|marathon|\b5k\b|\b10k\b|fitness|yoga|\brun\b"),
+               r"|boxing|\bmma\b|\bufc\b|racing|tennis|golf|marathon|\b5k\b|\b10k\b|fitness|yoga|\brun\b"
+               r"|wellness"),
     ("outdoors", r"outdoor|\bparks?\b|nature|garden|hike|hiking|\bbird|walk|\btours?\b|cruise|boat|attraction"),
     ("food", r"\bfood|drink|dining|restaurant|beer|wine|cocktail|brunch|tasting|culinary|cooking"),
     ("nightlife", r"nightlife|party|parties|\bclub|\bbars?\b|karaoke|trivia|drag"),

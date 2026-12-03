@@ -57,7 +57,7 @@ def main(argv: list[str] | None = None) -> int:
 
         src_id = run_id = None
         if conn:
-            src_id = db.source_id(conn, name)
+            src_id = db.source_id(conn, name, cfg)
             if check_cadence:
                 last_ok = db.last_success(conn, src_id)
                 cadence = cfg.get("cadence", "daily")

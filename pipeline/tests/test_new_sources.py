@@ -1,0 +1,63 @@
+import json
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from events_pipeline.enrich import category_group
+from events_pipeline.sources.localist import LocalistFetcher, _cost
+from events_pipeline.sources.park_district import ParkDistrictFetcher
+
+FIX = Path(__file__).parent / "fixtures"
+CITY = {"timezone": "America/Chicago", "window_days": 65}
+CHI = ZoneInfo("America/Chicago")
+
+
+def park():
+    return ParkDistrictFetcher(CITY, {}, source_name="chicago_park_district")
+
+
+def test_park_keeps_events_and_skips_classes_restricted_cancelled():
+    evs = {e.title: e for e in park().parse_rows(json.loads((FIX / "park_district_sample.json").read_text()))}
+    assert set(evs) == {"Holiday Flower Show W at Garfield Conservatory", "Jazz City at Hamilton",
+                        "Dance - Nutcracker Storybook Adventure at Morgan Park SC"}
+
+
+def test_park_fields_and_categories():
+    evs = {e.title: e for e in park().parse_rows(json.loads((FIX / "park_district_sample.json").read_text()))}
+    jazz = evs["Jazz City at Hamilton"]
+    assert jazz.start_at == datetime(2026, 12, 4, 18, 30, tzinfo=CHI)
+    assert jazz.venue_name == "Hamilton (Alexander) Park" and jazz.is_free is True
+    assert jazz.category == "Music"                       # "Night Out in the Parks" dropped
+    assert category_group(jazz.category, jazz.title) == "music"
+    assert str(jazz.url).endswith("jazz-city-hamilton-0")
+    show = evs["Holiday Flower Show W at Garfield Conservatory"]
+    assert show.end_at == datetime(2027, 1, 6, 20, 0, tzinfo=CHI)    # long-running, still listed
+    assert category_group(show.category, show.title) in ("community", "outdoors")
+    dance = evs["Dance - Nutcracker Storybook Adventure at Morgan Park SC"]
+    assert dance.price_min == 15 and dance.is_free is False
+    assert dance.lat is None
+
+
+def localist(**cfg):
+    return LocalistFetcher(CITY, {"base_url": "https://events.depaul.edu", "venue_prefix": "DePaul", **cfg},
+                           source_name="depaul")
+
+
+def test_localist_public_events_only_one_row_per_date():
+    evs = localist().parse_page(json.loads((FIX / "localist_depaul_sample.json").read_text()))
+    titles = sorted({e.title for e in evs})
+    assert titles == ["The Winter's Tale", "Winter Choral Concert"]
+    concert = [e for e in evs if e.title == "Winter Choral Concert"]
+    assert len(concert) == 2 and len({e.source_event_id for e in concert}) == 2
+    c = concert[0]
+    assert c.venue_name == "DePaul – Holtschneider Performance Center"
+    assert c.is_free is True and c.category == "Performances / School of Music"
+    assert category_group(c.category, c.title) == "music"
+
+
+def test_localist_price_text():
+    play = [e for e in localist().parse_page(json.loads((FIX / "localist_depaul_sample.json").read_text()))
+            if e.title == "The Winter's Tale"][0]
+    assert play.price_min == 10 and play.is_free is None
+    assert category_group(play.category, play.title) == "theater"
+    assert _cost("Free with RSVP") == 0 and _cost(None) is None
