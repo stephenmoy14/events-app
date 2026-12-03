@@ -24,7 +24,7 @@ STOP = {"the", "of", "and", "at", "chicago", "center", "house", "museum", "park"
 
 QUERY = """
 select min(venue_name) as venue, count(*) as events, count(distinct (start_at at time zone 'America/Chicago')::date) as days,
-       avg(lat) as lat, avg(lon) as lon, mode() within group (order by neighborhood) as area
+       avg(lat)::float8 as lat, avg(lon)::float8 as lon, mode() within group (order by neighborhood) as area
 from events
 where venue_name is not null and duplicate_of is null and start_at > now() - interval '365 days'
 group by lower(regexp_replace(venue_name, '[^a-zA-Z0-9 ]', '', 'g'))
