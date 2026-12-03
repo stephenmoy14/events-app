@@ -1228,7 +1228,7 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
 .sp-why { margin: 8px 0; font-size: 15px; line-height: 1.45; }
 .sp-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: 14px; font-weight: 700; }
 /* Phones: a one-line banner so the event list stays near the top. */
-@media (max-width: 899px) {
+@media (max-width: 959px) {
   .spotlight { margin: 10px 0 0; padding: 10px 12px; }
   .sp-kicker { display: inline; font-size: 12px; }
   .sp-name { display: inline; font-size: 17px; margin-left: 6px; }
@@ -1264,3 +1264,9 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
 .cc-closed { color: var(--error); font-weight: 600; }
 .cc-why { margin: 4px 0 0; line-height: 1.45; }
 @media (max-width: 560px) { .mini-events li { grid-template-columns: 1fr; gap: 2px; } }
+
+/* Wide screens: spotlight sits at the top of the sidebar, above the filters. */
+@media (min-width: 960px) {
+  .sidebar { display: flex; flex-direction: column; }
+  .sidebar .spotlight { order: -1; margin: 0 0 20px; }
+}
