@@ -38,18 +38,39 @@ def words(name: str) -> set[str]:
     return {w for w in re.split(r"[^a-z0-9]+", name.lower().replace("'", "")) if len(w) > 2 and w not in STOP}
 
 
+def area_names(root: Path) -> set[str]:
+    """Neighborhood names, so "Greektown Chicago" or "Wrigleyville" (areas, not venues) are skipped."""
+    import json
+    names = {"downtown", "loop", "greektown", "wrigleyville", "chinatown", "river north", "west loop",
+             "magnificent mile", "gold coast", "old town", "andersonville", "pilsen", "bucktown", "wicker park"}
+    try:
+        gj = json.loads((root / "config/cities/chicago_community_areas.geojson").read_text(encoding="utf-8"))
+        names |= {f["properties"]["community"].lower() for f in gj["features"]}
+    except (OSError, KeyError, ValueError):
+        pass
+    return names
+
+
 def main() -> int:
-    classics = load(_find_root())
+    root = _find_root()
+    classics = load(root)
     known = [(words(c["name"]), c["lat"], c["lon"]) for c in classics]
+    areas = area_names(root)
     conn = db.connect()
     rows = conn.execute(QUERY).fetchall()
     out = []
     for venue, events, days, lat, lon, area in rows:
         if SKIP.search(venue or ""):
             continue
+        plain = re.sub(r"[^a-z ]", " ", venue.lower()).replace(" chicago", " ").split()
+        if " ".join(plain) in areas or not plain:
+            continue                       # a neighborhood, not a venue
         w = words(venue)
+        # Same name words as a classic, and either no coordinates or within ~1 km (venue
+        # coordinates from ticket sites can be a block or two off).
         near_known = any(
-            (w & kw) and (lat is None or (abs(lat - klat) < 0.003 and abs(lon - klon) < 0.004)) for kw, klat, klon in known
+            len(w & kw) >= min(2, len(kw)) and (lat is None or (abs(lat - klat) < 0.009 and abs(lon - klon) < 0.012))
+            for kw, klat, klon in known
         )
         if near_known:
             continue
