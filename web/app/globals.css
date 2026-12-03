@@ -1377,3 +1377,7 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
 .spotlight:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
 .sp-links a { position: relative; z-index: 1; }   /* "All Chicago classics" stays its own link */
 .sp-arrow { color: var(--star); }
+@media (max-width: 959px) {
+  .spotlight { padding-right: 34px; }
+  .sp-arrow { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-size: 26px; line-height: 1; }
+}
