@@ -743,6 +743,16 @@ classics:
   tips: [Small cover some nights, Patio in summer]
   ages: 21+
 
+- slug: cubby-bear
+  name: Cubby Bear
+  type: drink
+  area: Wrigleyville
+  address: 1059 W Addison St
+  since: 1953
+  why: The big bar across the corner from Wrigley Field, a Cubs fan gathering place for generations.
+  tips: [Packed on game days; go early]
+  ages: 21+
+
 # ------------------------------------------------------------------------------ music
 
 - slug: green-mill
@@ -958,6 +968,75 @@ classics:
   website: https://www.ravinia.org
   ages: all
   months: [6, 7, 8, 9]
+
+- slug: vic-theatre
+  name: Vic Theatre
+  type: music
+  tags: [architecture]
+  area: Lakeview
+  address: 3145 N Sheffield Ave
+  since: 1912
+  why: A 1912 vaudeville house turned concert hall, with balcony seats and a stage that has hosted touring bands and comedians for decades.
+  tips: [Check the age limit for each show, Balcony seats have a great view]
+  ages: all
+
+- slug: park-west
+  name: Park West
+  type: music
+  area: Lincoln Park
+  address: 322 W Armitage Ave
+  why: An elegant, curved-booth concert room near Lincoln Park, known for great sound and intimate shows by big names.
+  tips: [Many shows are 18+ or 21+; check the listing]
+  ages: all
+
+- slug: subterranean
+  name: Subterranean
+  type: music
+  area: Wicker Park
+  address: 2011 W North Ave
+  why: A two-level club at the Wicker Park six corners with a tiny balcony overlooking the stage, a launch pad for indie and hip-hop acts.
+  tips: [Some shows are 17+; check the listing]
+  ages: all
+
+- slug: bottom-lounge
+  name: Bottom Lounge
+  type: music
+  area: West Loop
+  address: 1375 W Lake St
+  why: A rock club under the Green Line tracks, with a rooftop deck and many all-ages shows.
+  tips: [Many shows are all ages, Rooftop deck in summer]
+  ages: all
+
+- slug: salt-shed
+  name: The Salt Shed
+  type: music
+  tags: [architecture]
+  area: Goose Island
+  address: 1357 N Elston Ave
+  why: Concerts inside the old Morton Salt warehouse on the river, under its famous "When it rains it pours" sign. An outdoor stage runs in summer.
+  tips: [Outdoor shows in summer, indoor shows the rest of the year]
+  ages: all
+
+- slug: ramova-theatre
+  name: Ramova Theatre
+  type: music
+  tags: [architecture]
+  area: Bridgeport
+  address: 3518 S Halsted St
+  since: 1929
+  why: A 1929 Spanish-courtyard movie palace in Bridgeport, restored as a concert hall after decades dark. Its diner next door is back too.
+  tips: [The Ramova Grill serves chili like the original]
+  ages: all
+
+- slug: carols-pub
+  name: Carol's Pub
+  type: music
+  tags: [drink]
+  area: Uptown
+  address: 4659 N Clark St
+  why: A honky-tonk bar with live country bands and a packed dance floor on weekends.
+  tips: [Live country on weekends, Cash is handy]
+  ages: 21+
 
 # ------------------------------------------------------------------------------ see
 
@@ -1260,6 +1339,28 @@ classics:
   why: The second-oldest ballpark in the major leagues, with ivy on the outfield walls and a hand-turned scoreboard.
   tips: [Ballpark tours run in the off-season too, Bleacher seats for the classic experience]
   website: https://www.mlb.com/cubs
+  ages: all
+
+- slug: united-center
+  name: United Center
+  type: see
+  tags: [experience]
+  area: Near West Side
+  address: 1901 W Madison St
+  since: 1994
+  why: Home of the Bulls and Blackhawks, with the Michael Jordan statue out front. It's the city's biggest indoor stage for games and concerts.
+  tips: [Visit the Jordan statue at the east atrium, Green and Pink Lines are a walk away]
+  ages: all
+
+- slug: wintrust-arena
+  name: Wintrust Arena
+  type: see
+  tags: [experience]
+  area: South Loop
+  address: 200 E Cermak Rd
+  since: 2017
+  why: Home of the Chicago Sky and DePaul basketball, a comfortable arena next to McCormick Place.
+  tips: [Sky games are a fun summer night out]
   ages: all
 
 # ------------------------------------------------------------------------------ architecture
@@ -2086,4 +2187,43 @@ classics:
   why: A 1929 movie palace with a ceiling of twinkling stars and drifting clouds. It shows classics and indie films, and its holiday sing-along is a tradition.
   tips: [Holiday double feature with a sing-along in December]
   website: https://musicboxtheatre.com
+  ages: all
+
+- slug: apollo-theater
+  name: Apollo Theater
+  type: experience
+  area: Lincoln Park
+  address: 2540 N Lincoln Ave
+  why: A cozy Lincoln Avenue theater known for long-running hit plays, comedy and family shows.
+  tips: [Family matinees some weekends]
+  ages: all
+
+- slug: black-ensemble-theater
+  name: Black Ensemble Theater
+  type: experience
+  area: Uptown
+  address: 4450 N Clark St
+  since: 1976
+  why: A theater company founded by Jackie Taylor that tells stories of Black music legends through original musicals.
+  tips: [Shows are musical biographies; great for music fans]
+  ages: all
+
+- slug: den-theatre
+  name: The Den Theatre
+  type: experience
+  area: Wicker Park
+  address: 1331 N Milwaukee Ave
+  why: A multi-stage theater and comedy space in an old Polish hall on Milwaukee Avenue, with a bar and several shows every night.
+  tips: [Several shows a night; check the calendar]
+  ages: all
+
+- slug: copernicus-center
+  name: Copernicus Center
+  type: experience
+  tags: [architecture]
+  area: Jefferson Park
+  address: 5216 W Lawrence Ave
+  since: 1930
+  why: The former Gateway Theatre, a 1930 movie palace with a tower modeled on Warsaw's Royal Castle. It's now the heart of Polish culture in Chicago and hosts Taste of Polonia each Labor Day.
+  tips: [Taste of Polonia festival on Labor Day weekend]
   ages: all
