@@ -1210,3 +1210,57 @@ html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
 .prose a { font-weight: 600; }
 
 .google-gsi { min-height: 44px; max-width: 400px; margin: 14px 0 4px; color-scheme: normal; }
+
+/* ---------- Chicago classics ---------- */
+
+.spotlight {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 2px solid var(--rule);
+  border-left: 6px solid var(--star);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.sp-kicker { margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--star); }
+.sp-name { margin: 4px 0 2px; font-size: 21px; font-weight: 800; font-stretch: 112%; line-height: 1.15; }
+.sp-name a { text-decoration: none; color: var(--ink); }
+.sp-meta { margin: 0; font-size: 14px; color: var(--muted); }
+.sp-why { margin: 8px 0; font-size: 15px; line-height: 1.45; }
+.sp-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: 14px; font-weight: 700; }
+/* Phones: a one-line banner so the event list stays near the top. */
+@media (max-width: 899px) {
+  .spotlight { margin: 10px 0 0; padding: 10px 12px; }
+  .sp-kicker { display: inline; font-size: 12px; }
+  .sp-name { display: inline; font-size: 17px; margin-left: 6px; }
+  .sp-meta { margin-top: 2px; }
+  .sp-why, .sp-links a + a { display: none; }
+  .sp-links { display: none; }
+}
+
+.crumbs { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+.crumbs a { font-weight: 600; }
+.classic-body { max-width: 680px; }
+.classic-why { font-size: 19px; line-height: 1.5; margin: 6px 0 12px; }
+.classic-tips { margin: 0 0 12px; padding-left: 20px; line-height: 1.6; }
+.classic-address { margin: 0 0 4px; color: var(--muted); }
+.classic-section { margin-top: 28px; }
+.classic-section > h2 { font-size: 20px; font-weight: 800; font-stretch: 112%; margin: 0 0 8px; }
+.mini-events { list-style: none; margin: 0; padding: 0; }
+.mini-events li { display: grid; grid-template-columns: 130px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.me-when { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.mini-events a { font-weight: 600; }
+.classic-report { margin-top: 28px; }
+
+.classic-filters { display: grid; gap: 8px; margin: 4px 0 10px; }
+.pill-link.on { background: var(--ink); color: var(--on-ink); border-color: var(--ink); }
+.classic-list { list-style: none; margin: 0; padding: 0; }
+.classic-card { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.classic-card.off { opacity: 0.55; }
+.cc-name { font-size: 19px; font-weight: 800; text-decoration: none; color: var(--ink); }
+.cc-name:hover { text-decoration: underline; }
+.cc-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 4px 0; font-size: 14px; color: var(--muted); }
+.cc-type { font-weight: 700; color: var(--ink); }
+.cc-21 { font-weight: 700; }
+.cc-closed { color: var(--error); font-weight: 600; }
+.cc-why { margin: 4px 0 0; line-height: 1.45; }
+@media (max-width: 560px) { .mini-events li { grid-template-columns: 1fr; gap: 2px; } }

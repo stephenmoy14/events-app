@@ -100,6 +100,18 @@ def main(argv: list[str] | None = None) -> int:
             report.append({"source": name, "status": "error", "failures": failures, "note": msg})
 
     if conn:
+        # Chicago Classics: copy the file's writing into the classics table.
+        try:
+            from . import classics
+            from .config import _find_root
+            note = classics.sync(conn, _find_root())
+            conn.commit()
+            report.append({"source": "(classics)", "status": "ok", "note": note})
+        except Exception as exc:
+            conn.rollback()
+            print(f"[classics] ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
+            report.append({"source": "(classics)", "status": "error", "note": f"{type(exc).__name__}: {exc}"})
+
         # Category fixes that need the whole table: venue history, then your overrides.
         try:
             from . import categories

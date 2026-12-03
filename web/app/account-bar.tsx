@@ -7,6 +7,7 @@ export function AccountBar({ user, savedCount, back }: { user: User | null; save
   if (!user) {
     return (
       <nav className="account" aria-label="Account">
+        <a href="/classics">Classics</a>
         <LocalSavedLink />
         <a href={`/login?next=${encodeURIComponent(back)}`}>Sign in</a>
         <ThemeToggle />
@@ -16,6 +17,7 @@ export function AccountBar({ user, savedCount, back }: { user: User | null; save
   return (
     <nav className="account" aria-label="Account">
       <MergeLocalSaves />
+      <a href="/classics">Classics</a>
       <a href="/saved">Saved{savedCount ? ` (${savedCount})` : ""}</a>
       <a href="/lists">Lists</a>
       <form method="post" action="/auth/signout">

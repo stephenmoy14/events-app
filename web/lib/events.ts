@@ -16,6 +16,8 @@ export type EventRow = {
   category_group: string | null;
   url: string;
   source_name: string;
+  lat?: number | null;
+  lon?: number | null;
 };
 
 export type Filters = {
@@ -38,7 +40,7 @@ const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v);
 export const PAGE_SIZE = 150;
 export const WINDOW_DAYS = 61; // calendar covers today + 60 (matches the upcoming_events view)
 const COLUMNS =
-  "id,title,start_at,end_at,venue_name,neighborhood,price_min,price_max,is_free,category_group,url,source_name";
+  "id,title,start_at,end_at,venue_name,neighborhood,price_min,price_max,is_free,category_group,url,source_name,lat,lon";
 
 type Params = Record<string, string | string[] | undefined>;
 

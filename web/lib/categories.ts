@@ -32,4 +32,10 @@ export const SOURCE_NAMES: Record<string, string> = {
   eventbrite: "Eventbrite",
   chicago_public_library: "Chicago Public Library",
   choose_chicago: "Choose Chicago",
+  chicago_park_district: "Chicago Park District",
+  depaul: "DePaul University",
+  lincoln_park_zoo: "Lincoln Park Zoo",
+  chicago_cultural_alliance: "Chicago Cultural Alliance",
+  chicago_history_museum: "Chicago History Museum",
+  dusable_museum: "DuSable Black History Museum",
 };

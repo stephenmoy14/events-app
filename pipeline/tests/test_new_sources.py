@@ -102,3 +102,14 @@ def test_choose_chicago_keeps_its_old_behavior_for_online():
 def test_tribe_skip_titles():
     f = tribe("lincoln_park_zoo", skip_titles=["^fall fest$"])
     assert f.parse(raw("Fall Fest")) is None and f.parse(raw("Fall Festival of Lights")) is not None
+
+
+def test_classics_file_loads_and_is_complete():
+    from events_pipeline.classics import load
+    rows = load(Path(__file__).resolve().parents[2])
+    assert len(rows) >= 100
+    assert len({r["slug"] for r in rows}) == len(rows)
+    for r in rows:
+        assert r["type"] in {"eat", "drink", "music", "see", "architecture", "outdoors", "neighborhood", "experience"}, r["slug"]
+        assert r["ages"] in ("all", "21+") and r["lat"] and r["lon"] and r["why"], r["slug"]
+        assert all(1 <= m <= 12 for m in r["months"] or []), r["slug"]

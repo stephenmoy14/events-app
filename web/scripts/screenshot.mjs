@@ -32,6 +32,9 @@ const shots = [
   ["mobile-pilsen", phone, "/?when=week&q=pilsen", false],
   ["mobile-list-picker", phone, "/?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.click("text=Add to a shared list"); await p.waitForTimeout(600); }],
   ["mobile-lists", phone, "/lists", false],
+  ["mobile-classics", phone, "/classics", false],
+  ["mobile-classic-page", phone, "/c/green-mill", false],
+  ["desktop-home-spotlight", desktop, "/?when=week", false],
   // dark-* run with the device set to dark mode
   ["dark-desktop-filtered", desktop, "/?when=week&cat=music&cat=comedy&price=20", false],
   ["dark-mobile-week", phone, "/?when=week", false],

@@ -30,3 +30,22 @@ export const SAMPLE_EVENTS: Sample[] = [
 ];
 
 export const SAMPLE_NEIGHBORHOODS = ["Douglas", "Humboldt Park", "Lake View", "Lincoln Park", "Loop", "Lower West Side", "Near North Side", "Near West Side", "South Deering", "Uptown", "West Town", "Woodlawn"];
+
+/** A few classics for sample mode (no database), so the pages can be previewed. */
+export const SAMPLE_CLASSICS = [
+  { slug: "green-mill", name: "Green Mill", type: "music", tags: [], area: "Uptown", community_area: "Uptown", address: "4802 N Broadway",
+    lat: 41.9689, lon: -87.6598, since: 1907, why: "A jazz club with plush booths and a long bar that has hosted live jazz nightly for decades. The Sunday poetry slam started here.",
+    tips: ["Cash cover", "Get there early on weekends for a seat"], website: "https://greenmilljazz.com", ages: "21+", months: null },
+  { slug: "garfield-park-conservatory", name: "Garfield Park Conservatory", type: "outdoors", tags: [], area: "East Garfield Park", community_area: "East Garfield Park",
+    address: "300 N Central Park Ave", lat: 41.8862, lon: -87.7172, since: 1908, why: "One of the largest conservatories in the country, designed to look like a prairie haystack, with a fern room that feels prehistoric.",
+    tips: ["Free; reserve a time on busy days"], website: null, ages: "all", months: null },
+  { slug: "christkindlmarket", name: "Christkindlmarket", type: "experience", tags: [], area: "Loop", community_area: "Loop", address: "50 W Washington St",
+    lat: 41.8836, lon: -87.6302, since: 1996, why: "A German-style holiday market in Daley Plaza with wooden stalls, ornaments, sausages and hot spiced wine in a collectible boot mug.",
+    tips: ["Weekday afternoons are less crowded"], website: null, ages: "all", months: [11, 12] },
+  { slug: "the-rookery", name: "The Rookery", type: "architecture", tags: [], area: "Loop", community_area: "Loop", address: "209 S LaSalle St",
+    lat: 41.8791, lon: -87.6322, since: 1888, why: "A Burnham and Root office building with a light-filled lobby later remodeled by Frank Lloyd Wright.",
+    tips: ["The lobby is open on weekdays"], website: null, ages: "all", months: null },
+  { slug: "lou-mitchells", name: "Lou Mitchell's", type: "eat", tags: [], area: "West Loop", community_area: "Near West Side", address: "565 W Jackson Blvd",
+    lat: 41.8785, lon: -87.6418, since: 1923, why: "A diner at the start of Route 66 that has been serving double-yolk eggs and fluffy omelets for a century.",
+    tips: ["Free donut holes while you wait in line"], website: null, ages: "all", months: null },
+].map((c) => ({ ...c, status: "open", status_note: null, status_until: null, last_checked: null }));

@@ -7,6 +7,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { type Account, filtersQuery, getAccount } from "@/lib/account";
 import { AccountBar } from "./account-bar";
+import { Spotlight } from "./spotlight";
+import { getClassics, spotlight } from "@/lib/classics";
 import { SaveNudge } from "./account-extras";
 import { EventItem } from "./event-item";
 import { AppliedFilters } from "./applied";
@@ -28,8 +30,9 @@ export default async function Page({ searchParams }: Props) {
   const filters = parseFilters(raw);
   let view: DayView;
   let neighborhoods: string[];
+  let classics: Awaited<ReturnType<typeof getClassics>>;
   try {
-    [view, neighborhoods] = await Promise.all([getDayView(filters), getNeighborhoods()]);
+    [view, neighborhoods, classics] = await Promise.all([getDayView(filters), getNeighborhoods(), getClassics()]);
   } catch (err) {
     return <LoadFailed err={err} />;
   }
@@ -72,6 +75,7 @@ export default async function Page({ searchParams }: Props) {
             ) : null
           }
         />
+        <Spotlight c={spotlight(classics, view.today)} />
       </aside>
 
       <main className="line-area">
