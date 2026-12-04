@@ -144,16 +144,24 @@ class Checker:
         words = [w for w in re.findall(r"[A-Za-z0-9']+", street) if w.lower() not in ("st", "street", "ave", "avenue", "the")]
         if not words:
             return None
-        key = re.sub(r"(\d+)(st|nd|rd|th)$", r"\1", words[0].upper())
+        key = re.sub(r"(\d+)(st|nd|rd|th)$", r"\1", words[0].upper(), flags=re.I)
         where = f"building = '{building}' and upper(street) like '%{key.replace(chr(39), chr(39) * 2)}%'"
         if boro:
             where += f" and boro = '{boro}'"
+        params = {"$where": where, "$order": "inspection_date DESC", "$limit": 5,
+                  "$select": "dba,building,street,boro,inspection_date,action"}
         try:
-            r = self.http.get(NY_INSPECTIONS, params={"$where": where, "$order": "inspection_date DESC", "$limit": 5,
-                                                      "$select": "dba,building,street,boro,inspection_date,action"})
-            rows = [x for x in (r.json() if r.status_code == 200 else []) if not x.get("inspection_date", "").startswith("1900")]
-        except (httpx.HTTPError, ValueError):
-            return None
+            for attempt in range(3):
+                r = self.http.get(NY_INSPECTIONS, params=params)
+                if r.status_code not in (429, 500, 502, 503, 504):
+                    break
+                time.sleep(5 * (attempt + 1))
+            if r.status_code != 200:
+                # The open data server failing tells us nothing about the restaurant.
+                return {"error": r.status_code, "where": where}
+            rows = [x for x in r.json() if not x.get("inspection_date", "").startswith("1900")]
+        except (httpx.HTTPError, ValueError) as exc:
+            return {"error": type(exc).__name__}
         if not rows:
             return {"found": False}
         latest = rows[0]
