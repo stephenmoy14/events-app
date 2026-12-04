@@ -51,8 +51,8 @@ export function EventItem({ e, untilFor, save, classic }: {
           <p className="where">
             {where}
             {classic ? (
-              <a className="classic-badge" href={`/c/${classic.slug}`} title={`${classic.name} is a ${classicLabel(classic.city)}`}>
-                <span aria-hidden="true">★</span> {classicLabel(classic.city)}
+              <a className="classic-badge" href={`/c/${classic.slug}`} title={`${classic.name} is a ${classicLabel(e.city)}`}>
+                <span aria-hidden="true">★</span> {classicLabel(e.city)}
               </a>
             ) : null}
           </p>
