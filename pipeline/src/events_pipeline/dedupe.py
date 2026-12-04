@@ -44,7 +44,7 @@ _STOP = {"the", "a", "an", "and", "of", "at", "in", "on", "for", "with", "to", "
          "presents", "presented", "by", "tickets", "ticket", "show", "event", "featuring", "feat", "ft"}
 _VENUE_STOP = {"the", "chicago", "of", "at", "and", "theatre", "theater", "center", "centre", "hall",
                "venue", "room", "stage", "club", "bar", "park", "library", "branch", "public",
-               "university", "il", "illinois"}
+               "university", "il", "illinois", "new", "york", "nyc", "ny"}
 
 
 def tokens(text: str | None, stop: set[str]) -> frozenset[str]:
@@ -235,17 +235,30 @@ from events e join sources s on s.id = e.source_id
 where coalesce(e.end_at, e.start_at) > now() - interval '1 day'
   and e.missed_runs < 2
 """
+# One city at a time: each city has its own time zone and source order, and a listing in
+# Chicago is never a duplicate of one in New York.
+CITY_FILTER = "\n  and s.city = %s"
 
 
-def load(conn) -> list[Listing]:
+def _has_city(conn) -> bool:
+    from .db import has_column
+    return has_column(conn, "sources", "city")
+
+
+def load(conn, city: str | None = None) -> list[Listing]:
+    if city and _has_city(conn):
+        return [Listing(*row) for row in conn.execute(LOAD_SQL + CITY_FILTER, (city,)).fetchall()]
     return [Listing(*row) for row in conn.execute(LOAD_SQL).fetchall()]
 
 
-def apply(conn, mapping: dict[str, str]) -> int:
-    """Rewrites duplicate_of for current events to match `mapping`. Returns rows marked."""
-    conn.execute("""update events set duplicate_of = null
-                    where duplicate_of is not null
-                      and coalesce(end_at, start_at) > now() - interval '1 day'""")
+def apply(conn, mapping: dict[str, str], city: str | None = None) -> int:
+    """Rewrites duplicate_of for the city's current events to match `mapping`. Returns rows marked."""
+    scoped = city and _has_city(conn)
+    conn.execute("""update events e set duplicate_of = null
+                    where e.duplicate_of is not null
+                      and coalesce(e.end_at, e.start_at) > now() - interval '1 day'"""
+                 + (" and e.source_id in (select id from sources where city = %s)" if scoped else ""),
+                 (city,) if scoped else None)
     with conn.cursor() as cur:
         cur.executemany("update events set duplicate_of = %s::uuid where id = %s::uuid",
                         [(canon, dup) for dup, canon in mapping.items()])
@@ -253,9 +266,10 @@ def apply(conn, mapping: dict[str, str]) -> int:
 
 
 def run(conn, city: dict) -> int:
-    items = load(conn)
+    slug = city.get("city", "chicago")
+    items = load(conn, slug)
     mapping = find_duplicates(items, ZoneInfo(city["timezone"]), list(city["sources"]))
-    return apply(conn, mapping)
+    return apply(conn, mapping, slug)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -271,7 +285,8 @@ def main(argv: list[str] | None = None) -> int:
     city = load_city(args.city)
     tz = ZoneInfo(city["timezone"])
     conn = db.connect()
-    items = load(conn)
+    slug = city.get("city", "chicago")
+    items = load(conn, slug)
     mapping = find_duplicates(items, tz, list(city["sources"]))
     by_id = {it.id: it for it in items}
 
@@ -287,7 +302,7 @@ def main(argv: list[str] | None = None) -> int:
             when = "all day" if x.all_day else f"{x.start_at.astimezone(tz):%I:%M%p}"
             print(f"  hide {when:>7}  [{x.source}] {x.title} @ {x.venue_name}")
     if args.apply:
-        n = apply(conn, mapping)
+        n = apply(conn, mapping, slug)
         conn.commit()
         print(f"\nmarked {n} duplicates")
     else:
