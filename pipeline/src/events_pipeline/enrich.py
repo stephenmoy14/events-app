@@ -94,7 +94,9 @@ _EXACT_LABELS = {
     "tours": "outdoors",
 }
 # For these, a clear signal in the title (a concert, a play, stand-up) beats the label.
-_TITLE_FIRST = {"art, music and performances"}
+# Broad labels that cover music, theater and comedy alike: the title decides first, then a
+# known venue (a comedy club's shows are comedy even when the title doesn't say so).
+_TITLE_FIRST = {"art, music and performances", "performing & visual arts"}
 
 # Labels that mean "no label" (Ticketmaster uses these for unclassified events).
 _EMPTY_LABELS = {"undefined", "miscellaneous", "other", "n/a"}
@@ -133,11 +135,19 @@ def classify(raw: str | None, title: str | None = None, venue: str | None = None
              venues: VenueRules | None = None) -> tuple[str, str]:
     """(group, how): how is 'label' (the source's category), 'title', 'venue' or 'none'."""
     group, how = _from_label_or_title(raw, title)
+    if how == "label" and group == "arts" and venues and _broad_label(raw):
+        by_venue = venues.lookup(venue)
+        if by_venue in ("music", "theater", "comedy"):
+            return by_venue, "venue"
     if group == "other" and venues:
         by_venue = venues.lookup(venue)
         if by_venue:
             return by_venue, "venue"
     return group, how
+
+
+def _broad_label(raw: str | None) -> bool:
+    return any(p.strip().lower() in _TITLE_FIRST for p in (raw or "").split(" / "))
 
 
 def _from_label_or_title(raw: str | None, title: str | None) -> tuple[str, str]:

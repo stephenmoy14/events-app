@@ -68,3 +68,27 @@ def test_neighborhood_names_kept_unless_all_capitals():
     from events_pipeline.enrich import _pretty
     assert _pretty("LINCOLN PARK") == "Lincoln Park"
     assert _pretty("Hell's Kitchen") == "Hell's Kitchen"
+
+
+def test_broad_arts_label_defers_to_title_then_venue():
+    from events_pipeline.enrich import VenueRules, classify
+    venues = VenueRules({"comedy": ["Union Hall"], "music": ["Elsewhere"]})
+    assert classify("Performing & Visual Arts", "Friday Night Comedy", "UES Club", venues)[0] == "comedy"
+    assert classify("Performing & Visual Arts", "Whiplash", "Union Hall", venues)[0] == "comedy"
+    assert classify("Performing & Visual Arts", "Holiday Print Fair", "Brooklyn Museum", venues)[0] == "arts"
+    assert classify("Museums", "Whiplash", "Union Hall", venues)[0] == "arts"
+
+
+def test_ticketmaster_collapses_timed_entry_slots_but_not_two_shows():
+    from datetime import datetime, timezone
+    from events_pipeline.models import Event
+    tm = TicketmasterFetcher(CITY, {"collapse_timed_entry": True}, source_name="ny_ticketmaster")
+    def ev(i, title, hour, minute=0):
+        return Event(source="ny_ticketmaster", source_event_id=f"{title}{i}", title=title, venue_name="V",
+                     start_at=datetime(2026, 12, 5, hour, minute, tzinfo=timezone.utc), url="https://x.example/e")
+    slots = [ev(i, "Balloon Museum", 15, 15 * i % 60) for i in range(4)] + [ev(9, "Balloon Museum", 21)]
+    shows = [ev(1, "Hamilton", 19), ev(2, "Hamilton", 23, 30)]
+    out = tm.collapse_timed_entry(slots + shows)
+    balloon = [e for e in out if e.title == "Balloon Museum"]
+    assert len(balloon) == 1 and balloon[0].start_at.hour == 15 and balloon[0].end_at.hour == 21
+    assert len([e for e in out if e.title == "Hamilton"]) == 2

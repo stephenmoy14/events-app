@@ -7,7 +7,8 @@ New York (250–400 events a day). `chunk_days` in the city config sets it. `kee
 drops venues in other states that a radius search picks up (New Jersey, for New York).
 `skip_titles` (regexes) drops listings that aren't events, such as flexible-entry
 attraction tickets and stadium tours; `skip_started_before_window` drops season-long
-passes that began months ago.
+passes that began months ago. `collapse_timed_entry` turns an attraction's 15-minute
+slots into one listing per day.
 """
 from __future__ import annotations
 
@@ -45,7 +46,27 @@ class TicketmasterFetcher(Fetcher):
                 if ev and self._state_ok(raw) and self._wanted(ev, start):
                     events[ev.source_event_id] = ev
             chunk_start = chunk_end
-        return list(events.values())
+        out = list(events.values())
+        return self.collapse_timed_entry(out) if self.cfg.get("collapse_timed_entry") else out
+
+    def collapse_timed_entry(self, events: list[Event]) -> list[Event]:
+        """Timed-entry attractions list every 15-minute slot as its own event (a balloon
+        museum: 40 a day). Three or more listings of the same thing at the same place on one
+        day become one, from the first slot to the last. Two a day (a matinee and an evening
+        show) stay as they are."""
+        groups: dict[tuple, list[Event]] = {}
+        for ev in events:
+            key = (ev.title.strip().lower(), (ev.venue_name or "").lower(), ev.start_at.astimezone(self.tz).date())
+            groups.setdefault(key, []).append(ev)
+        out = []
+        for evs in groups.values():
+            if len(evs) < 3:
+                out.extend(evs)
+                continue
+            evs.sort(key=lambda e: e.start_at)
+            last = max((e.end_at or e.start_at) for e in evs)
+            out.append(evs[0].model_copy(update={"end_at": last if last > evs[0].start_at else None}))
+        return out
 
     def _pages(self, key: str, start: datetime, end: datetime):
         page = 0
