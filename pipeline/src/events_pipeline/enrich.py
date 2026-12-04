@@ -190,6 +190,10 @@ def _polygon_contains(poly: list, x: float, y: float) -> bool:
 
 
 def _pretty(name: str) -> str:
+    """Chicago's map has names in capitals ("LINCOLN PARK"); others (New York) are already
+    written properly ("Hell's Kitchen") and are kept as they are."""
+    if name != name.upper():
+        return name
     name = name.title()
     name = re.sub(r"\bMc([a-z])", lambda m: "Mc" + m.group(1).upper(), name)
     return name.replace("O'H", "O'H")

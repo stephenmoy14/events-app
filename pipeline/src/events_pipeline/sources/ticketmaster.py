@@ -5,9 +5,13 @@ Free key: 5,000 calls/day, 5 req/s. Deep paging caps at 1,000 results per query
 (size * page < 1000), so the window is split into chunks: a week in Chicago, a day in
 New York (250–400 events a day). `chunk_days` in the city config sets it. `keep_states`
 drops venues in other states that a radius search picks up (New Jersey, for New York).
+`skip_titles` (regexes) drops listings that aren't events, such as flexible-entry
+attraction tickets and stadium tours; `skip_started_before_window` drops season-long
+passes that began months ago.
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta, timezone
 
 from ..config import env
@@ -38,7 +42,7 @@ class TicketmasterFetcher(Fetcher):
             chunk_end = min(chunk_start + timedelta(days=int(self.cfg.get("chunk_days", CHUNK_DAYS))), end)
             for raw in self._pages(key, chunk_start, chunk_end):
                 ev = self.parse(raw)
-                if ev and self._state_ok(raw):
+                if ev and self._state_ok(raw) and self._wanted(ev, start):
                     events[ev.source_event_id] = ev
             chunk_start = chunk_end
         return list(events.values())
@@ -61,6 +65,13 @@ class TicketmasterFetcher(Fetcher):
             page += 1
             if page >= info.get("totalPages", 0) or (page + 1) * PAGE_SIZE > 1000:
                 break
+
+    def _wanted(self, ev: Event, window_start: datetime) -> bool:
+        if any(re.search(p, ev.title, re.I) for p in self.cfg.get("skip_titles", [])):
+            return False
+        if self.cfg.get("skip_started_before_window") and ev.start_at < window_start - timedelta(days=1):
+            return False
+        return True
 
     def _state_ok(self, raw: dict) -> bool:
         keep = self.cfg.get("keep_states")

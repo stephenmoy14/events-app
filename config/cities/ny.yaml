@@ -31,6 +31,10 @@ sources:
     # that a city=New York search misses.
     chunk_days: 1
     keep_states: [NY]
+    # Attraction tickets sold every day all season aren't events (checked 2026-12-04).
+    skip_started_before_window: true
+    skip_titles: ['\bflex(ible)? (entry|admission)\b', '\btour experience\b', '^classic tour at\b',
+                  '^glimpse of greatness$', '\bgeneral admission\b', '\bday pass\b', '\bparking\b']
     params:
       latlong: "40.7000,-73.9500"
       radius: "20"

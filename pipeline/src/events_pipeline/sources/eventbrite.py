@@ -20,6 +20,7 @@ from .base import Fetcher
 
 API = "https://www.eventbriteapi.com/v3"
 EXPAND = "venue,ticket_availability,category"
+STATE_NAMES = {"IL": "ILLINOIS", "NY": "NEW YORK"}
 
 
 def _utc(value: str | None) -> datetime | None:
@@ -95,8 +96,9 @@ class EventbriteFetcher(Fetcher):
         venue = raw.get("venue") or {}
         addr = venue.get("address") or {}
         region = (addr.get("region") or "").upper()
-        if region and region not in ("IL", "ILLINOIS"):
-            return None                      # organizer events in other cities
+        state = (self.city.get("state_code") or "IL").upper()
+        if region and region not in (state, STATE_NAMES.get(state, state)):
+            return None                      # organizer events in other states
         ticket = raw.get("ticket_availability") or {}
         price_min = _money(ticket.get("minimum_ticket_price"))
         price_max = _money(ticket.get("maximum_ticket_price"))

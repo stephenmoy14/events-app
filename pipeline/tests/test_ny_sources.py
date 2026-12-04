@@ -49,3 +49,22 @@ def test_ticketmaster_keeps_only_listed_states():
     tm = TicketmasterFetcher(CITY, {"keep_states": ["NY"]}, source_name="ny_ticketmaster")
     assert tm._state_ok(tm_event("NY")) and not tm._state_ok(tm_event("NJ"))
     assert TicketmasterFetcher(CITY, {}, source_name="ticketmaster")._state_ok(tm_event("NJ"))
+
+
+def test_ticketmaster_skips_attraction_passes():
+    from datetime import datetime, timezone
+    from events_pipeline.models import Event
+    cfg = {"skip_titles": [r"\bflex(ible)? (entry|admission)\b", r"\btour experience\b"], "skip_started_before_window": True}
+    tm = TicketmasterFetcher(CITY, cfg, source_name="ny_ticketmaster")
+    start = datetime(2026, 12, 4, 5, tzinfo=timezone.utc)
+    ev = lambda title, d: Event(source="ny_ticketmaster", source_event_id=title, title=title, start_at=d, url="https://x.example/e")
+    assert tm._wanted(ev("Knicks vs. Celtics", datetime(2026, 12, 9, 0, tzinfo=timezone.utc)), start)
+    assert not tm._wanted(ev("Balloon Museum - Flexible Entry", datetime(2026, 12, 9, tzinfo=timezone.utc)), start)
+    assert not tm._wanted(ev("Radio City Music Hall Tour Experience", datetime(2026, 12, 9, tzinfo=timezone.utc)), start)
+    assert not tm._wanted(ev("Museum Pass", datetime(2026, 4, 29, tzinfo=timezone.utc)), start)
+
+
+def test_neighborhood_names_kept_unless_all_capitals():
+    from events_pipeline.enrich import _pretty
+    assert _pretty("LINCOLN PARK") == "Lincoln Park"
+    assert _pretty("Hell's Kitchen") == "Hell's Kitchen"
