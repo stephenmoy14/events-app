@@ -47,7 +47,7 @@ jobs:
           # Workflow inputs go through env vars, never pasted straight into the script.
           SOURCE: ${{ inputs.source }}
           FORCE: ${{ inputs.force }}
-          CITIES: ${{ vars.CITIES || 'chicago' }}
+          CITIES: ${{ vars.CITIES || 'chicago ny' }}
         run: |
           args=()
           if [ -n "$SOURCE" ]; then args+=(--source "$SOURCE"); fi
