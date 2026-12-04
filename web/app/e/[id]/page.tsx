@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { classicLabel } from "@/lib/cities";
 import { Flag } from "@/app/flag";
 import Link from "next/link";
 import { getAccount } from "@/lib/account";
@@ -104,7 +105,7 @@ export default async function EventPage({ params }: Props) {
         </p>
         {classic ? (
           <section className="about-venue">
-            <p className="sp-kicker"><span aria-hidden="true">★</span> About the venue · a Chicago classic</p>
+            <p className="sp-kicker"><span aria-hidden="true">★</span> About the venue · a {classicLabel(e.city)}</p>
             <h3><Link href={`/c/${classic.slug}`}>{classic.name}</Link></h3>
             <p className="sp-meta">{CLASSIC_TYPES[classic.type]} · {classic.area}{classic.since ? ` · since ${classic.since}` : ""}</p>
             <p>{classic.why}</p>

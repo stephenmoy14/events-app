@@ -32,6 +32,9 @@ export const isCitySlug = (s: string | undefined | null): s is CitySlug => !!s &
 export const cityOf = (s: string | undefined | null): City => CITIES[isCitySlug(s) ? s : DEFAULT_CITY];
 export const liveCities = () => Object.values(CITIES).filter((c) => c.live);
 /** Time zone for an event or place by its city (rows from before multi-city are Chicago). */
+/** "Chicago classic", "New York classic" */
+export const classicLabel = (s: string | undefined | null) => `${cityOf(s).name} classic`;
+
 export const tzOf = (s: string | undefined | null) => cityOf(s).tz;
 /** A path inside a city: cityPath("ny", "/classics") → "/ny/classics". */
 export const cityPath = (slug: CitySlug, path = "") => `/${slug}${path === "/" ? "" : path}`;

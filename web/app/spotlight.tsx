@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { classicLabel } from "@/lib/cities";
 import { type Classic, CLASSIC_TYPES } from "@/lib/classics";
 
 /** Home page: today's classic, the same for everyone until midnight. */
 export function Spotlight({ c }: { c: Classic | null }) {
   if (!c) return null;
   return (
-    <aside className="spotlight" aria-label="Today's Chicago classic">
+    <aside className="spotlight" aria-label={`Today's ${classicLabel(c.city)}`}>
       <p className="sp-kicker"><span aria-hidden="true">★</span> Today’s classic</p>
       {/* The name's link covers the whole card (see .sp-name a::after), so a tap anywhere opens it. */}
       <h2 className="sp-name"><Link href={`/c/${c.slug}`}>{c.name}<span className="sp-arrow" aria-hidden="true"> ›</span></Link></h2>

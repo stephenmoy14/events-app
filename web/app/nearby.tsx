@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { classicLabel } from "@/lib/cities";
 import { type Classic, goodNow, milesText, nameWords, nearby } from "@/lib/classics";
 import { kindText, mapsSearchUrl, type Place, placesNear } from "@/lib/places";
 import { ClassicCard } from "./classic-card";
@@ -34,7 +35,7 @@ export async function EatNearby({ at, classics, skip, label }: { at: At; classic
     at, (c) => c, 15, 1,
   ).list;
   const classicRows: Row[] = eats.map(({ item, mi }) => ({
-    key: item.slug, name: item.name, detail: item.type === "drink" ? "Bar · 21+" : "Chicago classic", mi,
+    key: item.slug, name: item.name, detail: item.type === "drink" ? "Bar · 21+" : classicLabel(item.city), mi,
     href: `/c/${item.slug}`, classic: item.slug,
   }));
   const isClassic = (p: Place) =>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { classicLabel } from "@/lib/cities";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flag } from "@/app/flag";
@@ -17,7 +18,7 @@ const dayFmt = (tz: string) => new Intl.DateTimeFormat("en-US", { timeZone: tz, 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = await getClassic((await params).slug);
   if (!c) return { title: "Not found | Chicago, for last-minute planners" };
-  const title = `${c.name}: a Chicago classic`;
+  const title = `${c.name}: a ${classicLabel(c.city)}`;
   return { title: `${title} | Chicago, for last-minute planners`, description: c.why,
            openGraph: { title, description: c.why, url: `${SITE_URL}/c/${c.slug}`, type: "website" } };
 }

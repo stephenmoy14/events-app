@@ -13,7 +13,7 @@ const archivo = Archivo({
 
 export const metadata: Metadata = {
   title: "Chicago, for last-minute planners",
-  description: "Concerts, shows, library programs, markets and more happening in Chicago over the next two months, refreshed every morning.",
+  description: "Concerts, shows, library programs, markets and more happening in Chicago and New York over the next two months, refreshed every morning.",
 };
 
 export const viewport: Viewport = {

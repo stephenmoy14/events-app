@@ -19,7 +19,7 @@ const longDate = dayFormat({ month: "long", day: "numeric" });
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const list = await getSharedList((await params).code);
   if (!list) return { title: "List not found | Chicago, for last-minute planners" };
-  const description = `${list.events.length} upcoming ${list.events.length === 1 ? "event" : "events"} in Chicago`;
+  const description = `${list.events.length} upcoming ${list.events.length === 1 ? "event" : "events"}`;
   return { title: `${list.name} | Chicago, for last-minute planners`, description, openGraph: { title: list.name, description } };
 }
 
