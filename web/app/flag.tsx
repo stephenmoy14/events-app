@@ -1,14 +1,25 @@
+import { cookies } from "next/headers";
+import { CITY_COOKIE, isCitySlug } from "@/lib/cities";
 import { Star } from "./star";
 
 /**
- * The Chicago flag across the page: two light-blue stripes with the four red stars
- * between them. On the home page the band also carries the live event count.
+ * The city's flag across the page. Chicago: two light-blue stripes with the four red stars
+ * between them. New York: a blue stripe over an orange one (the city flag's colors), with one
+ * mark for each of the five boroughs. On the home page the band also carries the live count.
+ * Pages that belong to no city (Saved, Lists, sign-in) use the city you last picked.
+ * The whole page takes the flag's colors (see :root:has(.flag-band-ny) in globals.css).
  */
-export function Flag({ count }: { count?: number; city?: string }) {
+export async function Flag({ count, city }: { count?: number; city?: string }) {
+  if (!city) {
+    const last = (await cookies()).get(CITY_COOKIE)?.value;
+    city = isCitySlug(last) ? last : "chicago";
+  }
   return (
-    <div className="flag">
+    <div className={`flag flag-band-${city}`}>
       <span className="flag-stars" aria-hidden="true">
-        <Star /> <Star /> <Star /> <Star />
+        {city === "ny"
+          ? [0, 1, 2, 3, 4].map((i) => <span key={i} className="borough-mark" />)
+          : <><Star /> <Star /> <Star /> <Star /></>}
       </span>
       {count ? (
         <p className="flag-count">

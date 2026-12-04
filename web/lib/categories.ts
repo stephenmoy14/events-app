@@ -38,4 +38,9 @@ export const SOURCE_NAMES: Record<string, string> = {
   chicago_cultural_alliance: "Chicago Cultural Alliance",
   chicago_history_museum: "Chicago History Museum",
   dusable_museum: "DuSable Black History Museum",
+  ny_ticketmaster: "Ticketmaster",
+  ny_eventbrite: "Eventbrite",
+  nyc_parks: "NYC Parks",
+  moca_nyc: "Museum of Chinese in America",
+  queens_botanical_garden: "Queens Botanical Garden",
 };

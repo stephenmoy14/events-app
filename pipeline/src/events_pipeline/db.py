@@ -48,12 +48,14 @@ def connect() -> psycopg.Connection:
 
 def source_id(conn: psycopg.Connection, name: str, cfg: dict | None = None, city: str = "chicago") -> int:
     """The source's row id. A source added to the city config gets its row on first run."""
-    row = conn.execute("select id from sources where name = %s", (name,)).fetchone()
+    with_city = has_column(conn, "sources", "city")
+    row = conn.execute("select id" + (", city" if with_city else "") + " from sources where name = %s", (name,)).fetchone()
     if row is not None:
+        if with_city and row[1] != city:
+            raise RuntimeError(f"source '{name}' belongs to {row[1]}, not {city}: give it a city prefix in the config")
         return row[0]
     if cfg is None:
         raise RuntimeError(f"source '{name}' not in sources table")
-    with_city = has_column(conn, "sources", "city")
     row = conn.execute(
         "insert into sources (name, type, base_url, cadence" + (", city" if with_city else "") + ") "
         "values (%s, %s, %s, %s" + (", %s" if with_city else "") + ") "

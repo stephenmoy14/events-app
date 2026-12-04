@@ -35,10 +35,10 @@ export default async function ClassicPage({ params, searchParams }: Props) {
   const today = chicagoDate(new Date(), tz);
 
   return (
-    <div className="shell narrow">
+    <div className={`shell narrow city-${c.city ?? "chicago"}`}>
       <header className="masthead">
         <h1 className="page-title">Classics</h1>
-        <Flag />
+        <Flag city={c.city ?? "chicago"} />
         <p className="crumbs"><Link href={list}>All classics</Link> › <Link href={`${list}?type=${c.type}`}>{CLASSIC_TYPES[c.type]}</Link></p>
         <h2 className="list-title">{c.name}</h2>
         <p className="summary">

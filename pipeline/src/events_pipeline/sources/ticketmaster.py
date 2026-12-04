@@ -2,7 +2,9 @@
 
 Docs: https://developer.ticketmaster.com/products-and-docs/apis/discovery-api/v2/
 Free key: 5,000 calls/day, 5 req/s. Deep paging caps at 1,000 results per query
-(size * page < 1000), so the window is split into weekly chunks.
+(size * page < 1000), so the window is split into chunks: a week in Chicago, a day in
+New York (250–400 events a day). `chunk_days` in the city config sets it. `keep_states`
+drops venues in other states that a radius search picks up (New Jersey, for New York).
 """
 from __future__ import annotations
 
@@ -33,10 +35,10 @@ class TicketmasterFetcher(Fetcher):
         events: dict[str, Event] = {}
         chunk_start = start
         while chunk_start < end:
-            chunk_end = min(chunk_start + timedelta(days=CHUNK_DAYS), end)
+            chunk_end = min(chunk_start + timedelta(days=int(self.cfg.get("chunk_days", CHUNK_DAYS))), end)
             for raw in self._pages(key, chunk_start, chunk_end):
                 ev = self.parse(raw)
-                if ev:
+                if ev and self._state_ok(raw):
                     events[ev.source_event_id] = ev
             chunk_start = chunk_end
         return list(events.values())
@@ -59,6 +61,13 @@ class TicketmasterFetcher(Fetcher):
             page += 1
             if page >= info.get("totalPages", 0) or (page + 1) * PAGE_SIZE > 1000:
                 break
+
+    def _state_ok(self, raw: dict) -> bool:
+        keep = self.cfg.get("keep_states")
+        if not keep:
+            return True
+        venue = (raw.get("_embedded", {}).get("venues") or [{}])[0]
+        return (venue.get("state") or {}).get("stateCode") in keep
 
     def parse(self, raw: dict) -> Event | None:
         """Turn one Discovery API event into an Event. Returns None for TBA/unusable rows."""

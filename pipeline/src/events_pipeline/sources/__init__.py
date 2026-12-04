@@ -7,6 +7,7 @@ from .base import Fetcher
 from .bibliocommons import BiblioCommonsFetcher
 from .eventbrite import EventbriteFetcher
 from .localist import LocalistFetcher
+from .nyc_parks import NycParksFetcher
 from .park_district import ParkDistrictFetcher
 from .ticketmaster import TicketmasterFetcher
 from .tribe_events import TribeEventsFetcher
@@ -14,5 +15,5 @@ from .tribe_events import TribeEventsFetcher
 REGISTRY: dict[str, type[Fetcher]] = {
     f.name: f
     for f in (TicketmasterFetcher, EventbriteFetcher, BiblioCommonsFetcher, TribeEventsFetcher,
-              ParkDistrictFetcher, LocalistFetcher)
+              ParkDistrictFetcher, LocalistFetcher, NycParksFetcher)
 }

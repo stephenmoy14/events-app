@@ -1,0 +1,137 @@
+# New York. Same shape as chicago.yaml (see the notes there).
+# Not shown on the site until `live` is turned on in web/lib/cities.ts and the cities table.
+city: ny
+display_name: New York
+timezone: America/New_York
+window_days: 65          # fetch window; the app shows 60
+state_code: NY
+country_code: US
+
+# Midtown Manhattan. 35 km reaches the far ends of all five boroughs (Tottenville, the north
+# Bronx, eastern Queens); Ticketmaster also drops New Jersey venues (keep_states below).
+center: [40.7128, -74.0060]
+radius_km: 35
+# Box for Eat nearby restaurants (OpenStreetMap): [south, west, north, east]
+places_bbox: [40.49, -74.26, 40.92, -73.70]
+
+# 2020 Neighborhood Tabulation Areas (262 areas in 5 boroughs), NYC Open Data 9nt8-h7nd.
+neighborhoods:
+  file: config/cities/ny_neighborhoods.geojson
+  url: https://data.cityofnewyork.us/resource/9nt8-h7nd.geojson?$limit=400
+  name_property: ntaname
+
+# Source names are unique across cities, so shared fetchers get a city prefix here.
+sources:
+  ny_ticketmaster:
+    enabled: true
+    fetcher: ticketmaster
+    cadence: daily
+    # 250–400 events a day (checked 2026-12-04), so search one day at a time: the API stops
+    # at 1,000 results per search. A radius search finds Brooklyn, Queens and the Bronx venues
+    # that a city=New York search misses.
+    chunk_days: 1
+    keep_states: [NY]
+    params:
+      latlong: "40.7000,-73.9500"
+      radius: "20"
+      unit: miles
+
+  ny_eventbrite:
+    enabled: true
+    fetcher: eventbrite
+    cadence: daily
+    include_online: false
+    # Built 2026-12-04: organizers found through NYC Parks listings and searches, each checked
+    # through the API (events in the next 60 days at the time in brackets). Seasonal ones
+    # (night markets) list nothing in winter and come back in spring.
+    venue_ids: []
+    organizer_ids: [
+      17899496497,    # Union Hall, Park Slope: comedy and music (57)
+      105655500371,   # Elsewhere, Bushwick: concerts and club nights (49)
+      18046024060,    # littlefield, Gowanus: comedy, music, live shows (27)
+      121391640642,   # Upper East Side Comedy Club (30)
+      17671794664,    # Books Are Magic: author talks (14)
+      1373401985,     # The Green-Wood Cemetery: tours (19)
+      53083611263,    # Van Cortlandt House Museum, Bronx: tours (26)
+      8513706675,     # Prospect Park Alliance (8)
+      57831787453,    # Brooklyn Pop-Up: holiday and artisan markets (16)
+      17698813481,    # Fort Tryon Park Conservancy (13)
+      10628899098,    # Greenbelt Conservancy, Staten Island (6)
+      10658474688,    # Randall's Island Park Alliance (3)
+      10806519800,    # China Institute of America (4)
+      5987115479,     # Bronx River Art Center (7)
+      8236242930,     # Queens Night Market (seasonal, spring–fall)
+      20097474390,    # We Eat Here: Bronx Night Market (seasonal)
+    ]
+
+  nyc_parks:
+    enabled: true
+    cadence: daily        # the dataset only looks two weeks ahead, refreshed daily
+
+  # WordPress sites on The Events Calendar plugin (checked 2026-12-03: API public).
+  moca_nyc:
+    enabled: true
+    fetcher: tribe_events
+    cadence: weekly
+    base_url: https://www.mocanyc.org
+    delay_seconds: 10
+    default_venue: {name: Museum of Chinese in America, address: 215 Centre St, lat: 40.7194, lon: -73.9996}
+
+  queens_botanical_garden:
+    enabled: true
+    fetcher: tribe_events
+    cadence: weekly
+    base_url: https://www.queensbotanical.org
+    delay_seconds: 10
+    default_venue: {name: Queens Botanical Garden, address: 43-50 Main St, Flushing, lat: 40.7514, lon: -73.8281}
+
+# Venues that only host one kind of thing (see chicago.yaml).
+venue_categories:
+  music: [Blue Note, Village Vanguard, Smalls, Mezzrow, Birdland, Jazz Standard, Dizzy's Club,
+          Jazz at Lincoln Center, Carnegie Hall, Zankel Hall, Bowery Ballroom, Mercury Lounge,
+          Terminal 5, Webster Hall, Irving Plaza, Brooklyn Steel, Music Hall of Williamsburg,
+          Baby's All Right, Elsewhere, Knitting Factory, Rockwood Music Hall, Le Poisson Rouge,
+          City Winery, Brooklyn Bowl, Bowery Electric, Arlene's Grocery, Pianos, Racket,
+          Brooklyn Paramount, Kings Theatre, Beacon Theatre, Apollo Theater, Radio City Music Hall,
+          Forest Hills Stadium, Avant Gardner, Knockdown Center, Nublu, Minton's, Bar LunÀtico,
+          Jalopy Theatre, Sultan Room, TV Eye, Saint Vitus, Union Pool, Pioneer Works, Roulette,
+          National Sawdust, Merkin Hall, David Geffen Hall, Metropolitan Opera, Bargemusic]
+  comedy: [Comedy Cellar, Gotham Comedy Club, Carolines, Stand NYC, Stand Up NY, New York Comedy Club,
+           EastVille Comedy Club, Greenwich Village Comedy Club, Broadway Comedy Club, Comic Strip Live,
+           Upright Citizens Brigade, UCB, Magnet Theater, Brooklyn Comedy Collective, Bell House,
+           Union Hall, Littlefield, Caveat, QED, Grisly Pear, Village Underground, Eastville,
+           Silver Lining, Fat Black Pussycat]
+  theater: [Broadway Theatre, Majestic Theatre, Gershwin Theatre, Lyceum Theatre, Shubert Theatre,
+            Booth Theatre, Belasco Theatre, Imperial Theatre, Minskoff Theatre, Lunt-Fontanne,
+            Richard Rodgers Theatre, Winter Garden Theatre, Ambassador Theatre, New Amsterdam Theatre,
+            Al Hirschfeld Theatre, August Wilson Theatre, Neil Simon Theatre, Nederlander Theatre,
+            St. James Theatre, Palace Theatre, Studio 54, Vivian Beaumont, Public Theater,
+            New York Theatre Workshop, Playwrights Horizons, Signature Theatre, Atlantic Theater,
+            Roundabout, Manhattan Theatre Club, Second Stage, Lincoln Center Theater, BAM,
+            Brooklyn Academy of Music, St. Ann's Warehouse, The Shed, New York City Center,
+            Joyce Theater, Kaye Playhouse, La MaMa, Theatre Row, New World Stages, Lucille Lortel,
+            Cherry Lane, Soho Rep, Irish Repertory Theatre, Classic Stage Company, Sleep No More,
+            McKittrick Hotel, Metropolitan Opera House, David H. Koch Theater]
+  arts: [Metropolitan Museum, Met Cloisters, Museum of Modern Art, MoMA, MoMA PS1, Guggenheim,
+         Whitney Museum, New Museum, Brooklyn Museum, Frick Collection, Morgan Library,
+         Neue Galerie, Cooper Hewitt, Museum of Arts and Design, Museum of the City of New York,
+         El Museo del Barrio, Studio Museum in Harlem, Jewish Museum, New-York Historical Society,
+         New York Historical, Tenement Museum, Museum of Chinese in America, Queens Museum,
+         Noguchi Museum, Bronx Museum, Museum of the Moving Image, American Museum of Natural History,
+         Intrepid Museum, Rubin Museum, Poster House, Fotografiska, International Center of Photography,
+         Brooklyn Historical Society, Center for Brooklyn History, Weeksville Heritage Center,
+         National Jazz Museum in Harlem, Ukrainian Museum, Museum of Jewish Heritage,
+         Leslie-Lohman Museum, National Museum of the American Indian, Asia Society,
+         Japan Society, Hispanic Society, Morris-Jumel Mansion, Merchant's House Museum,
+         Lewis Latimer House, Louis Armstrong House Museum, Snug Harbor, Wave Hill,
+         New York Public Library, Schomburg Center, Dia Chelsea, SculptureCenter, Socrates Sculpture Park]
+  sports: [Madison Square Garden, Barclays Center, Yankee Stadium, Citi Field, UBS Arena,
+           USTA Billie Jean King National Tennis Center, Arthur Ashe Stadium, Louis Armstrong Stadium,
+           Belmont Park, Aqueduct, Maimonides Park, Richmond County Bank Ballpark, MetLife Stadium]
+  outdoors: [Central Park, Prospect Park, Bryant Park, High Line, Brooklyn Bridge Park, Governors Island,
+             Bronx Zoo, Central Park Zoo, Prospect Park Zoo, Queens Zoo, New York Aquarium,
+             New York Botanical Garden, Brooklyn Botanic Garden, Queens Botanical Garden,
+             Staten Island Botanical Garden, Flushing Meadows Corona Park, Little Island,
+             Hudson River Park, Domino Park, Van Cortlandt Park, Pelham Bay Park, Fort Tryon Park,
+             Riverside Park, Washington Square Park, Union Square, Wollman Rink, Rockefeller Center,
+             Green-Wood Cemetery, Jamaica Bay Wildlife Refuge, Rockaway Beach, Coney Island]

@@ -1527,3 +1527,45 @@ a.city-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
   color: #e4002b;
   line-height: 1;
 }
+
+/* ---------- New York's colors ----------
+   The city flag is blue, white and orange. Any page showing New York's flag band takes these
+   colors; everything else keeps Chicago's. The orange used for text is darkened to stay readable. */
+:root:has(.flag-band-ny) {
+  --line: #2f5fb3;
+  --line2: #f26b1d;
+  --star: #c2410c;
+  --busy1: #eef3fb;
+  --busy2: #d9e4f6;
+  --busy3: #b9cdee;
+  --range: #a9c1ea;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has(.flag-band-ny) {
+    --line: #6b9bea;
+    --line2: #ff8a3d;
+    --star: #ff8a3d;
+    --busy1: #16263f;
+    --busy2: #1c3558;
+    --busy3: #244878;
+    --range: #3563a8;
+  }
+}
+:root[data-theme="dark"]:has(.flag-band-ny) {
+  --line: #6b9bea;
+  --line2: #ff8a3d;
+  --star: #ff8a3d;
+  --busy1: #16263f;
+  --busy2: #1c3558;
+  --busy3: #244878;
+  --range: #3563a8;
+}
+.flag { border-bottom-color: var(--line2, var(--line)); }
+.borough-mark {
+  display: inline-block;
+  width: clamp(14px, 3.6vw, 20px);
+  height: clamp(14px, 3.6vw, 20px);
+  margin: 3px 2px;
+  border-radius: 50%;
+  background: var(--line2, var(--star));
+}

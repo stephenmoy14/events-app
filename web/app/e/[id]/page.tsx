@@ -51,7 +51,7 @@ export default async function EventPage({ params }: Props) {
         <main className="panel">
           <h2>This event has ended</h2>
           <p>It’s no longer listed. Plenty else is on, though.</p>
-          <p><Link href="/chicago?when=week">See what’s on this week</Link></p>
+          <p><Link href="/">See what’s on</Link></p>
         </main>
       </div>
     );
@@ -68,10 +68,10 @@ export default async function EventPage({ params }: Props) {
   const at = e.lat != null && e.lon != null ? { lat: e.lat, lon: e.lon } : classic;
 
   return (
-    <div className="shell narrow">
+    <div className={`shell narrow city-${e.city ?? "chicago"}`}>
       <header className="masthead">
         <h1 className="page-title">Events</h1>
-        <Flag />
+        <Flag city={e.city ?? "chicago"} />
       </header>
 
       <main className="panel event-page">
