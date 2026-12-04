@@ -4,8 +4,10 @@ later, as the weekly closure check. Flags only; it never changes a status by its
 For each classic:
   1. Find it on OpenStreetMap (Nominatim): coordinates, the community area they fall in,
      and any sign OSM marks it closed (disused:*, was:*, end_date, "closed" in the name).
-  2. Restaurants and bars: the latest City of Chicago food inspection at that address.
-     "Out of Business" or "Business Not Located" is the strongest free closure signal.
+  2. Restaurants and bars: the latest city food inspection at that address.
+     Chicago: "Out of Business" or "Business Not Located" is the strongest free closure signal.
+     New York (DOHMH): a recent "Establishment Closed by DOHMH" means closed for now by the
+     health department; no inspection in two years suggests it may have closed.
   3. Website: does it still load?
 
     python -m events_pipeline.classics_check [--out classics_check.json] [--save]
@@ -35,6 +37,14 @@ from .enrich import Neighborhoods
 
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 INSPECTIONS = "https://data.cityofchicago.org/resource/4ijn-s7e5.json"
+NY_INSPECTIONS = "https://data.cityofnewyork.us/resource/43nn-pn8j.json"
+NY_CLOSED_DAYS = 60      # a DOHMH closure older than this has usually been lifted
+NY_STALE_DAYS = 730      # restaurants are inspected at least yearly
+NY_BORO = {"manhattan": "Manhattan", "new york": "Manhattan", "brooklyn": "Brooklyn", "queens": "Queens",
+           "bronx": "Bronx", "the bronx": "Bronx", "staten island": "Staten Island"}
+NY_QUEENS_TOWNS = {"flushing", "astoria", "long island city", "jackson heights", "forest hills", "corona", "woodhaven",
+                   "ridgewood", "elmhurst", "sunnyside", "howard beach", "rockaway beach", "far rockaway", "jamaica",
+                   "bayside", "college point", "kew gardens", "rego park", "maspeth", "middle village", "woodside"}
 UA = os.environ.get("USER_AGENT", "ChicagoEventsApp/0.1 (github.com/stephenmoy14/events-app)")
 CLOSED_RESULTS = {"out of business", "business not located"}
 RECENT_DAYS = 548   # an "Out of Business" older than ~18 months is usually a previous owner
@@ -122,6 +132,39 @@ class Checker:
                 "closed": (latest.get("results") or "").lower() in CLOSED_RESULTS and age <= RECENT_DAYS,
                 "stale": age > RECENT_DAYS}
 
+    def inspection_ny(self, c: dict) -> dict | None:
+        """Latest NYC health inspection at the address. "1000 Surf Ave, Brooklyn, NY" style."""
+        parts = [p.strip() for p in c["address"].split(",")]
+        m = re.match(r"([\d-]+)\s+(?:([NSEW])\.?\s+)?(.+)$", parts[0])
+        if not m:
+            return None
+        building, street = m.group(1), m.group(3)
+        town = parts[1].lower() if len(parts) > 1 else "manhattan"
+        boro = NY_BORO.get(town) or ("Queens" if town in NY_QUEENS_TOWNS else None)
+        words = [w for w in re.findall(r"[A-Za-z0-9']+", street) if w.lower() not in ("st", "street", "ave", "avenue", "the")]
+        if not words:
+            return None
+        key = re.sub(r"(\d+)(st|nd|rd|th)$", r"\1", words[0].upper())
+        where = f"building = '{building}' and upper(street) like '%{key.replace(chr(39), chr(39) * 2)}%'"
+        if boro:
+            where += f" and boro = '{boro}'"
+        try:
+            r = self.http.get(NY_INSPECTIONS, params={"$where": where, "$order": "inspection_date DESC", "$limit": 5,
+                                                      "$select": "dba,building,street,boro,inspection_date,action"})
+            rows = [x for x in (r.json() if r.status_code == 200 else []) if not x.get("inspection_date", "").startswith("1900")]
+        except (httpx.HTTPError, ValueError):
+            return None
+        if not rows:
+            return {"found": False}
+        latest = rows[0]
+        date = (latest.get("inspection_date") or "")[:10]
+        from datetime import date as _d
+        age = (_d.today() - _d.fromisoformat(date)).days if date else 9999
+        action = latest.get("action") or ""
+        closed_now = bool(re.search(r"\b(re-)?closed by DOHMH", action, re.I)) and age <= NY_CLOSED_DAYS
+        return {"found": True, "name": latest.get("dba"), "date": date, "result": action[:80],
+                "closed": closed_now, "stale": age > NY_STALE_DAYS}
+
     def website(self, url: str | None) -> dict | None:
         if not url:
             return None
@@ -149,8 +192,8 @@ def check_all(classics: list[dict], city: dict, only: set[str] | None = None) ->
             res["locate_error"] = type(exc).__name__
         if res.get("lat") is not None and areas:
             res["community_area"] = areas.lookup(res["lat"], res["lon"])
-        if slug == "chicago" and (c["type"] in FOOD_TYPES or "eat" in c.get("tags", [])):   # NYC: step 6
-            res["inspection"] = ck.inspection(c)
+        if c["type"] in FOOD_TYPES or "eat" in c.get("tags", []):
+            res["inspection"] = ck.inspection(c) if slug == "chicago" else ck.inspection_ny(c) if slug == "ny" else None
         res["website"] = ck.website(c.get("website"))
         res["flags"] = flags(c, res)
         results.append(res)

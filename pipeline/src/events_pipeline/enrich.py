@@ -244,11 +244,15 @@ class Neighborhoods:
         if not path.exists() and cfg.get("url"):
             print(f"[neighborhoods] downloading {cfg['url']} → {cfg['file']} (commit this file)",
                   file=sys.stderr)
-            r = httpx.get(cfg["url"], timeout=60, follow_redirects=True,
-                          headers={"User-Agent": env("USER_AGENT", "ChicagoEventsBot/0.1")})
-            r.raise_for_status()
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(r.text, encoding="utf-8")
+            try:
+                r = httpx.get(cfg["url"], timeout=60, follow_redirects=True,
+                              headers={"User-Agent": env("USER_AGENT", "ChicagoEventsBot/0.1")})
+                r.raise_for_status()
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(r.text, encoding="utf-8")
+            except httpx.HTTPError as exc:
+                # A map server being down shouldn't stop the run; events just go untagged.
+                print(f"[neighborhoods] download failed ({exc}); skipping neighborhoods", file=sys.stderr)
         if not path.exists():
             print(f"[neighborhoods] {path} not found; skipping neighborhoods", file=sys.stderr)
             return None

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { CATEGORIES } from "@/lib/categories";
 import { supabaseConfig } from "@/lib/events";
-import { ALSO_KNOWN_AS, SIDES } from "@/lib/neighborhoods";
+import { areaSuggestions } from "@/lib/neighborhoods";
 import { DEFAULT_CITY, isCitySlug } from "@/lib/cities";
 
 type Suggestion = { kind: "venue" | "area" | "event" | "category"; label: string; value: string; events?: number; hint?: string };
@@ -16,13 +16,8 @@ export async function GET(request: Request) {
   const lower = q.toLowerCase();
   const out: Suggestion[] = [];
 
-  // Neighborhoods by everyday name ("Pilsen" → Lower West Side) and categories.
-  if (city === "chicago") {
-    for (const [area, names] of Object.entries(ALSO_KNOWN_AS)) {
-      for (const n of names) if (n.toLowerCase().startsWith(lower)) out.push({ kind: "area", label: n, value: n, hint: area });
-    }
-    for (const { areas } of SIDES) for (const a of areas) if (a.toLowerCase().startsWith(lower)) out.push({ kind: "area", label: a, value: a });
-  }
+  // Neighborhoods by name or everyday name ("Pilsen" → Lower West Side, "Bed-Stuy") and categories.
+  for (const a of areaSuggestions(q, city)) out.push({ kind: "area", label: a.label, value: a.label, hint: a.hint });
   for (const c of CATEGORIES) if (c.label.toLowerCase().includes(lower) && c.key !== "other") out.push({ kind: "category", label: c.label, value: c.key });
 
   // Venues and event titles from the database, typo-tolerant (migration 0010).

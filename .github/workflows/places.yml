@@ -31,7 +31,10 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run }}
           CITIES: ${{ vars.CITIES || 'chicago ny' }}
         run: |
+          failed=""
           for city in $CITIES; do
-            if [ "$DRY_RUN" = "true" ]; then python -m events_pipeline.places --city "$city" --dry-run; else python -m events_pipeline.places --city "$city"; fi
+            if [ "$DRY_RUN" = "true" ]; then extra="--dry-run"; else extra=""; fi
+            python -m events_pipeline.places --city "$city" $extra || failed="$failed $city"
             sleep 30   # be gentle with the free Overpass server between cities
           done
+          if [ -n "$failed" ]; then echo "::error::Places refresh failed for:$failed (the previous list stays in place)"; exit 1; fi

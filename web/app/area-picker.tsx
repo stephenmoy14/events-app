@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { AreaGroup } from "@/lib/neighborhoods";
 
 /** Where: neighborhoods by side of town, with everyday names; pick any number. */
-export function AreaPicker({ groups, selected }: { groups: AreaGroup[]; selected: string[] }) {
+export function AreaPicker({ groups, selected, example }: { groups: AreaGroup[]; selected: string[]; example?: string }) {
   const [find, setFind] = useState("");
   const q = find.trim().toLowerCase();
   const shown = useMemo(
@@ -27,7 +27,7 @@ export function AreaPicker({ groups, selected }: { groups: AreaGroup[]; selected
         id="area-find"
         type="search"
         className="area-find"
-        placeholder="Find a neighborhood, e.g. Pilsen"
+        placeholder={example ? `Find a neighborhood, e.g. ${example}` : "Find a neighborhood"}
         value={find}
         onChange={(e) => setFind(e.target.value)}
         autoComplete="off"
@@ -47,7 +47,7 @@ export function AreaPicker({ groups, selected }: { groups: AreaGroup[]; selected
                   <input type="checkbox" name="hood" value={a.name} defaultChecked={selected.includes(a.name)} />
                   <span>
                     {a.name}
-                    {a.aka.length ? <small>{a.aka.slice(0, 2).join(", ")}</small> : null}
+                    {a.hint.length ? <small>{a.hint.slice(0, 2).join(", ")}</small> : null}
                   </span>
                 </label>
               ))}

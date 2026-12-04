@@ -12,9 +12,13 @@ import os
 import re
 import sys
 
+import time
 import httpx
 
-OVERPASS = os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter")
+# The main Overpass server is free and often busy (502/504); a mirror is tried in turn.
+OVERPASS_SERVERS = [os.environ.get("OVERPASS_URL", "https://overpass-api.de/api/interpreter"),
+                    "https://overpass.private.coffee/api/interpreter",
+                    "https://maps.mail.ru/osm/tools/overpass/api/interpreter"]
 UA = os.environ.get("USER_AGENT", "ChicagoEventsApp/0.1 (github.com/stephenmoy14/events-app)")
 # Each city's box comes from its config (places_bbox: [south, west, north, east]).
 CHICAGO_BBOX = (41.62, -87.96, 42.06, -87.52)
@@ -28,10 +32,19 @@ out center tags;
 """
 
 
-def fetch(bbox=CHICAGO_BBOX) -> list[dict]:
-    r = httpx.post(OVERPASS, data={"data": query(bbox)}, headers={"User-Agent": UA}, timeout=300)
-    r.raise_for_status()
-    return r.json()["elements"]
+def fetch(bbox=CHICAGO_BBOX, attempts: int = 3) -> list[dict]:
+    last: Exception | None = None
+    for attempt in range(attempts):
+        for server in OVERPASS_SERVERS:
+            try:
+                r = httpx.post(server, data={"data": query(bbox)}, headers={"User-Agent": UA}, timeout=300)
+                r.raise_for_status()
+                return r.json()["elements"]
+            except (httpx.HTTPError, ValueError, KeyError) as exc:
+                print(f"[places] {server}: {exc}", file=sys.stderr)
+                last = exc
+        time.sleep(60 * (attempt + 1))
+    raise RuntimeError(f"every Overpass server failed: {last}")
 
 
 def parse(elements: list[dict], keep_chains: bool = False) -> list[dict]:

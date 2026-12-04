@@ -1,7 +1,7 @@
 import { type CitySlug, CITIES, DEFAULT_CITY } from "./cities";
 import { addDays, chicagoDate, chicagoMidnight, isAllDay, PRICE_OPTIONS, type PriceKey, rangeFor, TIME_OPTIONS, type TimeKey, type When, WHEN_OPTIONS, weekday } from "./dates";
 import { isCategory, type CategoryKey } from "./categories";
-import { areaFor } from "./neighborhoods";
+import { areasFor } from "./neighborhoods";
 import { SAMPLE_EVENTS, SAMPLE_NEIGHBORHOODS } from "./sample";
 
 export type EventRow = {
@@ -60,8 +60,8 @@ export function parseFilters(params: Params, city: CitySlug = DEFAULT_CITY): Fil
   const price = first(params.price) || (first(params.free) === "1" ? "free" : "any"); // free=1: older links
   const f = { ...parseRaw(params, when, day, limit, price), city };
   // Searching a neighborhood ("Pilsen", "Wicker Park") means filtering by it.
-  const area = areaFor(f.q, city);
-  if (area) return { ...f, q: "", neighborhoods: [...new Set([...f.neighborhoods, area])] };
+  const areas = areasFor(f.q, city);
+  if (areas.length) return { ...f, q: "", neighborhoods: [...new Set([...f.neighborhoods, ...areas])] };
   return f;
 }
 
@@ -76,7 +76,7 @@ function parseRaw(params: Params, when: string, day: string, limit: number, pric
     price: (PRICE_OPTIONS.some((p) => p.key === price) ? price : "any") as PriceKey,
     times: all(params.time).filter((t): t is TimeKey => TIME_OPTIONS.some((o) => o.key === t)),
     weekendAny: first(params.wkend) === "1",
-    neighborhoods: all(params.hood).map((h) => h.slice(0, 60)).filter(Boolean).slice(0, 20),
+    neighborhoods: all(params.hood).map((h) => h.slice(0, 80)).filter(Boolean).slice(0, 30),
     // PostgREST filter syntax uses , ( ) " * \ — drop them from free text.
     q: first(params.q).replace(/[,()"*\\%]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80),
     limit: Number.isFinite(limit) && limit > 0 ? Math.min(limit, 1500) : PAGE_SIZE,
