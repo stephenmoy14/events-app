@@ -1,0 +1,20 @@
+name: Explore sources (temporary)
+on:
+  push:
+    branches: [explore-sources]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -e .
+      - name: New York classics check (no database)
+        run: python -m events_pipeline.classics_check --city ny --out /tmp/ny.json
+      - name: Places dry run for New York (tests the mirrors)
+        run: python -m events_pipeline.places --city ny --dry-run 2>&1 | tail -5
