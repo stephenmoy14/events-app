@@ -34,7 +34,7 @@ jobs:
         env:
           ONLY: ${{ inputs.only }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          CITIES: ${{ vars.CLASSICS_CITIES || 'chicago' }}  # New York joins once it has classics
+          CITIES: ${{ vars.CLASSICS_CITIES || 'chicago ny' }}
         run: |
           status=0
           for city in $CITIES; do
@@ -62,5 +62,5 @@ jobs:
       - name: Suggest new classics
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          CITIES: ${{ vars.CLASSICS_CITIES || 'chicago' }}  # New York joins once it has classics
+          CITIES: ${{ vars.CLASSICS_CITIES || 'chicago ny' }}
         run: for city in $CITIES; do python -m events_pipeline.classics_suggest --city "$city"; done

@@ -20,7 +20,7 @@ export const CITIES: Record<CitySlug, City> = {
     center: { lat: 41.8781, lon: -87.6298 }, tagline: "for last-minute planners",
   },
   ny: {
-    slug: "ny", name: "New York", tz: "America/New_York", live: false,
+    slug: "ny", name: "New York", tz: "America/New_York", live: true,
     center: { lat: 40.7128, lon: -74.006 }, tagline: "for last-minute planners",
   },
 };
