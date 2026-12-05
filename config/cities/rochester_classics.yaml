@@ -1,0 +1,264 @@
+# Rochester (MN) Classics: long-standing places worth knowing, not just this week's events.
+# Same fields and rules as chicago_classics.yaml (see the notes at the top of that file).
+#
+#   address   street address in Rochester, MN unless it names another town
+#   community_area  left out for now: Rochester has no official neighborhood map like Chicago's
+#                   or New York's. Decide when the city goes live (wards, or none).
+#
+# First draft Dec 5, 2026, for Stephen's review. Rochester is a smaller city, so this list leans
+# on Mayo history, parks and a few long-running local spots. Coordinates come from the check.
+
+classics:
+
+# ------------------------------------------------------------------------------ eat
+
+- slug: north-broadway-dairy-queen
+  name: North Broadway Dairy Queen
+  type: eat
+  area: Lowertown
+  address: 538 Broadway Ave N
+  since: 1947
+  why: Thought to be Minnesota's oldest Dairy Queen, run by one family for three generations before new local owners reopened it in 2025.
+  tips: [Seasonal; usually March through October, Dilly Bars are the classic order]
+  ages: all
+  months: [3, 4, 5, 6, 7, 8, 9, 10]
+
+- slug: john-hardys-bar-b-q
+  name: John Hardy's Bar-B-Q
+  type: eat
+  area: South Broadway
+  address: 1940 Broadway Ave S
+  since: 1972
+  why: Rochester's original barbecue, started by John Hardy Jr. on Third Avenue SE and still smoking meat over cherry and apple wood with his sauce recipes.
+  tips: [A second location is on the north side, Pork plates are the staple]
+  website: https://johnhardysbbq.com
+  ages: all
+
+- slug: newts-downtown
+  name: Newt's
+  type: eat
+  area: Downtown
+  address: 216 1st Ave SW
+  since: 1980
+  why: The downtown burger bar that started as a 75-cent-tap street bar and became Rochester's go-to for half-pound burgers. It's named for Newton Holland, who founded the Rochester Art Center.
+  tips: [Upstairs on 1st Ave SW, Busy at lunch with Mayo staff]
+  website: https://www.newts.com
+  ages: all
+
+- slug: canadian-honker
+  name: Canadian Honker
+  type: eat
+  area: Saint Marys
+  address: 1203 2nd St SW
+  since: 1984
+  why: A family-run restaurant across from Saint Marys Hospital that has fed patients, families and locals home-style meals for decades. Its name nods to the city's famous geese.
+  tips: [Breakfast is the draw, Free parking across from Saint Marys]
+  website: https://www.canadianhonker.com
+  ages: all
+
+- slug: hubbell-house
+  name: Hubbell House
+  type: eat
+  area: Mantorville (20 min west)
+  address: 502 N Main St, Mantorville, MN
+  since: 1854
+  why: One of Minnesota's oldest restaurants, in a stone hotel from territorial days in the little historic town of Mantorville. Steaks and supper-club classics.
+  tips: [Worth a short drive west of Rochester, Walk the old main street after dinner]
+  website: https://www.hubbellhouserestaurant.com
+  ages: all
+
+# ------------------------------------------------------------------------------ drink
+
+- slug: kathys-pub
+  name: Kathy's Pub
+  type: drink
+  area: Downtown
+  address: 307 Broadway Ave S
+  why: Downtown's longtime dive bar, with cheap drinks, pool, live bands on weekends and a rooftop patio with a view of the city.
+  tips: [Rooftop is open in summer, Live bands on Friday and Saturday nights]
+  website: https://www.kathyspub.com
+  ages: 21+
+
+- slug: north-star-bar
+  name: North Star Bar
+  type: music
+  tags: [drink]
+  area: Lowertown
+  address: 503 Broadway Ave N
+  why: A no-frills North Broadway bar that has been around for generations and books local rock, country and cover bands every weekend, with no cover charge.
+  tips: [No cover for live music, Pool and darts]
+  ages: 21+
+
+# ------------------------------------------------------------------------------ music and stage
+
+- slug: historic-chateau-theatre
+  name: Historic Chateau Theatre
+  type: music
+  tags: [architecture]
+  area: Downtown
+  address: 15 1st St SW
+  since: 1927
+  why: A 1927 vaudeville and movie palace whose interior looks like a medieval French village under a starry sky. Later a bookstore, the city reopened it in 2019 for shows and exhibits.
+  tips: [Look up at the ceiling, Check the calendar; it's open for events, not every day]
+  website: https://www.chateaurochester.com
+  ages: all
+
+- slug: mayo-civic-center
+  name: Mayo Civic Center
+  type: music
+  area: Downtown
+  address: 30 Civic Center Dr SE
+  since: 1939
+  why: The civic auditorium the Mayo brothers gave the city, now Rochester's arena, concert hall and convention center beside Mayo Park and the river.
+  tips: [Presentation Hall is the original 1939 theater, Big touring shows land here]
+  website: https://www.mayociviccenter.com
+  ages: all
+
+- slug: rochester-civic-theatre
+  name: Rochester Civic Theatre
+  type: music
+  area: Downtown
+  address: 20 Civic Center Dr SE
+  since: 1951
+  why: The city's long-running community and professional theater company, with plays, musicals and live music on several stages next to the Civic Center.
+  tips: [Patio concerts in summer]
+  website: https://www.rochestercivictheatre.org
+  ages: all
+
+# ------------------------------------------------------------------------------ see
+
+- slug: rochester-art-center
+  name: Rochester Art Center
+  type: see
+  area: Downtown
+  address: 40 Civic Center Dr SE
+  since: 1946
+  why: A contemporary art museum on the Zumbro River, founded just after World War II and housed since 2004 in a striking building next to the Civic Center.
+  tips: [Pairs well with a walk through Mayo Park]
+  website: https://www.rochesterartcenter.org
+  ages: all
+
+- slug: mayowood
+  name: Mayowood
+  type: see
+  tags: [architecture]
+  area: Southwest
+  address: 3720 Mayowood Rd SW
+  since: 1911
+  why: Dr. Charles H. Mayo's 38-room country house, home to the Mayo family for generations and still full of their furniture and travel finds.
+  tips: [Guided tours only; book through the History Center, Christmas tours start at the History Center and ride a trolley over]
+  website: https://www.olmstedhistory.com/mayowood
+  ages: all
+  months: [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+- slug: history-center-of-olmsted-county
+  name: History Center of Olmsted County
+  type: see
+  area: Southwest
+  address: 1195 W Circle Dr SW
+  since: 1926
+  why: The county's history museum and archive, with exhibits on early Rochester and the Mayos. It runs the Mayowood tours.
+  tips: [Open Tuesday to Saturday]
+  website: https://www.olmstedhistory.com
+  ages: all
+
+- slug: mayo-clinic-heritage-hall
+  name: Mayo Clinic Heritage Hall
+  type: see
+  area: Downtown
+  address: 200 1st St SW
+  why: A free museum in the Mayo Building lobby on how a small-town practice became Mayo Clinic, with films and displays. Free volunteer-led history and art walks for patients and visitors start here on weekdays.
+  tips: [History walk weekdays at 10 a.m., Art walk weekdays at 2 p.m., The Mayo brothers' offices are in the Plummer Building]
+  website: https://history.mayoclinic.org
+  ages: all
+
+# ------------------------------------------------------------------------------ architecture
+
+- slug: plummer-building
+  name: Plummer Building
+  type: architecture
+  area: Downtown
+  address: 110 2nd Ave SW
+  since: 1928
+  why: Mayo Clinic's ornate 1928 tower and a National Historic Landmark. Its carillon of 56 bells still plays over downtown.
+  tips: [Carillon recitals most weekdays; listen from Annenberg Plaza, Lobby and historical suite open on weekdays]
+  website: https://history.mayoclinic.org/tours-events/plummer-building/
+  ages: all
+
+- slug: plummer-house
+  name: Plummer House and Gardens
+  type: architecture
+  tags: [outdoors]
+  area: Pill Hill
+  address: 1091 Plummer Ln SW
+  since: 1924
+  why: Dr. Henry Plummer's Tudor mansion on Pill Hill, with 11 acres of gardens, an old quarry and a water tower. The city runs it as a park.
+  tips: [Grounds are free from sunrise to sunset unless rented, House tours some summer Wednesdays]
+  website: https://www.rochestermn.gov/activities-parks-culture/plummer-house/
+  ages: all
+
+- slug: ear-of-corn-water-tower
+  name: Ear of Corn Water Tower
+  type: architecture
+  area: Southeast
+  address: 1217 3rd Ave SE
+  since: 1931
+  why: A water tower shaped like a giant ear of corn, built for a canning plant and kept as a beloved landmark after the plant was torn down. Restored in 2021.
+  tips: [Best seen from Graham Park, Lit at night]
+  ages: all
+
+# ------------------------------------------------------------------------------ outdoors
+
+- slug: silver-lake-park
+  name: Silver Lake Park
+  type: outdoors
+  area: Northeast
+  address: 840 7th St NE
+  why: The lake just north of downtown where a power plant kept the water open in winter, so giant Canada geese stopped migrating and stayed. The geese, trails and boats make it Rochester's classic park.
+  tips: [Paddleboat and canoe rentals in summer, Silver Lake Pool is said to be Minnesota's oldest outdoor pool still open]
+  ages: all
+
+- slug: quarry-hill-nature-center
+  name: Quarry Hill Park and Nature Center
+  type: outdoors
+  area: Northeast
+  address: 701 Silver Creek Rd NE
+  since: 1973
+  why: A free nature center with live animals and fossils, inside a big park with trails, an old quarry and caves on the grounds of the former state hospital.
+  tips: [Free admission, Trails are groomed for cross-country skiing in winter]
+  website: https://www.qhnc.org
+  ages: all
+
+- slug: oxbow-park-zollman-zoo
+  name: Oxbow Park and Zollman Zoo
+  type: outdoors
+  area: Byron (15 min west)
+  address: 5731 County Road 105 NW, Byron, MN
+  since: 1969
+  why: A free county park on the Zumbro River whose small zoo houses animals native to Minnesota, many of them injured and unable to return to the wild.
+  tips: [Free, Zoo and nature center open daily 10 a.m. to 4 p.m., About 8 miles of trails]
+  website: https://www.olmstedcounty.gov/residents/parks-recreation/parks/oxbow-park-zollman-zoo
+  ages: all
+
+# ------------------------------------------------------------------------------ experience
+
+- slug: thursdays-downtown
+  name: Thursdays Downtown
+  type: experience
+  area: Downtown
+  address: Peace Plaza
+  since: 2004
+  why: Rochester's weekly summer block party, with bands, food, art and vendors filling Peace Plaza and the streets around it.
+  tips: [Thursdays in June, July and August, Free]
+  website: https://www.downtownrochestermn.com/thursdaysdowntown
+  ages: all
+  months: [6, 7, 8]
+
+- slug: rochester-farmers-market
+  name: Rochester Farmers Market
+  type: experience
+  area: Southeast
+  address: Graham Park, 35 Fairgrounds Ave SE
+  why: A growers-only market with local farms and makers, outdoors in the warm months and indoors in winter.
+  tips: [Saturday mornings; a midweek market runs in summer, The location has moved over the years; check before you go]
+  ages: all
