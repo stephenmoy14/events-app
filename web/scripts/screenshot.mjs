@@ -24,6 +24,13 @@ const shots = [
     await openSheet(p);
     await p.evaluate(() => { document.querySelectorAll(".side").forEach((d) => (d.open = true)); document.querySelector(".hood-field").scrollIntoView({ block: "start" }); });
   }],
+  // Untick one neighborhood in a whole region: the "All of" box shows a dash, the rest stay ticked.
+  ["mobile-where-partial", phone, "/chicago?when=month&region=North+Side", false, async (p) => {
+    await openSheet(p);
+    await p.evaluate(() => { document.querySelectorAll(".side").forEach((d) => (d.open = true)); document.querySelector(".hood-field").scrollIntoView({ block: "start" }); });
+    await p.click(".side .pill:has(input[value='Lake View'])");
+    await p.waitForTimeout(100);
+  }],
   ["desktop-where-regions", desktop, "/chicago?when=month&region=North+Side&region=Downtown&hood=Lower+West+Side", false, async (p) => {
     await p.evaluate(() => { document.querySelectorAll(".side").forEach((d) => (d.open = true)); document.querySelector(".hood-field").scrollIntoView({ block: "start" }); });
   }],

@@ -1,12 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { AreaGroup } from "@/lib/neighborhoods";
 
 /**
  * Where: neighborhoods by region (side of town, or borough), with everyday names; pick any
- * number. Each region has an "All of <region>" box that picks the whole region, which then
- * covers its neighborhoods.
+ * number. Each region has an "All of <region>" box: it ticks or clears every neighborhood in
+ * the region, shows a dash when only some are ticked, and ticks itself when all of them are.
+ * When it's ticked the URL carries the region (region=North Side) instead of each neighborhood.
  */
 export function AreaPicker({ groups, selected, regions = [], example }: {
   groups: AreaGroup[]; selected: string[]; regions?: string[]; example?: string;
@@ -46,32 +47,60 @@ export function AreaPicker({ groups, selected, regions = [], example }: {
       {shown.map((g) => {
         const whole = regions.includes(g.side);
         const picked = g.areas.filter((a) => selected.includes(a.name)).length;
-        return (
-          <details key={g.side} className={whole ? "side whole" : "side"} open={!!q || picked > 0}>
-            <summary>
-              {g.side}
-              {whole ? <span className="badge">All</span> : picked ? <span className="badge">{picked}</span> : null}
-            </summary>
-            {g.side !== "Elsewhere" ? (
-              <label className="switch select-all">
-                <input type="checkbox" name="region" value={g.side} defaultChecked={whole} />
-                <span>All of {g.side}</span>
-              </label>
-            ) : null}
-            <div className="pills wrap">
-              {g.areas.map((a) => (
-                <label key={a.name} className="pill">
-                  <input type="checkbox" name="hood" value={a.name} defaultChecked={whole || selected.includes(a.name)} disabled={whole} />
-                  <span>
-                    {a.name}
-                    {a.hint.length ? <small>{a.hint.slice(0, 2).join(", ")}</small> : null}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </details>
-        );
+        return <Side key={g.side} group={g} whole={whole} picked={picked} selected={selected} open={!!q || picked > 0} />;
       })}
     </div>
+  );
+}
+
+function Side({ group: g, whole, picked, selected, open }: {
+  group: AreaGroup; whole: boolean; picked: number; selected: string[]; open: boolean;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const all = useRef<HTMLInputElement>(null);
+  const [badge, setBadge] = useState<string | null>(whole ? "All" : picked ? String(picked) : null);
+
+  // Keep the "All of" box in step with the neighborhoods: ticked when all are, a dash when some are.
+  const sync = () => {
+    const hoods = [...(box.current?.querySelectorAll<HTMLInputElement>("input[name=hood]") ?? [])];
+    const on = hoods.filter((h) => h.checked).length;
+    if (all.current) {
+      all.current.checked = hoods.length > 0 && on === hoods.length;
+      all.current.indeterminate = on > 0 && on < hoods.length;
+    }
+    setBadge(all.current?.checked ? "All" : on ? String(on) : null);
+  };
+  useEffect(sync, [g.areas.length]);
+
+  const onAll = (checked: boolean) => {
+    box.current?.querySelectorAll<HTMLInputElement>("input[name=hood]").forEach((h) => (h.checked = checked));
+    sync();
+  };
+
+  return (
+    <details className="side" open={open}>
+      <summary>
+        {g.side}
+        {badge ? <span className="badge">{badge}</span> : null}
+      </summary>
+      {g.side !== "Elsewhere" ? (
+        <label className="switch select-all">
+          <input ref={all} type="checkbox" name="region" value={g.side} defaultChecked={whole}
+            onChange={(e) => onAll(e.currentTarget.checked)} />
+          <span>All of {g.side}</span>
+        </label>
+      ) : null}
+      <div className="pills wrap" ref={box} onChange={sync}>
+        {g.areas.map((a) => (
+          <label key={a.name} className="pill">
+            <input type="checkbox" name="hood" value={a.name} defaultChecked={whole || selected.includes(a.name)} />
+            <span>
+              {a.name}
+              {a.hint.length ? <small>{a.hint.slice(0, 2).join(", ")}</small> : null}
+            </span>
+          </label>
+        ))}
+      </div>
+    </details>
   );
 }
