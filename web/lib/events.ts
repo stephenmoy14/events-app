@@ -1,7 +1,7 @@
 import { type CitySlug, CITIES, DEFAULT_CITY } from "./cities";
 import { addDays, chicagoDate, chicagoMidnight, isAllDay, PRICE_OPTIONS, type PriceKey, rangeFor, TIME_OPTIONS, type TimeKey, type When, WHEN_OPTIONS, weekday } from "./dates";
 import { isCategory, type CategoryKey } from "./categories";
-import { areasFor } from "./neighborhoods";
+import { areasFor, regionAreas, regionFor, regionNames } from "./neighborhoods";
 import { SAMPLE_EVENTS, SAMPLE_NEIGHBORHOODS } from "./sample";
 
 export type EventRow = {
@@ -33,6 +33,7 @@ export type Filters = {
   times: TimeKey[];
   weekendAny: boolean;  // time-of-day filter applies Mon–Fri only
   neighborhoods: string[];  // community areas (any of them)
+  regions: string[];        // whole sides of town / boroughs (any of them), on top of neighborhoods
   q: string;
   limit: number;
   city: CitySlug;
@@ -58,14 +59,28 @@ export function parseFilters(params: Params, city: CitySlug = DEFAULT_CITY): Fil
   const day = first(params.day);
   const limit = Number.parseInt(first(params.limit), 10);
   const price = first(params.price) || (first(params.free) === "1" ? "free" : "any"); // free=1: older links
-  const f = { ...parseRaw(params, when, day, limit, price), city };
-  // Searching a neighborhood ("Pilsen", "Wicker Park") means filtering by it.
-  const areas = areasFor(f.q, city);
-  if (areas.length) return { ...f, q: "", neighborhoods: [...new Set([...f.neighborhoods, ...areas])] };
-  return f;
+  const raw = parseRaw(params, when, day, limit, price);
+  const names = regionNames(city);
+  let regions = names.filter((r) => all(params.region).includes(r));
+  let q = raw.q;
+  let neighborhoods = raw.neighborhoods;
+  // Searching a region ("Brooklyn", "south side") or a neighborhood ("Pilsen") means filtering by it.
+  const region = regionFor(q, city);
+  const areas = region ? [] : areasFor(q, city);
+  if (region) { regions = names.filter((r) => r === region || regions.includes(r)); q = ""; }
+  else if (areas.length) { neighborhoods = [...new Set([...neighborhoods, ...areas])]; q = ""; }
+  // A neighborhood inside a chosen region adds nothing.
+  const covered = new Set(regions.flatMap((r) => regionAreas(r, city)));
+  neighborhoods = neighborhoods.filter((h) => !covered.has(h));
+  return { ...raw, q, neighborhoods, regions, city };
 }
 
-function parseRaw(params: Params, when: string, day: string, limit: number, price: string): Omit<Filters, "city"> {
+/** Every neighborhood the Where filter allows: the ones picked plus all of each picked region. */
+export function placeList(f: Filters): string[] {
+  return [...new Set([...f.regions.flatMap((r) => regionAreas(r, f.city)), ...f.neighborhoods])];
+}
+
+function parseRaw(params: Params, when: string, day: string, limit: number, price: string): Omit<Filters, "city" | "regions"> {
   return {
     when: (WHEN_OPTIONS.some((w) => w.key === when) ? when : "week") as When,
     from: isDate(first(params.from)) ? first(params.from) : null,
@@ -98,6 +113,7 @@ export function hrefWith(f: Filters, change: Partial<Filters> = {}, hash = ""): 
   if (g.price !== "any") p.set("price", g.price);
   g.times.forEach((t) => p.append("time", t));
   if (g.weekendAny) p.set("wkend", "1");
+  g.regions.forEach((r) => p.append("region", r));
   g.neighborhoods.forEach((h) => p.append("hood", h));
   if (g.q) p.set("q", g.q);
   if (g.limit !== PAGE_SIZE) p.set("limit", String(g.limit));
@@ -184,7 +200,8 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
   }
   qs.set("and", `(${conditions.join(",")})`);
   if (f.categories.length) qs.set("category_group", `in.(${f.categories.join(",")})`);
-  if (f.neighborhoods.length) qs.set("neighborhood", inList(f.neighborhoods));
+  const places = placeList(f);
+  if (places.length) qs.set("neighborhood", inList(places));
   qs.set("order", "start_at.asc,title.asc");
   qs.set("limit", String(f.limit));
 
@@ -204,7 +221,7 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
   }
   rs.set("and", `(${rc.join(",")})`);
   if (f.categories.length) rs.set("category_group", `in.(${f.categories.join(",")})`);
-  if (f.neighborhoods.length) rs.set("neighborhood", inList(f.neighborhoods));
+  if (places.length) rs.set("neighborhood", inList(places));
   rs.set("limit", "1");
 
   const headers = { apikey: cfg.key, "Content-Type": "application/json" };
@@ -220,7 +237,7 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
         p_to: addDays(today, WINDOW_DAYS),
         p_cats: f.categories.length ? f.categories : null,
         p_price: f.price,
-        p_hoods: f.neighborhoods.length ? f.neighborhoods : null,
+        p_hoods: places.length ? places : null,
         p_q: f.q || null,
         p_hours: f.times.length ? allowedHours(f.times) : null,
         p_weekend_any: f.weekendAny,
@@ -290,7 +307,7 @@ function sampleView(f: Filters, now: Date, today: string, days: string[], day: s
   })
     .filter((e) => !f.categories.length || f.categories.includes((e.category_group ?? "other") as CategoryKey))
     .filter((e) => f.price === "any" || !!e.is_free || (f.price !== "free" && e.price_min != null && e.price_min < Number(f.price)))
-    .filter((e) => !f.neighborhoods.length || f.neighborhoods.includes(e.neighborhood ?? ""))
+    .filter((e) => { const p = placeList(f); return !p.length || p.includes(e.neighborhood ?? ""); })
     .filter((e) => !q || [e.title, e.venue_name, e.neighborhood].some((v) => v?.toLowerCase().includes(q)))
     .sort((a, b) => a.start_at.localeCompare(b.start_at));
 

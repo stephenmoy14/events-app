@@ -35,6 +35,9 @@ export function AppliedFilters({ f, day, range, children }: {
       href: go({ times: [], weekendAny: false }),
     });
   }
+  for (const r of f.regions) {
+    chips.push({ key: `r-${r}`, label: `All of ${r}`, href: go({ regions: f.regions.filter((x) => x !== r) }) });
+  }
   for (const h of f.neighborhoods) {
     chips.push({ key: `h-${h}`, label: h, href: go({ neighborhoods: f.neighborhoods.filter((x) => x !== h) }) });
   }
@@ -58,7 +61,7 @@ export function AppliedFilters({ f, day, range, children }: {
         {removable > 1 ? (
           <li>
             <Link
-              href={go({ categories: [], price: "any", times: [], weekendAny: false, neighborhoods: [], q: "" })}
+              href={go({ categories: [], price: "any", times: [], weekendAny: false, neighborhoods: [], regions: [], q: "" })}
               scroll={false}
               className="chip clear-all"
             >

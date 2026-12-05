@@ -11,7 +11,7 @@ import { OpenOnWide, SheetDone } from "./open-on-wide";
 
 /** How many filters beyond "When" are on (for the Filters button badge). */
 export function activeCount(f: Filters): number {
-  return f.categories.length + (f.price !== "any" ? 1 : 0) + (f.times.length ? 1 : 0) + f.neighborhoods.length;
+  return f.categories.length + (f.price !== "any" ? 1 : 0) + (f.times.length ? 1 : 0) + f.neighborhoods.length + f.regions.length;
 }
 
 /**
@@ -129,7 +129,7 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
           {neighborhoods.length > 0 && (
             <fieldset className="section hood-field">
               <legend>Where</legend>
-              <AreaPicker groups={groupAreas(neighborhoods, filters.city)} selected={filters.neighborhoods} example={areaExample(filters.city)} />
+              <AreaPicker groups={groupAreas(neighborhoods, filters.city)} selected={filters.neighborhoods} regions={filters.regions} example={areaExample(filters.city)} />
             </fieldset>
           )}
           </Stable>

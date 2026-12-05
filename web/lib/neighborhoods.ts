@@ -203,3 +203,20 @@ export function areaSuggestions(text: string, city: string = "chicago", max = 6)
   }
   return out;
 }
+
+/** The regions (sides of town, or boroughs) a city's Where filter offers, in order. */
+export function regionNames(city: string = "chicago"): string[] {
+  return cityAreas(city)?.sides.map((s) => s.side) ?? [];
+}
+
+/** All the neighborhoods in a region ("North Side", "Brooklyn"); none if it isn't one. */
+export function regionAreas(region: string, city: string = "chicago"): string[] {
+  return cityAreas(city)?.sides.find((s) => s.side === region)?.areas ?? [];
+}
+
+/** If text names a region ("north side", "Brooklyn"), that region as written. */
+export function regionFor(text: string, city: string = "chicago"): string | null {
+  const t = text.trim().toLowerCase();
+  if (!t) return null;
+  return regionNames(city).find((r) => r.toLowerCase() === t) ?? null;
+}

@@ -128,7 +128,7 @@ export default async function Page({ params, searchParams }: Props) {
               <div className="empty">
                 <h3>Nothing on {name.toLowerCase() === "today" ? "today" : name} with these filters</h3>
                 <p>Pick another day above, or loosen the filters.</p>
-                <Link scroll={false} href={hrefWith(filters, { day, categories: [], price: "any", times: [], weekendAny: false, neighborhoods: [], q: "", limit: PAGE_SIZE })}>
+                <Link scroll={false} href={hrefWith(filters, { day, categories: [], price: "any", times: [], weekendAny: false, neighborhoods: [], regions: [], q: "", limit: PAGE_SIZE })}>
                   Show everything on {name}
                 </Link>
               </div>

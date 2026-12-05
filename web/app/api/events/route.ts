@@ -4,7 +4,7 @@ import { DEFAULT_CITY, isCitySlug } from "@/lib/cities";
 
 /**
  * GET /api/events — one day's events plus per-day counts, with the same query parameters as
- * the page: city, when, from, to, day, cat, price, time, wkend, hood, q, limit.
+ * the page: city, when, from, to, day, cat, price, time, wkend, region, hood, q, limit.
  */
 export async function GET(request: Request) {
   const params = Object.fromEntries(
