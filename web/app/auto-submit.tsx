@@ -19,7 +19,10 @@ export function AutoSubmit({ formId }: { formId: string }) {
   useEffect(() => {
     const form = document.getElementById(formId) as HTMLFormElement | null;
     if (!form) return;
+    // Checkbox clicks wait a moment so a burst of quick clicks becomes one request.
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const go = () => {
+      clearTimeout(timer);
       const params = new URLSearchParams();
       for (const [k, v] of new FormData(form)) if (typeof v === "string" && v !== "") params.append(k, v);
       const base = form.getAttribute("action") || "/";
@@ -31,7 +34,11 @@ export function AutoSubmit({ formId }: { formId: string }) {
       if (t.type === "search" || t.type === "text") return; // search waits for Enter
       // A new date range starts at its first day.
       if (t.name === "when") form.querySelectorAll<HTMLInputElement>("input[data-range]").forEach((i) => (i.disabled = true));
-      go();
+      if (t.type === "checkbox") {
+        clearTimeout(timer);
+        timer = setTimeout(go, 350);
+        document.documentElement.setAttribute("data-loading", "");
+      } else go();
     };
     const onSubmit = (e: SubmitEvent) => {
       e.preventDefault();
@@ -46,6 +53,7 @@ export function AutoSubmit({ formId }: { formId: string }) {
     form.addEventListener("submit", onSubmit);
     form.addEventListener("click", onClick, true);
     return () => {
+      clearTimeout(timer);
       form.removeEventListener("click", onClick, true);
       form.removeEventListener("change", onChange);
       form.removeEventListener("submit", onSubmit);
