@@ -22,7 +22,7 @@ const shots = [
   // Where: whole regions picked (North Side + Downtown) next to a single neighborhood.
   ["mobile-where-regions", phone, "/chicago?when=month&region=North+Side&region=Downtown&hood=Lower+West+Side", false, async (p) => {
     await openSheet(p);
-    await p.evaluate(() => document.querySelector(".hood-field").scrollIntoView({ block: "start" }));
+    await p.evaluate(() => { document.querySelectorAll(".side").forEach((d) => (d.open = true)); document.querySelector(".hood-field").scrollIntoView({ block: "start" }); });
   }],
   ["desktop-where-regions", desktop, "/chicago?when=month&region=North+Side&region=Downtown&hood=Lower+West+Side", false, async (p) => {
     await p.evaluate(() => { document.querySelectorAll(".side").forEach((d) => (d.open = true)); document.querySelector(".hood-field").scrollIntoView({ block: "start" }); });

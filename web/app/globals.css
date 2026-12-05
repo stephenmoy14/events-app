@@ -680,12 +680,10 @@ legend {
 .side > summary::after { content: "▾"; margin-left: auto; font-size: 12px; color: var(--muted); }
 .side[open] > summary::after { content: "▴"; }
 .side .pills { padding-bottom: 10px; }
-.regions { display: grid; gap: 6px; }
-.regions .field-note { margin: 0; }
+.side .select-all { margin: 2px 0 10px; }
 /* A whole region is picked: its neighborhoods show as included but can't be changed one by one. */
 .side.whole .pill input:disabled { cursor: default; }
 .side.whole .pill input:checked + span { opacity: 0.55; }
-.side.whole > .field-note { margin: 0 0 8px; }
 .pill span small { margin-left: 2px; }
 
 /* ---------- search suggestions ---------- */

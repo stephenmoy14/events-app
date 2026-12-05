@@ -4,8 +4,9 @@ import { useMemo, useState } from "react";
 import type { AreaGroup } from "@/lib/neighborhoods";
 
 /**
- * Where: whole regions (sides of town, or boroughs) and neighborhoods by region, with everyday
- * names; pick any number of each. A picked region covers its neighborhoods.
+ * Where: neighborhoods by region (side of town, or borough), with everyday names; pick any
+ * number. Each region has an "All of <region>" box that picks the whole region, which then
+ * covers its neighborhoods.
  */
 export function AreaPicker({ groups, selected, regions = [], example }: {
   groups: AreaGroup[]; selected: string[]; regions?: string[]; example?: string;
@@ -25,24 +26,12 @@ export function AreaPicker({ groups, selected, regions = [], example }: {
     [groups, q],
   );
 
-  const regionChoices = groups.filter((g) => g.side !== "Elsewhere").map((g) => g.side);
-  for (const r of regions) if (!regionChoices.includes(r)) regionChoices.push(r);
+  // A picked region whose section isn't showing (no match for the find box) stays picked.
+  const hiddenRegions = regions.filter((r) => !shown.some((g) => g.side === r));
 
   return (
     <div className="areas">
-      {regionChoices.length > 1 ? (
-        <div className="regions" role="group" aria-label="Whole regions">
-          <p className="field-note">Pick whole areas, or open one below for single neighborhoods.</p>
-          <div className="pills wrap">
-            {regionChoices.map((r) => (
-              <label key={r} className="pill">
-                <input type="checkbox" name="region" value={r} defaultChecked={regions.includes(r)} />
-                <span>{r}</span>
-              </label>
-            ))}
-          </div>
-        </div>
-      ) : null}
+      {hiddenRegions.map((r) => <input key={r} type="hidden" name="region" value={r} />)}
       <label htmlFor="area-find" className="visually-hidden">Find a neighborhood</label>
       <input
         id="area-find"
@@ -63,7 +52,12 @@ export function AreaPicker({ groups, selected, regions = [], example }: {
               {g.side}
               {whole ? <span className="badge">All</span> : picked ? <span className="badge">{picked}</span> : null}
             </summary>
-            {whole ? <p className="field-note">All of {g.side} is picked. Untick it above to choose single neighborhoods.</p> : null}
+            {g.side !== "Elsewhere" ? (
+              <label className="switch select-all">
+                <input type="checkbox" name="region" value={g.side} defaultChecked={whole} />
+                <span>All of {g.side}</span>
+              </label>
+            ) : null}
             <div className="pills wrap">
               {g.areas.map((a) => (
                 <label key={a.name} className="pill">
