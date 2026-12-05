@@ -44,7 +44,7 @@ const shots = [
   ["mobile-where-all-stays-open", phone, "/chicago?when=month", false, async (p) => {
     await openSheet(p);
     await p.evaluate(() => document.querySelector(".hood-field").scrollIntoView({ block: "start" }));
-    const side = p.locator("details.side", { hasText: "North Side" });
+    const side = p.locator("details.side").filter({ has: p.locator("summary", { hasText: /^North Side/ }) });
     await side.locator("summary").click();
     await side.locator(".select-all").click();
     await p.waitForTimeout(3000);
