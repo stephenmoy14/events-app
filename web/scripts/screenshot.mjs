@@ -40,6 +40,26 @@ const shots = [
     const on = await p.$$eval(".side input[name=hood]:checked", (xs) => xs.map((x) => x.value));
     console.log("quick-click check:", JSON.stringify(on), "url:", p.url());
   }],
+  // Ticking "All of North Side" keeps the section open after the page updates.
+  ["mobile-where-all-stays-open", phone, "/chicago?when=month", false, async (p) => {
+    await openSheet(p);
+    await p.evaluate(() => document.querySelector(".hood-field").scrollIntoView({ block: "start" }));
+    const side = p.locator("details.side").filter({ has: p.locator("summary", { hasText: /^North Side/ }) });
+    await side.locator("summary").click();
+    await side.locator(".select-all").click();
+    await p.waitForTimeout(3000);
+    console.log("all-stays-open check:", await side.evaluate((d) => d.open), "url:", p.url());
+  }],
+  // Two chips removed quickly: both go right away, and both stay gone once the page settles.
+  ["desktop-chips-quick", desktop, "/chicago?when=week&cat=music&cat=comedy&price=20", false, async (p) => {
+    await p.click(".applied a[aria-label='Remove Music']");
+    await p.waitForTimeout(80);
+    await p.click(".applied a[aria-label='Remove Comedy']");
+    const right = await p.$$eval(".applied .chip", (xs) => xs.map((x) => x.textContent.trim()));
+    await p.waitForTimeout(3000);
+    const after = await p.$$eval(".applied .chip", (xs) => xs.map((x) => x.textContent.trim()));
+    console.log("chips-quick check:", JSON.stringify({ right, after }), "url:", p.url());
+  }],
   ["desktop-where-regions", desktop, "/chicago?when=month&region=North+Side&region=Downtown&hood=Lower+West+Side", false, async (p) => {
     await p.evaluate(() => { document.querySelectorAll(".side").forEach((d) => (d.open = true)); document.querySelector(".hood-field").scrollIntoView({ block: "start" }); });
   }],
