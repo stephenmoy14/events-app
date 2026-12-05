@@ -19,6 +19,14 @@ const shots = [
   ["mobile-filtered", phone, "/chicago?when=week&cat=music&price=20&time=evening&wkend=1", false],
   ["mobile-sheet", phone, "/chicago?when=week&cat=music", false, openSheet],
   ["mobile-sheet-lower", phone, "/chicago?when=week&cat=music", false, async (p) => { await openSheet(p); await p.evaluate(() => document.querySelector(".sheet-body").scrollTo(0, 700)); }],
+  // Where: whole regions picked (North Side + Downtown) next to a single neighborhood.
+  ["mobile-where-regions", phone, "/chicago?when=month&region=North+Side&region=Downtown&hood=Lower+West+Side", false, async (p) => {
+    await openSheet(p);
+    await p.evaluate(() => document.querySelector(".hood-field").scrollIntoView({ block: "start" }));
+  }],
+  ["desktop-where-regions", desktop, "/chicago?when=month&region=North+Side&region=Downtown&hood=Lower+West+Side", false, async (p) => {
+    await p.evaluate(() => { document.querySelectorAll(".side").forEach((d) => (d.open = true)); document.querySelector(".hood-field").scrollIntoView({ block: "start" }); });
+  }],
   ["mobile-custom-sheet", phone, "/chicago?when=custom&from=__DAY2__&to=__DAY6__", false, openSheet],
   ["mobile-login", phone, "/login", false],
   ["mobile-pick-city", phone, "/?pick=1", false],
