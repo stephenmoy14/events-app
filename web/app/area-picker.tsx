@@ -47,18 +47,21 @@ export function AreaPicker({ groups, selected, regions = [], example }: {
       {shown.map((g) => {
         const whole = regions.includes(g.side);
         const picked = g.areas.filter((a) => selected.includes(a.name)).length;
-        return <Side key={g.side} group={g} whole={whole} picked={picked} selected={selected} open={!!q || picked > 0} />;
+        return <Side key={g.side} group={g} whole={whole} picked={picked} selected={selected} open={picked > 0} searching={!!q} />;
       })}
     </div>
   );
 }
 
-function Side({ group: g, whole, picked, selected, open }: {
-  group: AreaGroup; whole: boolean; picked: number; selected: string[]; open: boolean;
+function Side({ group: g, whole, picked, selected, open, searching }: {
+  group: AreaGroup; whole: boolean; picked: number; selected: string[]; open: boolean; searching: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const all = useRef<HTMLInputElement>(null);
   const [badge, setBadge] = useState<string | null>(whole ? "All" : picked ? String(picked) : null);
+  // Open or closed is decided once; after that it's the visitor's. (Ticking "All of" used to close
+  // the section: the region replaced its neighborhoods in the URL, so the count went to zero.)
+  const [startOpen] = useState(open || whole);
 
   // Keep the "All of" box in step with the neighborhoods: ticked when all are, a dash when some are.
   const sync = () => {
@@ -78,7 +81,7 @@ function Side({ group: g, whole, picked, selected, open }: {
   };
 
   return (
-    <details className="side" open={open}>
+    <details className="side" open={startOpen || searching}>
       <summary>
         {g.side}
         {badge ? <span className="badge">{badge}</span> : null}
