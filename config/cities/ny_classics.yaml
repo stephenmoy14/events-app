@@ -15,6 +15,9 @@ classics:
   type: eat
   area: Lower East Side
   address: 205 E Houston St
+  lat: 40.722343
+  lon: -73.987353
+  community_area: "Lower East Side"
   since: 1888
   why: The Lower East Side deli where pastrami is still hand-carved to order. Take a ticket at the door and don't lose it.
   tips: [Tip your cutter and you'll get a taste while you wait, Cash and cards both work]
@@ -26,6 +29,9 @@ classics:
   type: eat
   area: Lower East Side
   address: 179 E Houston St
+  lat: 40.722583
+  lon: -73.988192
+  community_area: "Lower East Side"
   since: 1914
   why: An "appetizing" shop run by the same family for four generations, with smoked fish, bagels and caviar behind a long counter.
   tips: [Take a number at the door, The café on Orchard St has table service]
@@ -37,6 +43,9 @@ classics:
   type: eat
   area: Lower East Side
   address: 137 E Houston St
+  lat: 40.723186
+  lon: -73.990131
+  community_area: "Lower East Side"
   since: 1910
   why: Baked knishes from a tiny storefront that has barely changed in a century, with a dumbwaiter still bringing them up from the basement ovens.
   tips: [Try the potato or kasha knish, Small seating area]
@@ -48,6 +57,9 @@ classics:
   type: eat
   area: Lower East Side
   address: 367 Grand St
+  lat: 40.716407
+  lon: -73.988787
+  community_area: "Lower East Side"
   since: 1936
   why: The oldest bialy bakery in the country, still turning out the onion-topped rolls that came over from Białystok.
   tips: [Get them warm in the morning]
@@ -59,6 +71,9 @@ classics:
   type: eat
   area: Lower East Side
   address: 108 Rivington St
+  lat: 40.720052
+  lon: -73.987896
+  community_area: "Lower East Side"
   since: 1937
   why: A narrow shop stacked floor to ceiling with candy, including brands that disappeared from other stores decades ago.
   ages: all
@@ -69,6 +84,9 @@ classics:
   type: eat
   area: East Village
   address: 144 2nd Ave
+  lat: 40.728977
+  lon: -73.986998
+  community_area: "East Village"
   since: 1954
   why: The East Village's Ukrainian diner, serving pierogi, borscht and challah French toast around the clock for generations of neighbors.
   tips: [Late-night pierogi is a neighborhood tradition]
@@ -80,6 +98,9 @@ classics:
   type: eat
   area: East Village
   address: 342 E 11th St
+  lat: 40.729472
+  lon: -73.984482
+  community_area: "East Village"
   since: 1894
   why: An Italian pastry shop with long glass cases of cannoli, cheesecake and rainbow cookies, and a back room that feels like old New York.
   tips: [Expect a line around the holidays]
@@ -91,6 +112,9 @@ classics:
   type: eat
   area: Little Italy
   address: 195 Grand St
+  lat: 40.719102
+  lon: -73.997065
+  community_area: "SoHo-Little Italy-Hudson Square"
   since: 1892
   why: Little Italy's long-running pastry café, known for cannoli and espresso since the neighborhood was mostly Italian.
   website: https://www.ferrarabakery.com
@@ -101,6 +125,9 @@ classics:
   type: eat
   area: Little Italy
   address: 200 Grand St
+  lat: 40.719229
+  lon: -73.996653
+  community_area: "SoHo-Little Italy-Hudson Square"
   since: 1925
   why: A family Italian grocery where the staff will cut you a taste of every cheese and ham before you choose.
   tips: [Take a number; it's worth the wait]
@@ -112,6 +139,9 @@ classics:
   type: eat
   area: Nolita
   address: 32 Spring St
+  lat: 40.721593
+  lon: -73.995615
+  community_area: "SoHo-Little Italy-Hudson Square"
   since: 1905
   why: Often called the country's first licensed pizzeria, still baking coal-oven pies on Spring Street.
   tips: [Whole pies only, no slices]
@@ -123,6 +153,9 @@ classics:
   type: eat
   area: Greenwich Village
   address: 278 Bleecker St
+  lat: 40.73161
+  lon: -74.003342
+  community_area: "West Village"
   since: 1929
   why: Coal-oven pizza in wooden booths carved with nearly a century of initials.
   tips: [Whole pies only, no slices]
@@ -134,6 +167,9 @@ classics:
   type: eat
   area: Greenwich Village
   address: 7 Carmine St
+  lat: 40.730567
+  lon: -74.002092
+  community_area: "West Village"
   since: 1975
   why: The standard for a plain New York slice, folded and eaten standing up on the sidewalk.
   website: https://www.joespizzanyc.com
@@ -144,6 +180,9 @@ classics:
   type: eat
   area: Greenwich Village
   address: 260 Bleecker St
+  lat: 40.731122
+  lon: -74.003083
+  community_area: "West Village"
   since: 1900
   why: A pork store turned Italian deli known for its sausages, rice balls and hefty hero sandwiches.
   ages: all
@@ -153,6 +192,9 @@ classics:
   type: eat
   area: Greenwich Village
   address: 254 Bleecker St
+  lat: 40.731005
+  lon: -74.003025
+  community_area: "West Village"
   since: 1940
   why: A Bleecker Street cheese shop with aging caves below, where the staff happily explain what you're tasting.
   website: https://www.murrayscheese.com
@@ -163,6 +205,9 @@ classics:
   type: eat
   area: Greenwich Village
   address: 119 MacDougal St
+  lat: 40.730322
+  lon: -74.000362
+  community_area: "Greenwich Village"
   since: 1927
   why: A dim Village café full of old paintings, said to have brought cappuccino to America, with its original espresso machine still on display.
   website: https://www.caffereggio.com
@@ -173,6 +218,9 @@ classics:
   type: eat
   area: Greenwich Village
   address: 113 MacDougal St
+  lat: 40.729965
+  lon: -74.00063
+  community_area: "Greenwich Village"
   since: 1937
   why: A Village tavern from the bohemian days, now a bistro famous for its burger, with caricatures of old regulars on the walls.
   tips: [Book ahead]
@@ -184,6 +232,9 @@ classics:
   type: eat
   area: West Village
   address: 331 W 4th St
+  lat: 40.738038
+  lon: -74.003766
+  community_area: "West Village"
   since: 1966
   why: A dark, unfussy West Village bar-and-grill whose burger on a paper plate has a cult following.
   tips: [Cash is easiest]
@@ -194,6 +245,9 @@ classics:
   type: eat
   area: Midtown
   address: 89 E 42nd St
+  lat: 40.752694
+  lon: -73.977253
+  community_area: "East Midtown-Turtle Bay"
   since: 1913
   why: Under the tiled vaults of Grand Central's lower level, serving oysters and pan roasts to commuters for over a century.
   tips: [Sit at the counter for pan roast, Stand by the arches outside to try the whispering gallery]
@@ -205,6 +259,9 @@ classics:
   type: eat
   area: Herald Square
   address: 72 W 36th St
+  lat: 40.750773
+  lon: -73.986409
+  community_area: "Midtown-Times Square"
   since: 1885
   why: A chophouse whose ceilings are lined with thousands of old clay pipes once checked by members, and famous for its mutton chop.
   tips: [Book ahead, The pub room is more casual]
@@ -216,6 +273,9 @@ classics:
   type: eat
   area: Theater District
   address: 228 W 52nd St
+  lat: 40.762853
+  lon: -73.983832
+  community_area: "Midtown-Times Square"
   since: 1927
   why: A Theater District steakhouse that opened as a Prohibition speakeasy, with beef aging in a glass-front meat locker you can see from the street.
   website: https://www.gallaghersnysteakhouse.com
@@ -226,6 +286,9 @@ classics:
   type: eat
   area: Theater District
   address: 234 W 44th St
+  lat: 40.757755
+  lon: -73.987616
+  community_area: "Midtown-Times Square"
   since: 1921
   why: The Broadway restaurant whose walls are covered in caricatures of stars, a pre-theater and opening-night tradition.
   website: https://www.sardis.com
@@ -236,6 +299,9 @@ classics:
   type: eat
   area: Meatpacking District
   address: 56 9th Ave
+  lat: 40.741267
+  lon: -74.004904
+  community_area: "Chelsea-Hudson Yards"
   since: 1868
   why: One of the city's oldest steakhouses, from the days when the Meatpacking District really packed meat.
   website: https://www.theoldhomesteadsteakhouse.com
@@ -246,6 +312,9 @@ classics:
   type: eat
   area: Upper West Side
   address: 541 Amsterdam Ave
+  lat: 40.787965
+  lon: -73.974554
+  community_area: "Upper West Side (Central)"
   since: 1908
   why: The "Sturgeon King" of the Upper West Side, serving smoked fish and eggs with onions in a dining room that hasn't changed in decades.
   tips: [Weekend brunch lines are long]
@@ -257,6 +326,9 @@ classics:
   type: eat
   area: Upper West Side
   address: 2245 Broadway
+  lat: 40.784902
+  lon: -73.979667
+  community_area: "Upper West Side (Central)"
   since: 1934
   why: The Upper West Side's food emporium, crowded with smoked fish, coffee, cheese and a cookware floor upstairs.
   website: https://www.zabars.com
@@ -267,6 +339,9 @@ classics:
   type: eat
   area: Upper West Side
   address: 2090 Broadway
+  lat: 40.778377
+  lon: -73.981575
+  community_area: "Upper West Side-Lincoln Square"
   since: 1973
   why: Hot dogs and papaya drink at a stand-up counter, a cheap New York meal at any hour.
   ages: all
@@ -276,6 +351,9 @@ classics:
   type: eat
   area: Upper East Side
   address: 1226 Lexington Ave
+  lat: 40.77751
+  lon: -73.957216
+  community_area: "Upper East Side-Carnegie Hill"
   since: 1925
   why: A real luncheonette with a soda fountain, hand-mixed egg creams and lime rickeys poured at the counter.
   website: https://www.lexingtoncandyshop.net
@@ -286,6 +364,9 @@ classics:
   type: eat
   area: Upper East Side
   address: 225 E 60th St
+  lat: 40.761802
+  lon: -73.964938
+  community_area: "Upper East Side-Lenox Hill-Roosevelt Island"
   since: 1954
   why: A whimsical dessert parlor known for its frozen hot chocolate and over-the-top sundaes.
   tips: [Reserve ahead, especially on weekends]
@@ -297,6 +378,9 @@ classics:
   type: eat
   area: Morningside Heights
   address: 1030 Amsterdam Ave
+  lat: 40.803562
+  lon: -73.963683
+  community_area: "Morningside Heights"
   since: 1961
   why: A Columbia-area café where students linger for hours over strudel and coffee across from the Cathedral of St. John the Divine.
   tips: [Cash only, Laptops are discouraged at busy times]
@@ -307,6 +391,9 @@ classics:
   type: eat
   area: Harlem
   address: 328 Malcolm X Blvd
+  lat: 40.808628
+  lon: -73.944519
+  community_area: "Harlem (North)"
   since: 1962
   why: The "Queen of Soul Food" opened this Harlem restaurant with a few stools; it's now a landmark for fried chicken, smothered pork chops and gospel brunch.
   tips: [Sunday gospel brunch is the classic visit]
@@ -318,6 +405,9 @@ classics:
   type: eat
   area: East Harlem
   address: 2287 1st Ave
+  lat: 40.797121
+  lon: -73.9348
+  community_area: "East Harlem (North)"
   since: 1933
   why: An East Harlem coal-oven pizzeria with a takeout slice window, one of the original New York pizza makers.
   ages: all
@@ -327,6 +417,9 @@ classics:
   type: eat
   area: Chinatown
   address: 13 Doyers St
+  lat: 40.714459
+  lon: -73.998197
+  community_area: "Chinatown-Two Bridges"
   since: 1920
   why: Chinatown's oldest dim sum parlor, tucked into the bend of Doyers Street with red booths and a retro look.
   tips: [Order the original egg roll]
@@ -338,6 +431,9 @@ classics:
   type: eat
   area: Chinatown
   address: 17 Mott St
+  lat: 40.714289
+  lon: -73.998868
+  community_area: "Chinatown-Two Bridges"
   since: 1938
   why: A basement Cantonese-American spot open late, its walls covered in dollar bills and photos from decades of night owls.
   ages: all
@@ -347,6 +443,9 @@ classics:
   type: eat
   area: Downtown Brooklyn
   address: 386 Flatbush Ave Ext, Brooklyn, NY
+  lat: 40.690145
+  lon: -73.981989
+  community_area: "Downtown Brooklyn-DUMBO-Boerum Hill"
   since: 1950
   why: The Brooklyn diner that made its name on cheesecake, with a neon sign at the corner of Flatbush and DeKalb.
   website: https://www.juniorscheesecake.com
@@ -357,6 +456,9 @@ classics:
   type: eat
   area: Williamsburg
   address: 178 Broadway, Brooklyn, NY
+  lat: 40.709866
+  lon: -73.962556
+  community_area: "Williamsburg"
   since: 1887
   why: A beer-hall steakhouse under the Williamsburg Bridge, serving porterhouse for two since the 1800s.
   tips: [Book well ahead, Lunch is easier to get into]
@@ -368,6 +470,9 @@ classics:
   type: eat
   area: Coney Island
   address: 1524 Neptune Ave, Brooklyn, NY
+  lat: 40.578786
+  lon: -73.983803
+  community_area: "Coney Island-Sea Gate"
   since: 1924
   why: Coney Island's coal-oven pizzeria, among the oldest continuously run by one family in the country.
   tips: [Whole pies only, Check hours before going]
@@ -379,6 +484,9 @@ classics:
   type: eat
   area: Coney Island
   address: 1310 Surf Ave, Brooklyn, NY
+  lat: 40.575301
+  lon: -73.981469
+  community_area: "Coney Island-Sea Gate"
   since: 1916
   why: The hot dog stand at Surf and Stillwell that grew up with Coney Island; the July 4th eating contest happens out front.
   website: https://nathansfamous.com
@@ -389,6 +497,9 @@ classics:
   type: eat
   area: Gravesend
   address: 2725 86th St, Brooklyn, NY
+  lat: 40.594724
+  lon: -73.981313
+  community_area: "Gravesend (West)"
   since: 1939
   why: Square slices with the sauce on top of the cheese, then spumoni at the outdoor tables, a south Brooklyn summer ritual.
   website: https://www.spumonigardens.com
@@ -399,6 +510,9 @@ classics:
   type: eat
   area: Midwood
   address: 1424 Avenue J, Brooklyn, NY
+  lat: 40.625047
+  lon: -73.961495
+  community_area: "Midwood"
   since: 1965
   why: A Midwood pizzeria famous for slices finished with fresh basil and olive oil, a pilgrimage for pizza lovers.
   tips: [Expect a wait]
@@ -410,6 +524,9 @@ classics:
   type: eat
   area: Red Hook
   address: 379 Columbia St, Brooklyn, NY
+  lat: 40.678983
+  lon: -74.005444
+  community_area: "Carroll Gardens-Cobble Hill-Gowanus-Red Hook"
   since: 1922
   why: A Red Hook sandwich counter that fed dockworkers, known for enormous Italian heroes like the roast beef with fried eggplant.
   website: https://www.defontesofbrooklyn.com
@@ -420,6 +537,9 @@ classics:
   type: eat
   area: Brooklyn Heights
   address: 187 Atlantic Ave, Brooklyn, NY
+  lat: 40.690145
+  lon: -73.993397
+  community_area: "Brooklyn Heights"
   since: 1948
   why: A Middle Eastern market on Atlantic Avenue with bins of nuts, spices, dried fruit and olives, and a prepared-food counter.
   website: https://sahadis.com
@@ -430,6 +550,9 @@ classics:
   type: eat
   area: Cobble Hill
   address: 298 Court St, Brooklyn, NY
+  lat: 40.684032
+  lon: -73.995267
+  community_area: "Carroll Gardens-Cobble Hill-Gowanus-Red Hook"
   since: 1948
   why: An Italian bakery in Cobble Hill with cannoli, sfogliatelle and Italian ices in summer.
   ages: all
@@ -439,6 +562,9 @@ classics:
   type: eat
   area: Greenpoint
   address: 727 Manhattan Ave, Brooklyn, NY
+  lat: 40.726067
+  lon: -73.95223
+  community_area: "Greenpoint"
   since: 1953
   why: A Greenpoint donut counter with stools, servers in mint-green uniforms and some of the best old-fashioned donuts in the city.
   tips: [Cash only]
@@ -449,6 +575,9 @@ classics:
   type: eat
   area: Sheepshead Bay
   address: 3432 Nostrand Ave, Brooklyn, NY
+  lat: 40.60026
+  lon: -73.942096
+  community_area: "Sheepshead Bay-Manhattan Beach-Gerritsen Beach"
   since: 1938
   why: A roadside roast beef house where the sandwich comes double-dipped in its own broth.
   ages: all
@@ -458,6 +587,9 @@ classics:
   type: eat
   area: Sheepshead Bay
   address: 2017 Emmons Ave, Brooklyn, NY
+  lat: 40.583897
+  lon: -73.947646
+  community_area: "Sheepshead Bay-Manhattan Beach-Gerritsen Beach"
   since: 1964
   why: A Sheepshead Bay seafood spot across from the fishing boats, known for its fried calamari and spicy red sauce.
   website: https://www.randazzosclambar.nyc
@@ -469,6 +601,9 @@ classics:
   tags: [neighborhood]
   area: Belmont
   address: 2344 Arthur Ave, Bronx, NY
+  lat: 40.8543
+  lon: -73.888464
+  community_area: "Belmont"
   since: 1940
   why: An indoor market built to get pushcarts off the street, still full of Italian butchers, cheesemongers and Mike's Deli.
   tips: [Closed Sundays]
@@ -479,6 +614,9 @@ classics:
   type: eat
   area: Belmont
   address: 622 E 187th St, Bronx, NY
+  lat: 40.855029
+  lon: -73.886806
+  community_area: "Belmont"
   since: 1912
   why: A Belmont pastry shop with cannoli, Italian ices and cookies, a stop on any Arthur Avenue visit.
   ages: all
@@ -488,6 +626,9 @@ classics:
   type: eat
   area: Corona
   address: 52-02 108th St, Corona, NY
+  lat: 40.743096
+  lon: -73.855153
+  community_area: "Corona"
   since: 1944
   why: A Queens corner stand scooping dozens of flavors of Italian ice, a summer stop after a game at Citi Field.
   months: [4, 5, 6, 7, 8, 9, 10]
@@ -498,6 +639,9 @@ classics:
   type: eat
   area: Forest Hills
   address: 105-29 Metropolitan Ave, Forest Hills, NY
+  lat: 40.709998
+  lon: -73.847341
+  community_area: "Forest Hills"
   since: 1909
   why: An ice cream parlor with a marble counter and homemade syrups, little changed in over a century.
   tips: [Cash only]
@@ -508,6 +652,9 @@ classics:
   type: eat
   area: Ridgewood
   address: 905 Seneca Ave, Ridgewood, NY
+  lat: 40.70071
+  lon: -73.903748
+  community_area: "Ridgewood"
   since: 1934
   why: A German bakery from Ridgewood's old immigrant days, known for its crumb cake and strudel.
   ages: all
@@ -517,6 +664,9 @@ classics:
   type: eat
   area: Port Richmond
   address: 524 Port Richmond Ave, Staten Island, NY
+  lat: 40.630165
+  lon: -74.140163
+  community_area: "Port Richmond"
   since: 1937
   why: A Staten Island tavern famous for thin, crisp pizza, especially the "MOR" with meatballs, onions and ricotta.
   website: https://www.deninos.com
@@ -527,6 +677,9 @@ classics:
   type: eat
   area: Port Richmond
   address: 501 Port Richmond Ave, Staten Island, NY
+  lat: 40.63039
+  lon: -74.139552
+  community_area: "Port Richmond"
   since: 1949
   why: The Staten Island original of a local favorite, with dozens of ice and cream ice flavors.
   months: [3, 4, 5, 6, 7, 8, 9, 10]
@@ -537,6 +690,9 @@ classics:
   type: eat
   area: Morningside Heights
   address: 2880 Broadway
+  lat: 40.805451
+  lon: -73.965416
+  community_area: "Morningside Heights"
   since: 1940
   why: A Columbia-area diner whose neon sign became famous on TV; inside it's an honest, friendly coffee shop.
   ages: all
@@ -547,6 +703,9 @@ classics:
   tags: [neighborhood]
   area: Lower East Side
   address: 88 Essex St
+  lat: 40.717924
+  lon: -73.988051
+  community_area: "Lower East Side"
   since: 1940
   why: A city-run market from the La Guardia era, now in a new building, with dozens of vendors selling everything from cheese to Puerto Rican food.
   website: https://www.essexmarket.nyc
@@ -557,6 +716,9 @@ classics:
   type: eat
   area: Chelsea
   address: 75 9th Ave
+  lat: 40.742051
+  lon: -74.004897
+  community_area: "Chelsea-Hudson Yards"
   since: 1997
   why: A food hall inside the old Nabisco factory where the Oreo was first made, with bakeries, seafood and shops under brick arches.
   website: https://www.chelseamarket.com
@@ -569,6 +731,9 @@ classics:
   type: drink
   area: East Village
   address: 15 E 7th St
+  lat: 40.728761
+  lon: -73.989702
+  community_area: "East Village"
   since: 1854
   why: One of the city's oldest saloons, with sawdust floors, walls of memorabilia and two choices of beer, light or dark.
   tips: [Beer comes two mugs at a time, Cash only]
@@ -580,6 +745,9 @@ classics:
   type: drink
   area: Gramercy
   address: 129 E 18th St
+  lat: 40.736506
+  lon: -73.986711
+  community_area: "Gramercy"
   since: 1864
   why: A Gramercy tavern that stayed open through Prohibition disguised as a flower shop; O. Henry is said to have written in a booth here.
   website: https://www.petestavern.com
@@ -591,6 +759,9 @@ classics:
   tags: [see]
   area: Financial District
   address: 54 Pearl St
+  lat: 40.703394
+  lon: -74.011335
+  community_area: "Financial District-Battery Park City"
   since: 1762
   why: The tavern where George Washington said farewell to his officers in 1783, with a museum upstairs and a pub below.
   tips: [The museum upstairs is open to all ages]
@@ -602,6 +773,9 @@ classics:
   type: drink
   area: West Village
   address: 567 Hudson St
+  lat: 40.735694
+  lon: -74.006183
+  community_area: "West Village"
   since: 1880
   why: A West Village tavern long favored by writers and poets, Dylan Thomas among them.
   ages: 21+
@@ -611,6 +785,9 @@ classics:
   type: drink
   area: Midtown East
   address: 915 3rd Ave
+  lat: 40.758983
+  lon: -73.96823
+  community_area: "East Midtown-Turtle Bay"
   since: 1884
   why: A two-story brick saloon that held its ground while Midtown towers rose around it, famous for its burgers.
   website: https://pjclarkes.com
@@ -621,6 +798,9 @@ classics:
   type: drink
   area: Flatiron
   address: 45 E 18th St
+  lat: 40.737594
+  lon: -73.989158
+  community_area: "Midtown South-Flatiron-Union Square"
   since: 1892
   why: A long mahogany bar, tin ceilings and booths near Union Square, little changed since the 1890s.
   website: https://www.oldtownbar.com
@@ -631,6 +811,9 @@ classics:
   type: drink
   area: SoHo
   address: 94 Prince St
+  lat: 40.724607
+  lon: -73.99875
+  community_area: "SoHo-Little Italy-Hudson Square"
   since: 1922
   why: A SoHo corner bar in a building that has served drinks since the 1840s, with boxing photos on the walls and a solid burger.
   ages: 21+
@@ -640,6 +823,9 @@ classics:
   type: drink
   area: West Village
   address: 159 W 10th St
+  lat: 40.734536
+  lon: -74.00163
+  community_area: "West Village"
   since: 1864
   why: One of the city's oldest bars and a landmark of gay history, where a 1966 "Sip-In" challenged rules against serving gay customers.
   website: https://www.juliusbarny.com
@@ -650,6 +836,9 @@ classics:
   type: drink
   area: Hudson Square
   address: 326 Spring St
+  lat: 40.725903
+  lon: -74.009487
+  community_area: "SoHo-Little Italy-Hudson Square"
   since: 1817
   why: A bar in a Federal-style house built when the Hudson River came up to its door.
   ages: 21+
@@ -659,6 +848,9 @@ classics:
   type: drink
   area: Upper East Side
   address: 35 E 76th St
+  lat: 40.774256
+  lon: -73.962989
+  community_area: "Upper East Side-Carnegie Hill"
   since: 1947
   why: A piano bar in the Carlyle Hotel with walls painted by the illustrator of the Madeline books.
   tips: [Live piano most evenings, There's a cover charge for music at night]
@@ -669,6 +861,9 @@ classics:
   type: drink
   area: Astoria
   address: 29-19 24th Ave, Astoria, NY
+  lat: 40.772953
+  lon: -73.915793
+  community_area: "Astoria (North)-Ditmars-Steinway"
   since: 1910
   why: The city's oldest beer garden, run by a Czech and Slovak association, with long tables under the trees.
   months: [4, 5, 6, 7, 8, 9, 10]
@@ -680,6 +875,9 @@ classics:
   type: drink
   area: Woodhaven
   address: 87-48 78th St, Woodhaven, NY
+  lat: 40.689816
+  lon: -73.863701
+  community_area: "Woodhaven"
   since: 1829
   why: A Woodhaven tavern that claims to be the oldest continuously operating bar in the city, saved by its neighbors when it nearly closed.
   ages: 21+
@@ -689,6 +887,9 @@ classics:
   type: drink
   area: Brooklyn Heights
   address: 73 Atlantic Ave, Brooklyn, NY
+  lat: 40.691386
+  lon: -73.997921
+  community_area: "Brooklyn Heights"
   since: 1939
   why: An old longshoremen's bar decorated with ship models and nautical keepsakes from the Brooklyn waterfront.
   ages: 21+
@@ -698,6 +899,9 @@ classics:
   type: drink
   area: Windsor Terrace
   address: 215 Prospect Park W, Brooklyn, NY
+  lat: 40.660199
+  lon: -73.980226
+  community_area: "Windsor Terrace-South Slope"
   since: 1933
   why: A Windsor Terrace Irish bar that famously serves beer in quart containers, a neighborhood fixture since the end of Prohibition.
   ages: 21+
@@ -709,6 +913,9 @@ classics:
   type: music
   area: West Village
   address: 178 7th Ave S
+  lat: 40.73602
+  lon: -74.001639
+  community_area: "West Village"
   since: 1935
   why: A wedge-shaped basement jazz club where Coltrane, Bill Evans and Sonny Rollins recorded famous live albums.
   tips: [Two sets a night, Reserve ahead]
@@ -720,6 +927,9 @@ classics:
   type: music
   area: Greenwich Village
   address: 131 W 3rd St
+  lat: 40.730832
+  lon: -74.000725
+  community_area: "Greenwich Village"
   since: 1981
   why: A Village jazz club that books big names in a close room, with late-night sets for night owls.
   website: https://www.bluenotejazz.com
@@ -730,6 +940,9 @@ classics:
   type: music
   area: Theater District
   address: 315 W 44th St
+  lat: 40.759006
+  lon: -73.989684
+  community_area: "Hell's Kitchen"
   since: 1949
   why: Named for Charlie Parker; the original opened on Broadway in 1949, and its Theater District home keeps the big-band tradition going.
   website: https://www.birdlandjazz.com
@@ -740,6 +953,9 @@ classics:
   type: music
   area: West Village
   address: 183 W 10th St
+  lat: 40.734381
+  lon: -74.00273
+  community_area: "West Village"
   since: 1994
   why: A small basement club with music from early evening into the early morning and young players sitting in late.
   website: https://www.smallslive.com
@@ -750,6 +966,9 @@ classics:
   type: music
   area: Harlem
   address: 253 W 125th St
+  lat: 40.810089
+  lon: -73.949995
+  community_area: "Harlem (South)"
   since: 1934
   why: The Harlem theater where Ella Fitzgerald, James Brown and countless others got their start; Amateur Night still runs on Wednesdays.
   tips: [Rub the Tree of Hope stump on stage for luck]
@@ -762,6 +981,9 @@ classics:
   tags: [architecture]
   area: Midtown
   address: 881 7th Ave
+  lat: 40.764881
+  lon: -73.980276
+  community_area: "Midtown-Times Square"
   since: 1891
   why: The concert hall every musician dreams of playing, famous for its warm acoustics. Tchaikovsky conducted on opening night.
   tips: [Look for rush and student tickets]
@@ -773,6 +995,9 @@ classics:
   type: music
   area: Lincoln Center
   address: 30 Lincoln Center Plaza
+  lat: 40.772576
+  lon: -73.984069
+  community_area: "Upper West Side-Lincoln Square"
   since: 1883
   why: One of the world's great opera houses, with Chagall murals in the lobby and crystal chandeliers that rise before the curtain.
   tips: [Rush tickets are released online for many performances]
@@ -786,6 +1011,9 @@ classics:
   tags: [architecture]
   area: Midtown
   address: 1260 6th Ave
+  lat: 40.759812
+  lon: -73.979279
+  community_area: "Midtown-Times Square"
   since: 1932
   why: An Art Deco palace with a sunset-shaped proscenium, home of the Rockettes' Christmas show.
   website: https://www.msg.com/radio-city-music-hall
@@ -796,6 +1024,9 @@ classics:
   type: music
   area: Upper West Side
   address: 2124 Broadway
+  lat: 40.78049
+  lon: -73.981131
+  community_area: "Upper West Side (Central)"
   since: 1929
   why: A gilded 1920s movie palace on the Upper West Side, now one of the city's favorite concert halls.
   website: https://www.msg.com/beacon-theatre
@@ -807,6 +1038,9 @@ classics:
   tags: [architecture]
   area: Flatbush
   address: 1027 Flatbush Ave, Brooklyn, NY
+  lat: 40.64601
+  lon: -73.957356
+  community_area: "Flatbush"
   since: 1929
   why: A restored Loew's "wonder theater" in Flatbush, sat empty for decades before reopening in 2015 as a concert hall.
   website: https://www.kingstheatre.com
@@ -818,6 +1052,9 @@ classics:
   tags: [experience]
   area: Fort Greene
   address: 30 Lafayette Ave, Brooklyn, NY
+  lat: 40.686422
+  lon: -73.977849
+  community_area: "Fort Greene"
   since: 1861
   why: The country's oldest performing arts center, known for adventurous theater, dance and music, plus a cinema.
   website: https://www.bam.org
@@ -829,6 +1066,9 @@ classics:
   tags: [experience]
   area: East Village
   address: 236 E 3rd St
+  lat: 40.722044
+  lon: -73.981786
+  community_area: "East Village"
   since: 1973
   why: A home for Puerto Rican and New York poets since the 1970s, with poetry slams, jazz and open mics.
   website: https://www.nuyorican.org
@@ -839,6 +1079,9 @@ classics:
   type: music
   area: DUMBO
   address: 2 Old Fulton St, Brooklyn, NY
+  lat: 40.703187
+  lon: -73.994706
+  community_area: "Downtown Brooklyn-DUMBO-Boerum Hill"
   since: 1977
   why: Chamber music on a converted coffee barge under the Brooklyn Bridge, with the Manhattan skyline behind the musicians.
   website: https://www.bargemusic.org
@@ -849,6 +1092,9 @@ classics:
   type: experience
   area: Greenwich Village
   address: 117 MacDougal St
+  lat: 40.730194
+  lon: -74.000565
+  community_area: "Greenwich Village"
   since: 1982
   why: A basement comedy club where famous comics drop in unannounced to try new material.
   tips: [Reserve online, Two-item minimum]
@@ -862,6 +1108,9 @@ classics:
   type: see
   area: Upper East Side
   address: 1000 5th Ave
+  lat: 40.77944
+  lon: -73.963382
+  community_area: "Central Park"
   since: 1870
   why: One of the world's great museums, from the Temple of Dendur to Washington Crossing the Delaware.
   tips: [New York State residents pay what they wish, The roof garden opens in warm months]
@@ -873,6 +1122,9 @@ classics:
   type: see
   area: Washington Heights
   address: 99 Margaret Corbin Dr
+  lat: 40.864868
+  lon: -73.931923
+  community_area: "Washington Heights (North)"
   since: 1938
   why: Medieval art set in pieces of European cloisters on a hilltop in Fort Tryon Park, with the Unicorn Tapestries and gardens over the Hudson.
   website: https://www.metmuseum.org/plan-your-visit/met-cloisters
@@ -883,6 +1135,9 @@ classics:
   type: see
   area: Midtown
   address: 11 W 53rd St
+  lat: 40.761612
+  lon: -73.977499
+  community_area: "Midtown-Times Square"
   since: 1929
   why: Van Gogh's Starry Night, Warhol's soup cans and a sculpture garden in the middle of Midtown.
   website: https://www.moma.org
@@ -893,6 +1148,9 @@ classics:
   type: see
   area: Upper West Side
   address: 200 Central Park W
+  lat: 40.781101
+  lon: -73.974236
+  community_area: "Upper West Side (Central)"
   since: 1869
   why: Dinosaur halls, the blue whale, dioramas and the Hayden Planetarium, a rite of passage for New York kids.
   tips: [New York State residents pay what they wish for general admission]
@@ -905,6 +1163,9 @@ classics:
   tags: [architecture]
   area: Upper East Side
   address: 1071 5th Ave
+  lat: 40.782993
+  lon: -73.958925
+  community_area: "Upper East Side-Carnegie Hill"
   since: 1959
   why: Frank Lloyd Wright's spiral, where you view the art walking down a continuous ramp.
   website: https://www.guggenheim.org
@@ -915,6 +1176,9 @@ classics:
   type: see
   area: Upper East Side
   address: 1 E 70th St
+  lat: 40.771259
+  lon: -73.967168
+  community_area: "Upper East Side-Carnegie Hill"
   since: 1935
   why: Old Master paintings in a Gilded Age mansion on Fifth Avenue, reopened in 2025 after a major renovation.
   website: https://www.frick.org
@@ -925,6 +1189,9 @@ classics:
   type: see
   area: Meatpacking District
   address: 99 Gansevoort St
+  lat: 40.739645
+  lon: -74.008921
+  community_area: "West Village"
   since: 1931
   why: American art from Hopper to today, with terraces looking out over the Hudson and the High Line.
   website: https://whitney.org
@@ -935,6 +1202,9 @@ classics:
   type: see
   area: Prospect Heights
   address: 200 Eastern Pkwy, Brooklyn, NY
+  lat: 40.670955
+  lon: -73.963295
+  community_area: "Prospect Park"
   since: 1897
   why: One of the country's largest art museums, known for its Egyptian collection and Judy Chicago's The Dinner Party.
   website: https://www.brooklynmuseum.org
@@ -945,6 +1215,9 @@ classics:
   type: see
   area: Lower East Side
   address: 103 Orchard St
+  lat: 40.718784
+  lon: -73.990027
+  community_area: "Lower East Side"
   since: 1988
   why: Restored apartments in an 1863 tenement tell the stories of the immigrant families who lived there.
   tips: [Visits are guided tours; book ahead]
@@ -956,6 +1229,9 @@ classics:
   type: see
   area: East Harlem
   address: 1220 5th Ave
+  lat: 40.792527
+  lon: -73.951802
+  community_area: "East Harlem (South)"
   since: 1923
   why: The city's own story told through photos, maps, toys and the film "Timescapes", across from Central Park.
   website: https://www.mcny.org
@@ -966,6 +1242,9 @@ classics:
   type: see
   area: Upper West Side
   address: 170 Central Park W
+  lat: 40.779249
+  lon: -73.974304
+  community_area: "Upper West Side (Central)"
   since: 1804
   why: The city's oldest museum, with Tiffany lamps, Audubon watercolors and a children's history museum.
   website: https://www.nyhistory.org
@@ -976,6 +1255,9 @@ classics:
   type: see
   area: Murray Hill
   address: 225 Madison Ave
+  lat: 40.749268
+  lon: -73.981465
+  community_area: "Midtown-Times Square"
   since: 1924
   why: J.P. Morgan's private library, with three floors of books, rare manuscripts and a ceiling covered in murals.
   website: https://www.themorgan.org
@@ -986,6 +1268,9 @@ classics:
   type: see
   area: East Harlem
   address: 1230 5th Ave
+  lat: 40.793121
+  lon: -73.951335
+  community_area: "East Harlem (South)"
   since: 1969
   why: Founded by Puerto Rican artists and activists in East Harlem, devoted to Latino and Latin American art.
   website: https://www.elmuseo.org
@@ -996,6 +1281,9 @@ classics:
   type: see
   area: Harlem
   address: 144 W 125th St
+  lat: 40.808418
+  lon: -73.947616
+  community_area: "Harlem (South)"
   since: 1968
   why: A home for artists of African descent, with an artist-in-residence program that launched many careers, now in a new building on 125th Street.
   website: https://studiomuseum.org
@@ -1006,6 +1294,9 @@ classics:
   type: see
   area: Harlem
   address: 515 Malcolm X Blvd
+  lat: 40.814648
+  lon: -73.940987
+  community_area: "Harlem (North)"
   since: 1925
   why: A New York Public Library research center built on Arturo Schomburg's collection, with free exhibitions on Black history and culture.
   website: https://www.nypl.org/locations/schomburg
@@ -1016,6 +1307,9 @@ classics:
   type: see
   area: Hell's Kitchen
   address: Pier 86, W 46th St
+  lat: 40.764526
+  lon: -73.999608
+  community_area: "Hell's Kitchen"
   since: 1982
   why: A World War II aircraft carrier on the Hudson with planes on the flight deck, a submarine and the space shuttle Enterprise.
   website: https://intrepidmuseum.org
@@ -1026,6 +1320,9 @@ classics:
   type: see
   area: Astoria
   address: 36-01 35th Ave, Astoria, NY
+  lat: 40.756317
+  lon: -73.923914
+  community_area: "Astoria (Central)"
   since: 1988
   why: Film, TV and video games on the old Astoria Studios lot, with hands-on exhibits and a Jim Henson gallery.
   website: https://movingimage.org
@@ -1036,6 +1333,9 @@ classics:
   type: see
   area: Long Island City
   address: 9-01 33rd Rd, Long Island City, NY
+  lat: 40.76699
+  lon: -73.937607
+  community_area: "Queensbridge-Ravenswood-Dutch Kills"
   since: 1985
   why: Isamu Noguchi designed this quiet museum and garden himself, in a former factory near his Queens studio.
   website: https://www.noguchi.org
@@ -1046,6 +1346,9 @@ classics:
   type: see
   area: Flushing Meadows
   address: Flushing Meadows Corona Park, Queens, NY
+  lat: 40.740569
+  lon: -73.84283
+  community_area: "Flushing Meadows-Corona Park"
   since: 1972
   why: Home of the Panorama, a model of every building in the five boroughs, in a building from the 1939 World's Fair.
   website: https://queensmuseum.org
@@ -1056,6 +1359,9 @@ classics:
   type: see
   area: Downtown Brooklyn
   address: 99 Schermerhorn St, Brooklyn, NY
+  lat: 40.690518
+  lon: -73.98998
+  community_area: "Brooklyn Heights"
   since: 1976
   why: In a decommissioned 1936 subway station, with vintage subway cars you can walk through and sit in.
   website: https://www.nytransitmuseum.org
@@ -1066,6 +1372,9 @@ classics:
   type: see
   area: Corona
   address: 34-56 107th St, Corona, NY
+  lat: 40.754568
+  lon: -73.861543
+  community_area: "North Corona"
   since: 2003
   why: The modest Queens home where Louis and Lucille Armstrong lived for nearly 30 years, kept as they left it.
   website: https://www.louisarmstronghouse.org
@@ -1076,6 +1385,9 @@ classics:
   type: see
   area: NoHo
   address: 29 E 4th St
+  lat: 40.727659
+  lon: -73.992342
+  community_area: "Greenwich Village"
   since: 1936
   why: The only 19th-century family home in the city preserved with its original furniture and belongings.
   website: https://merchantshouse.org
@@ -1086,6 +1398,9 @@ classics:
   type: see
   area: Liberty Island
   address: Liberty Island, New York, NY
+  lat: 40.689796
+  lon: -74.045125
+  community_area: "The Battery-Governors Island-Ellis Island-Liberty Island"
   since: 1886
   why: France's gift to the United States, greeting ships in the harbor for more than a century.
   tips: [Buy ferry tickets only from Statue City Cruises, Crown tickets sell out months ahead]
@@ -1097,6 +1412,9 @@ classics:
   type: see
   area: Ellis Island
   address: Ellis Island, New York, NY
+  lat: 40.698594
+  lon: -74.042013
+  community_area: "The Battery-Governors Island-Ellis Island-Liberty Island"
   since: 1990
   why: The great hall where more than 12 million immigrants were processed, on the same ferry as the Statue of Liberty.
   website: https://www.nps.gov/elis
@@ -1107,6 +1425,9 @@ classics:
   type: see
   area: Financial District
   address: 180 Greenwich St
+  lat: 40.711453
+  lon: -74.01267
+  community_area: "Financial District-Battery Park City"
   since: 2011
   why: Two reflecting pools in the footprints of the Twin Towers, with the names of those lost around the edges, and a museum below.
   tips: [The memorial plaza is free; the museum is ticketed]
@@ -1120,6 +1441,9 @@ classics:
   type: architecture
   area: Midtown
   address: 20 W 34th St
+  lat: 40.748654
+  lon: -73.985304
+  community_area: "Midtown South-Flatiron-Union Square"
   since: 1931
   why: The Art Deco tower built in just over a year, with observation decks on the 86th and 102nd floors.
   tips: [Late at night is less crowded]
@@ -1131,6 +1455,9 @@ classics:
   type: architecture
   area: Midtown East
   address: 405 Lexington Ave
+  lat: 40.751603
+  lon: -73.975344
+  community_area: "East Midtown-Turtle Bay"
   since: 1930
   why: The stainless steel crown and hubcap gargoyles of the city's favorite skyscraper.
   tips: [The lobby has been closed to visitors at times; the view is from the street]
@@ -1141,6 +1468,9 @@ classics:
   type: architecture
   area: Flatiron
   address: 175 5th Ave
+  lat: 40.741059
+  lon: -73.989642
+  community_area: "Midtown South-Flatiron-Union Square"
   since: 1902
   why: A triangular steel-frame tower where Broadway crosses Fifth Avenue, one of the first skyscrapers.
   tips: [Best view from the north end of Madison Square Park]
@@ -1151,6 +1481,9 @@ classics:
   type: architecture
   area: Tribeca
   address: 233 Broadway
+  lat: 40.71245
+  lon: -74.007954
+  community_area: "Tribeca-Civic Center"
   since: 1913
   why: The "Cathedral of Commerce", a Gothic skyscraper with a glittering mosaic lobby, once the tallest building in the world.
   tips: [The lobby is open only on guided tours]
@@ -1161,6 +1494,9 @@ classics:
   type: architecture
   area: Midtown East
   address: 89 E 42nd St
+  lat: 40.752694
+  lon: -73.977253
+  community_area: "East Midtown-Turtle Bay"
   since: 1913
   why: The Beaux-Arts station with a starry ceiling over the main concourse and an opal-faced clock at its center.
   tips: [Whisper into a corner of the arches outside the Oyster Bar]
@@ -1173,6 +1509,9 @@ classics:
   tags: [see]
   area: Midtown
   address: 476 5th Ave
+  lat: 40.753344
+  lon: -73.982152
+  community_area: "Midtown-Times Square"
   since: 1911
   why: The marble library guarded by the lions Patience and Fortitude, with the vast Rose Main Reading Room upstairs.
   website: https://www.nypl.org/locations/schwarzman
@@ -1184,6 +1523,9 @@ classics:
   tags: [outdoors]
   area: DUMBO
   address: Brooklyn Bridge, New York, NY
+  lat: 40.702038
+  lon: -73.991599
+  community_area: "Downtown Brooklyn-DUMBO-Boerum Hill"
   since: 1883
   why: The stone-towered suspension bridge that first joined Manhattan and Brooklyn, with a wooden promenade above the traffic.
   tips: [Walk from Brooklyn toward Manhattan for the skyline, Go early to avoid crowds]
@@ -1194,6 +1536,9 @@ classics:
   type: architecture
   area: Midtown
   address: 5th Ave & 50th St
+  lat: 40.758465
+  lon: -73.976112
+  community_area: "Midtown-Times Square"
   since: 1879
   why: A Gothic Revival cathedral on Fifth Avenue facing Rockefeller Center, its spires once rising over the whole neighborhood.
   website: https://saintpatrickscathedral.org
@@ -1204,6 +1549,9 @@ classics:
   type: architecture
   area: Morningside Heights
   address: 1047 Amsterdam Ave
+  lat: 40.803766
+  lon: -73.961784
+  community_area: "Morningside Heights"
   since: 1892
   why: One of the largest cathedrals in the world, still unfinished after more than a century, with peacocks on the grounds.
   website: https://www.stjohndivine.org
@@ -1214,6 +1562,9 @@ classics:
   type: architecture
   area: Financial District
   address: 89 Broadway
+  lat: 40.70811
+  lon: -74.012089
+  community_area: "Financial District-Battery Park City"
   since: 1846
   why: A Gothic church at the head of Wall Street whose churchyard holds Alexander Hamilton's grave.
   website: https://trinitywallstreet.org
@@ -1225,6 +1576,9 @@ classics:
   tags: [outdoors]
   area: Greenwich Village
   address: Washington Square Park, New York, NY
+  lat: 40.730896
+  lon: -73.9976
+  community_area: "Greenwich Village"
   since: 1892
   why: The marble arch at the foot of Fifth Avenue, framing a park full of chess players, musicians and students.
   ages: all
@@ -1235,6 +1589,9 @@ classics:
   tags: [experience]
   area: Midtown
   address: 45 Rockefeller Plaza
+  lat: 40.759715
+  lon: -73.980973
+  community_area: "Midtown-Times Square"
   since: 1933
   why: An Art Deco complex with the golden Prometheus statue, the skating rink and, at the holidays, the tree.
   tips: [Top of the Rock has views of the Empire State Building, The rink is open in colder months]
@@ -1246,6 +1603,9 @@ classics:
   type: architecture
   area: Midtown East
   address: 375 Park Ave
+  lat: 40.758407
+  lon: -73.971984
+  community_area: "East Midtown-Turtle Bay"
   since: 1958
   why: Mies van der Rohe's bronze-and-glass tower set back behind a plaza, a model for modern skyscrapers.
   ages: all
@@ -1256,6 +1616,9 @@ classics:
   tags: [see]
   area: Financial District
   address: 26 Wall St
+  lat: 40.707322
+  lon: -74.010253
+  community_area: "Financial District-Battery Park City"
   since: 1842
   why: On the site where George Washington took the oath as first president, with his statue on the steps facing the Stock Exchange.
   website: https://www.nps.gov/feha
@@ -1267,6 +1630,9 @@ classics:
   tags: [see]
   area: Washington Heights
   address: 65 Jumel Terrace
+  lat: 40.834894
+  lon: -73.938583
+  community_area: "Washington Heights (South)"
   since: 1765
   why: Manhattan's oldest house, used by Washington as headquarters in 1776, on a hill with a quiet garden.
   website: https://www.morrisjumel.org
@@ -1277,6 +1643,9 @@ classics:
   type: architecture
   area: Prospect Heights
   address: Grand Army Plaza, Brooklyn, NY
+  lat: 40.672989
+  lon: -73.969903
+  community_area: "Park Slope"
   since: 1892
   why: A triumphal arch at the entrance to Prospect Park, the center of Brooklyn's Grand Army Plaza.
   tips: [Saturday greenmarket on the plaza year-round]
@@ -1287,6 +1656,9 @@ classics:
   type: architecture
   area: JFK Airport
   address: 1 Idlewild Dr, Jamaica, NY
+  lat: 40.645366
+  lon: -73.778222
+  community_area: "John F. Kennedy International Airport"
   since: 1962
   why: Eero Saarinen's swooping jet-age terminal at JFK, now a hotel open to visitors, with a 1958 plane turned cocktail lounge.
   website: https://www.twahotel.com
@@ -1298,6 +1670,9 @@ classics:
   tags: [outdoors]
   area: Flushing Meadows
   address: Flushing Meadows Corona Park, Queens, NY
+  lat: 40.740569
+  lon: -73.84283
+  community_area: "Flushing Meadows-Corona Park"
   since: 1964
   why: The giant steel globe from the 1964 World's Fair, surrounded by fountains in summer.
   ages: all
@@ -1309,6 +1684,9 @@ classics:
   type: outdoors
   area: Central Park
   address: Central Park, New York, NY
+  lat: 40.774155
+  lon: -73.970934
+  community_area: "Central Park"
   since: 1858
   why: The park that shaped every city park after it, with Bethesda Terrace, the Ramble, Belvedere Castle and the Great Lawn.
   tips: [Start at Bethesda Terrace and wander north, Rent a rowboat at the Loeb Boathouse in warm months]
@@ -1320,6 +1698,9 @@ classics:
   type: outdoors
   area: Prospect Park
   address: Prospect Park, Brooklyn, NY
+  lat: 40.664375
+  lon: -73.97715
+  community_area: "Park Slope"
   since: 1867
   why: Olmsted and Vaux's Brooklyn masterpiece, with the Long Meadow, a lake and Brooklyn's only forest.
   tips: [Smorgasburg sets up here on spring and summer weekends]
@@ -1331,6 +1712,9 @@ classics:
   type: outdoors
   area: Chelsea
   address: Gansevoort St & Washington St
+  lat: 40.739239
+  lon: -74.008111
+  community_area: "West Village"
   since: 2009
   why: A freight rail line turned into a garden walk above the West Side streets, from the Meatpacking District to Hudson Yards.
   tips: [Go early or near sunset, No bikes or dogs]
@@ -1342,6 +1726,9 @@ classics:
   type: outdoors
   area: DUMBO
   address: 334 Furman St, Brooklyn, NY
+  lat: 40.6986
+  lon: -73.99711
+  community_area: "Brooklyn Heights"
   since: 2010
   why: Old piers turned into lawns, playgrounds and sports fields under the Brooklyn Bridge, with Jane's Carousel in a glass box.
   tips: [Walk the Brooklyn Heights Promenade above it for the skyline]
@@ -1353,6 +1740,9 @@ classics:
   type: outdoors
   area: Crown Heights
   address: 990 Washington Ave, Brooklyn, NY
+  lat: 40.670636
+  lon: -73.964658
+  community_area: "Prospect Park"
   since: 1910
   why: Fifty-two acres of gardens next to Prospect Park, famous for its cherry blossoms and Japanese Hill-and-Pond Garden.
   tips: [Cherry blossoms peak in late April]
@@ -1364,6 +1754,9 @@ classics:
   type: outdoors
   area: Bronx Park
   address: 2900 Southern Blvd, Bronx, NY
+  lat: 40.862243
+  lon: -73.877154
+  community_area: "Bronx Park"
   since: 1891
   why: A huge Bronx garden with an old-growth forest, a Victorian glasshouse and a holiday train show every winter.
   website: https://www.nybg.org
@@ -1374,6 +1767,9 @@ classics:
   type: outdoors
   area: Bronx Park
   address: 2300 Southern Blvd, Bronx, NY
+  lat: 40.849305
+  lon: -73.877138
+  community_area: "Bronx Park"
   since: 1899
   why: One of the largest city zoos in the world, with gorillas, tigers and a seasonal monorail through Wild Asia.
   tips: [Free on Wednesdays (reserve ahead)]
@@ -1385,6 +1781,9 @@ classics:
   type: outdoors
   area: Central Park
   address: 830 5th Ave
+  lat: 40.767798
+  lon: -73.972578
+  community_area: "Central Park"
   since: 1864
   why: A small zoo in the park with sea lions, snow leopards and penguins, plus the Delacorte musical clock outside.
   website: https://centralparkzoo.com
@@ -1395,6 +1794,9 @@ classics:
   type: outdoors
   area: Coney Island
   address: 602 Surf Ave, Brooklyn, NY
+  lat: 40.574266
+  lon: -73.975249
+  community_area: "Coney Island-Sea Gate"
   since: 1896
   why: The country's oldest continuously running aquarium, on the Coney Island boardwalk, with sea lions and a shark exhibit.
   website: https://nyaquarium.com
@@ -1406,6 +1808,9 @@ classics:
   tags: [experience]
   area: Coney Island
   address: Riegelmann Boardwalk, Brooklyn, NY
+  lat: 40.573336
+  lon: -73.980574
+  community_area: "Coney Island-Sea Gate"
   since: 1923
   why: The boardwalk, beach and amusement parks at the end of the subway line, with the 1920 Wonder Wheel and the 1927 Cyclone.
   tips: [Rides run spring through fall, The Brooklyn Cyclones play in summer]
@@ -1417,6 +1822,9 @@ classics:
   type: outdoors
   area: Rockaway
   address: Rockaway Beach Blvd & Beach 97th St, Queens, NY
+  lat: 40.584855
+  lon: -73.818882
+  community_area: "Rockaway Beach-Arverne-Edgemere"
   since: 1880
   why: The city's surfing beach, reachable by subway or ferry, with a boardwalk and food stands in summer.
   months: [5, 6, 7, 8, 9]
@@ -1427,6 +1835,9 @@ classics:
   type: outdoors
   area: Governors Island
   address: Governors Island, New York, NY
+  lat: 40.688654
+  lon: -74.018276
+  community_area: "The Battery-Governors Island-Ellis Island-Liberty Island"
   since: 2005
   why: A former Army and Coast Guard base turned car-free park, with hammocks, hills made from rubble and harbor views.
   tips: [Ferries leave from the Battery Maritime Building and Brooklyn Bridge Park]
@@ -1438,6 +1849,9 @@ classics:
   type: outdoors
   area: Riverdale
   address: 4900 Independence Ave, Bronx, NY
+  lat: 40.897942
+  lon: -73.911219
+  community_area: "Riverdale-Spuyten Duyvil"
   since: 1965
   why: A public garden on an old Riverdale estate with lawns sloping down to the Hudson and the Palisades beyond.
   website: https://www.wavehill.org
@@ -1448,6 +1862,9 @@ classics:
   type: outdoors
   area: Staten Island
   address: 1000 Richmond Terrace, Staten Island, NY
+  lat: 40.641876
+  lon: -74.101942
+  community_area: "Snug Harbor"
   since: 1976
   why: An old home for retired sailors turned arts center and gardens, with a Chinese Scholar's Garden.
   website: https://snug-harbor.org
@@ -1458,6 +1875,9 @@ classics:
   type: outdoors
   area: Washington Heights
   address: Fort Tryon Park, New York, NY
+  lat: 40.86181
+  lon: -73.932387
+  community_area: "Washington Heights (North)"
   since: 1935
   why: A hilltop park in northern Manhattan with heather gardens and views across the Hudson, home to the Met Cloisters.
   website: https://forttryonparktrust.org
@@ -1468,6 +1888,9 @@ classics:
   type: outdoors
   area: Inwood
   address: Inwood Hill Park, New York, NY
+  lat: 40.872274
+  lon: -73.925427
+  community_area: "Inwood Hill Park"
   since: 1926
   why: Manhattan's last natural forest and salt marsh, where some say Peter Minuit bought the island.
   ages: all
@@ -1477,6 +1900,9 @@ classics:
   type: outdoors
   area: Broad Channel
   address: 175-10 Cross Bay Blvd, Queens, NY
+  lat: 40.596309
+  lon: -73.820918
+  community_area: "Breezy Point-Belle Harbor-Rockaway Park-Broad Channel"
   since: 1951
   why: Ponds and salt marsh within sight of Manhattan, one of the best bird-watching spots on the East Coast.
   website: https://www.nps.gov/gate
@@ -1488,6 +1914,9 @@ classics:
   tags: [architecture]
   area: Sunset Park
   address: 500 25th St, Brooklyn, NY
+  lat: 40.658089
+  lon: -73.994841
+  community_area: "Green-Wood Cemetery"
   since: 1838
   why: A Victorian cemetery of hills and ponds that was once one of the country's top tourist attractions, with a Gothic gate and parrots in the spires.
   tips: [Trolley and walking tours run often]
@@ -1500,6 +1929,9 @@ classics:
   tags: [architecture]
   area: Woodlawn
   address: 4199 Webster Ave, Bronx, NY
+  lat: 40.895262
+  lon: -73.863682
+  community_area: "Woodlawn Cemetery"
   since: 1863
   why: A Bronx garden cemetery with grand mausoleums by famous architects; Duke Ellington and Miles Davis are buried here.
   website: https://www.woodlawn.org
@@ -1510,6 +1942,9 @@ classics:
   type: outdoors
   area: Flushing Meadows
   address: Flushing Meadows Corona Park, Queens, NY
+  lat: 40.740569
+  lon: -73.84283
+  community_area: "Flushing Meadows-Corona Park"
   since: 1939
   why: The site of two World's Fairs, now home to the Unisphere, the Queens Museum, the US Open and Citi Field.
   ages: all
@@ -1519,6 +1954,9 @@ classics:
   type: outdoors
   area: Midtown
   address: Bryant Park, New York, NY
+  lat: 40.753751
+  lon: -73.983543
+  community_area: "Midtown-Times Square"
   since: 1847
   why: Midtown's green room behind the library, with a carousel, free events and a holiday market with skating in winter.
   website: https://bryantpark.org
@@ -1529,6 +1967,9 @@ classics:
   type: outdoors
   area: Greenwich Village
   address: Washington Square Park, New York, NY
+  lat: 40.730745
+  lon: -73.998294
+  community_area: "Greenwich Village"
   since: 1827
   why: The heart of the Village, with the arch, a fountain, chess tables and street performers.
   ages: all
@@ -1538,6 +1979,9 @@ classics:
   type: outdoors
   area: Upper West Side
   address: Riverside Park, New York, NY
+  lat: 40.776151
+  lon: -73.991465
+  community_area: "Upper West Side-Lincoln Square"
   since: 1875
   why: Olmsted's long park on the Hudson, with river paths, Grant's Tomb nearby and cherry trees in spring.
   website: https://riversideparknyc.org
@@ -1548,6 +1992,9 @@ classics:
   type: outdoors
   area: Financial District
   address: The Battery, New York, NY
+  lat: 40.703277
+  lon: -74.017028
+  community_area: "The Battery-Governors Island-Ellis Island-Liberty Island"
   since: 1820
   why: The park at Manhattan's southern tip, with Castle Clinton, gardens and the SeaGlass Carousel.
   website: https://www.thebattery.org
@@ -1558,6 +2005,9 @@ classics:
   type: outdoors
   area: Pelham Bay Park
   address: Orchard Beach, Bronx, NY
+  lat: 40.865768
+  lon: -73.793315
+  community_area: "Pelham Bay Park"
   since: 1936
   why: The Bronx Riviera, a crescent beach in Pelham Bay Park built by Robert Moses.
   months: [5, 6, 7, 8, 9]
@@ -1570,6 +2020,9 @@ classics:
   type: neighborhood
   area: Chinatown
   address: Mott St & Canal St
+  lat: 40.716059
+  lon: -73.997852
+  community_area: "Chinatown-Two Bridges"
   why: Crowded streets of bakeries, dumpling shops, fish markets and tea parlors, one of the oldest Chinatowns outside Asia.
   tips: [Columbus Park has mahjong and card games most days]
   ages: all
@@ -1579,6 +2032,9 @@ classics:
   type: neighborhood
   area: Little Italy
   address: Mulberry St & Grand St
+  lat: 40.719157
+  lon: -73.997264
+  community_area: "SoHo-Little Italy-Hudson Square"
   why: A few blocks of old Italian cafés and restaurants that light up every September for the Feast of San Gennaro.
   ages: all
 
@@ -1587,6 +2043,9 @@ classics:
   type: neighborhood
   area: Belmont
   address: Arthur Ave & E 187th St, Bronx, NY
+  lat: 40.855007
+  lon: -73.887985
+  community_area: "Belmont"
   why: The Bronx's Little Italy, with bakeries, pork stores, pasta makers and red-sauce restaurants that many say beat Manhattan's.
   ages: all
 
@@ -1595,6 +2054,9 @@ classics:
   type: neighborhood
   area: Jackson Heights
   address: 74th St & 37th Ave, Jackson Heights, NY
+  lat: 40.747547
+  lon: -73.891573
+  community_area: "Jackson Heights"
   why: One of the most diverse neighborhoods in the world, with South Asian sweet shops, Colombian bakeries and Tibetan momo carts within a few blocks.
   ages: all
 
@@ -1603,6 +2065,9 @@ classics:
   type: neighborhood
   area: Flushing
   address: Main St & Roosevelt Ave, Flushing, NY
+  lat: 40.759685
+  lon: -73.830321
+  community_area: "Flushing-Willets Point"
   why: A huge Chinese and Korean neighborhood with food courts in basements and some of the best regional Chinese food in the country.
   ages: all
 
@@ -1611,6 +2076,9 @@ classics:
   type: neighborhood
   area: Brighton Beach
   address: Brighton Beach Ave & Coney Island Ave, Brooklyn, NY
+  lat: 40.578309
+  lon: -73.959536
+  community_area: "Brighton Beach"
   why: 'Nicknamed "Little Odessa": Russian and Ukrainian groceries and restaurants under the elevated train, steps from the beach.'
   ages: all
 
@@ -1619,6 +2087,9 @@ classics:
   type: neighborhood
   area: Harlem
   address: W 125th St & Adam Clayton Powell Jr Blvd
+  lat: 40.809321
+  lon: -73.94886
+  community_area: "Harlem (South)"
   why: Harlem's main street, with the Apollo, the Studio Museum, street vendors and a history of music and civil rights.
   ages: all
 
@@ -1627,6 +2098,9 @@ classics:
   type: neighborhood
   area: Greenwich Village
   address: Bleecker St & MacDougal St
+  lat: 40.729782
+  lon: -74.000391
+  community_area: "Greenwich Village"
   why: Crooked streets, folk-music history, coffeehouses and brownstones, the old bohemian heart of the city.
   ages: all
 
@@ -1635,6 +2109,9 @@ classics:
   type: neighborhood
   area: DUMBO
   address: Washington St & Water St, Brooklyn, NY
+  lat: 40.703316
+  lon: -73.989065
+  community_area: "Downtown Brooklyn-DUMBO-Boerum Hill"
   why: Cobblestone streets between two bridges, with the classic photo of the Manhattan Bridge framed by old warehouses.
   ages: all
 
@@ -1643,6 +2120,9 @@ classics:
   type: neighborhood
   area: Astoria
   address: 30th Ave & 31st St, Astoria, NY
+  lat: 40.766697
+  lon: -73.921582
+  community_area: "Astoria (Central)"
   why: Greek tavernas, Egyptian cafés on Steinway Street and Astoria Park's view of the Hell Gate Bridge.
   ages: all
 
@@ -1653,6 +2133,9 @@ classics:
   type: experience
   area: Theater District
   address: Times Square, New York, NY
+  lat: 40.75701
+  lon: -73.985972
+  community_area: "Midtown-Times Square"
   why: Forty-some theaters within a few blocks of Times Square; seeing a show is a New York tradition.
   tips: [TKTS in Times Square sells same-day discount tickets, Many shows run digital lotteries]
   ages: all
@@ -1662,6 +2145,9 @@ classics:
   type: experience
   area: Financial District
   address: 4 South St
+  lat: 40.700964
+  lon: -74.013055
+  community_area: "Financial District-Battery Park City"
   since: 1905
   why: A free 25-minute ride across the harbor past the Statue of Liberty, running around the clock.
   tips: [Stand on the right side going to Staten Island for the statue]
@@ -1673,6 +2159,9 @@ classics:
   type: experience
   area: Upper East Side
   address: E 59th St & 2nd Ave
+  lat: 40.760662
+  lon: -73.964604
+  community_area: "East Midtown-Turtle Bay"
   since: 1976
   why: An aerial tram over the East River beside the Queensboro Bridge, for the price of a subway fare.
   ages: all
@@ -1682,6 +2171,9 @@ classics:
   type: experience
   area: Concourse
   address: 1 E 161st St, Bronx, NY
+  lat: 40.829583
+  lon: -73.926521
+  community_area: "Yankee Stadium-Macombs Dam Park"
   since: 1923
   why: Home of the Yankees across the street from the original 1923 site, with Monument Park behind center field.
   months: [3, 4, 5, 6, 7, 8, 9, 10]
@@ -1693,6 +2185,9 @@ classics:
   type: experience
   area: Flushing Meadows
   address: 41 Seaver Way, Queens, NY
+  lat: 40.757031
+  lon: -73.845763
+  community_area: "Flushing Meadows-Corona Park"
   since: 2009
   why: The Mets' ballpark, with a rotunda honoring Jackie Robinson and a food lineup that shows off Queens.
   months: [3, 4, 5, 6, 7, 8, 9, 10]
@@ -1704,6 +2199,9 @@ classics:
   type: experience
   area: Midtown
   address: 4 Pennsylvania Plaza
+  lat: 40.750513
+  lon: -73.993516
+  community_area: "Midtown South-Flatiron-Union Square"
   since: 1879
   why: 'Billed as "The World''s Most Famous Arena", home of the Knicks and Rangers and countless concerts and fights.'
   website: https://www.msg.com/madison-square-garden
@@ -1714,6 +2212,9 @@ classics:
   type: experience
   area: Flushing Meadows
   address: Flushing Meadows Corona Park, Queens, NY
+  lat: 40.740569
+  lon: -73.84283
+  community_area: "Flushing Meadows-Corona Park"
   since: 1881
   why: Two weeks of tennis at the end of summer; grounds passes during the first week let you wander the outer courts.
   months: [8, 9]
@@ -1725,6 +2226,9 @@ classics:
   type: experience
   area: Central Park
   address: Delacorte Theater, Central Park, New York, NY
+  lat: 40.780158
+  lon: -73.968915
+  community_area: "Central Park"
   since: 1962
   why: Free outdoor Shakespeare at the Delacorte Theater, with stars on stage and a lottery for tickets.
   months: [6, 7, 8]
@@ -1736,6 +2240,9 @@ classics:
   type: experience
   area: Union Square
   address: 828 Broadway
+  lat: 40.73328
+  lon: -73.99094
+  community_area: "Greenwich Village"
   since: 1927
   why: 'Famous for "18 miles of books", new and used, plus dollar carts out front on Broadway.'
   website: https://www.strandbooks.com
@@ -1747,6 +2254,9 @@ classics:
   tags: [eat]
   area: Union Square
   address: Union Square, New York, NY
+  lat: 40.736072
+  lon: -73.990189
+  community_area: "Midtown South-Flatiron-Union Square"
   since: 1976
   why: The city's flagship farmers market, where farmers from upstate and New Jersey sell four days a week, year-round.
   tips: [Mondays, Wednesdays, Fridays and Saturdays]
@@ -1758,6 +2268,9 @@ classics:
   type: experience
   area: Herald Square
   address: 151 W 34th St
+  lat: 40.750889
+  lon: -73.989255
+  community_area: "Midtown-Times Square"
   since: 1902
   why: The giant department store with old wooden escalators and holiday windows that draw crowds every December.
   ages: all
@@ -1767,6 +2280,9 @@ classics:
   type: experience
   area: Hell's Kitchen
   address: Pier 83, W 42nd St
+  lat: 40.762765
+  lon: -74.001508
+  community_area: "Hell's Kitchen"
   since: 1945
   why: Boat tours around Manhattan since the 1940s, the easiest way to see the whole skyline in one trip.
   website: https://www.circleline.com
@@ -1777,6 +2293,9 @@ classics:
   type: experience
   area: Midtown
   address: 30 Rockefeller Plaza
+  lat: 40.759034
+  lon: -73.979395
+  community_area: "Midtown-Times Square"
   since: 1933
   why: Open-air decks on top of 30 Rock with a straight-on view of the Empire State Building and Central Park.
   website: https://www.rockefellercenter.com/attractions/top-of-the-rock-observation-deck
@@ -1787,6 +2306,9 @@ classics:
   type: experience
   area: Midtown
   address: 5th Ave & 50th St
+  lat: 40.7589
+  lon: -73.9772
+  community_area: "Midtown-Times Square"
   why: Department store windows on Fifth Avenue turned into elaborate scenes every holiday season.
   months: [11, 12]
   ages: all

@@ -92,6 +92,10 @@ _EXACT_LABELS = {
     "book clubs": "learning",
     "celebrations": "community",
     "tours": "outdoors",
+    # Rochester (MN) Public Library program types (LibraryMarket)
+    "creative": "arts",
+    "learning": "learning",
+    "kids": "family",
 }
 # For these, a clear signal in the title (a concert, a play, stand-up) beats the label.
 # Broad labels that cover music, theater and comedy alike: the title decides first, then a
@@ -99,7 +103,8 @@ _EXACT_LABELS = {
 _TITLE_FIRST = {"art, music and performances", "performing & visual arts"}
 
 # Labels that mean "no label" (Ticketmaster uses these for unclassified events).
-_EMPTY_LABELS = {"undefined", "miscellaneous", "other", "n/a"}
+_EMPTY_LABELS = {"undefined", "miscellaneous", "other", "n/a",
+                 "social gathering", "partner program"}   # library labels that don't say what it is
 
 
 def category_group(raw: str | None, title: str | None = None) -> str:
