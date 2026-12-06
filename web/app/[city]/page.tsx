@@ -180,6 +180,7 @@ const shortDay = dayFormat({ month: "short", day: "numeric" });
 const SOURCES_LINE: Record<City["slug"], string> = {
   chicago: "Listings come from Ticketmaster, Eventbrite, the Chicago Public Library, Choose Chicago, the Park District, museums and cultural centers, refreshed every morning. Each event links to its original page for tickets and details.",
   ny: "Listings come from Ticketmaster, Eventbrite, NYC Parks and museums, refreshed every morning. Each event links to its original page for tickets and details.",
+  rochester: "Listings come from the Rochester Public Library, Eventbrite and Ticketmaster, refreshed every morning. Each event links to its original page for tickets and details.",
 };
 
 function rangePhrase(f: Filters, days: string[]): string {
