@@ -29,7 +29,7 @@ jobs:
         env:
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
           DRY_RUN: ${{ inputs.dry_run }}
-          CITIES: ${{ vars.CITIES || 'chicago ny' }}
+          CITIES: ${{ vars.CITIES || 'chicago ny rochester' }}
         run: |
           failed=""
           for city in $CITIES; do
