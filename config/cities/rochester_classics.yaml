@@ -158,7 +158,8 @@ classics:
   tags: [architecture]
   area: Southwest
   address: 3720 Mayowood Rd SW
-  # check: not found on the map yet; needs a hand pin
+  lat: 43.991183
+  lon: -92.521763
   since: 1911
   why: Dr. Charles H. Mayo's 38-room country house, home to the Mayo family for generations and still full of their furniture and travel finds.
   tips: [Guided tours only; book through the History Center, Christmas tours start at the History Center and ride a trolley over]
@@ -280,7 +281,9 @@ classics:
   type: experience
   area: Southeast
   address: Graham Park, 35 Fairgrounds Ave SE
-  # check: not found on the map yet; needs a hand pin
+  lat: 44.003638
+  lon: -92.459403
+  # check: pinned at Graham Park; confirm the market's current home before going live
   why: A growers-only market with local farms and makers, outdoors in the warm months and indoors in winter.
   tips: [Saturday mornings; a midweek market runs in summer, The location has moved over the years; check before you go]
   ages: all

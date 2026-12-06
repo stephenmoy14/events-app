@@ -17,7 +17,7 @@ from .base import Fetcher
 
 FEED = "https://{library}.librarymarket.com/events/feed/json"
 # Recurring groups that aren't things to do for the public at large.
-DEFAULT_SKIP_TITLES = [r"\bsupport group\b", r"\bboard meeting\b", r"\bclosed\b"]
+DEFAULT_SKIP_TITLES = [r"\bsupport group\b", r"\bpeer recovery\b", r"\bboard meeting\b", r"\bclosed\b"]
 KIDS = re.compile(r"\b(youth|kids?|children|ages 0|baby|toddler|preschool)\b", re.I)
 TEENS = re.compile(r"\bteens?\b", re.I)
 
