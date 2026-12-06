@@ -14,5 +14,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q -e .
-      - name: Rochester classics check (no database)
-        run: python check_rochester_classics.py ../config/cities/rochester_classics.yaml
+      - name: Rochester library feed sample
+        run: python probe_rpl.py
