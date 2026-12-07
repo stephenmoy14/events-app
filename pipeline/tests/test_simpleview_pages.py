@@ -66,3 +66,13 @@ def test_occurrence_rules():
     # an unknown pattern falls back to the next date
     assert occurrence_days(None, "Recurring monthly on the second Tuesday", date(2026, 1, 1), date(2027, 6, 1),
                            date(2026, 12, 8), LO, HI) == [date(2026, 12, 8)]
+
+
+def test_long_daily_exhibit_is_one_listing():
+    page = PAGE.replace("17th Annual UU Handcrafted Bazaar", "Forms of Care").replace(
+        '"startDate":"2026-12-12T05:00:00.000Z","endDate":"2026-12-13T04:59:59.000Z"',
+        '"startDate":"2026-10-01T05:00:00.000Z","endDate":"2027-01-31T05:59:59.000Z"').replace(
+        "<span>December 12, 2026</span></div>",
+        "<span>October 1, 2026 - January 30, 2027</span></div><div><span>Recurrence:</span><span>Recurring daily</span></div>")
+    [ev] = fetcher().parse_page(page, "https://www.experiencerochestermn.com/event/forms-of-care/1/")
+    assert ev.start_at.date() == date(2026, 12, 7) and ev.end_at.date() == date(2027, 1, 30)
