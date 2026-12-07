@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import "./globals.css";
 import { themeScript } from "@/lib/theme";
 import { TopBar } from "./top-bar";
+import { TrackClicks } from "./track";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <TopBar />
         {children}
+        <TrackClicks />
       </body>
     </html>
   );

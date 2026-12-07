@@ -102,6 +102,21 @@ const shots = [
   ["dark-mobile-menu", phone, "/chicago?when=week&day=__TOMORROW__", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
   ["dark-mobile-event-page", phone, "/e/__FIRST__", false],
   ["dark-desktop-pick-city", desktop, "/?pick=1", false],
+  // Make it a night (sample mode: classics only, no restaurants or nearby events). Maps load tiles.
+  ["mobile-night-start", phone, "/chicago/night", false, async (p) => p.waitForTimeout(1500)],
+  ["mobile-night-pin", phone, "/chicago/night?at=41.8836,-87.6302", true, async (p) => p.waitForTimeout(1500)],
+  ["mobile-night-pin-popup", phone, "/chicago/night?at=41.8836,-87.6302&ride=1", false, async (p) => {
+    await p.waitForTimeout(1500);
+    await p.click(".pin-wrap:has(.pin-do)");
+    await p.waitForTimeout(400);
+    console.log("pin→row check:", await p.$$eval("[data-pin].pin-hl", (xs) => xs.map((x) => x.dataset.pin)));
+  }],
+  ["mobile-night-chosen", phone, "/chicago/night?at=41.8836,-87.6302&eat=c:lou-mitchells&do=c:the-rookery", true, async (p) => p.waitForTimeout(1500)],
+  ["desktop-night-chosen", desktop, "/chicago/night?at=41.8836,-87.6302&eat=c:lou-mitchells&do=c:the-rookery&ride=1", false, async (p) => p.waitForTimeout(1500)],
+  ["mobile-night-event", phone, "/chicago/night?e=__GREENMILL__", true, async (p) => p.waitForTimeout(1500)],
+  ["mobile-plan", phone, "/chicago/plan?at=41.8836,-87.6302&eat=c:lou-mitchells&do=c:the-rookery", true, async (p) => p.waitForTimeout(1500)],
+  ["dark-mobile-plan", phone, "/chicago/plan?at=41.8836,-87.6302&eat=c:lou-mitchells&do=c:the-rookery", true, async (p) => p.waitForTimeout(1500)],
+  ["mobile-event-night-cta", phone, "/e/__GREENMILL__", false, async (p) => p.evaluate(() => document.querySelector(".night-cta")?.scrollIntoView({ block: "center" }))],
 ];
 
 const dayN = (n) => new Date(Date.now() + n * 86400_000).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
