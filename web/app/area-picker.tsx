@@ -8,9 +8,11 @@ import type { AreaGroup } from "@/lib/neighborhoods";
  * number. Each region has an "All of <region>" box: it ticks or clears every neighborhood in
  * the region, shows a dash when only some are ticked, and ticks itself when all of them are.
  * When it's ticked the URL carries the region (region=North Side) instead of each neighborhood.
+ * Neighborhoods are a checkbox list, one per row with their event count, so long New York names
+ * ("Upper East Side-Lenox Hill-Roosevelt Island") wrap inside the column instead of running out of it.
  */
-export function AreaPicker({ groups, selected, regions = [], example }: {
-  groups: AreaGroup[]; selected: string[]; regions?: string[]; example?: string;
+export function AreaPicker({ groups, selected, regions = [], example, counts = {} }: {
+  groups: AreaGroup[]; selected: string[]; regions?: string[]; example?: string; counts?: Record<string, number>;
 }) {
   const [find, setFind] = useState("");
   const q = find.trim().toLowerCase();
@@ -47,14 +49,15 @@ export function AreaPicker({ groups, selected, regions = [], example }: {
       {shown.map((g) => {
         const whole = regions.includes(g.side);
         const picked = g.areas.filter((a) => selected.includes(a.name)).length;
-        return <Side key={g.side} group={g} whole={whole} picked={picked} selected={selected} open={picked > 0} searching={!!q} />;
+        return <Side key={g.side} group={g} whole={whole} picked={picked} selected={selected} open={picked > 0} searching={!!q} counts={counts} />;
       })}
     </div>
   );
 }
 
-function Side({ group: g, whole, picked, selected, open, searching }: {
+function Side({ group: g, whole, picked, selected, open, searching, counts }: {
   group: AreaGroup; whole: boolean; picked: number; selected: string[]; open: boolean; searching: boolean;
+  counts: Record<string, number>;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const all = useRef<HTMLInputElement>(null);
@@ -93,14 +96,17 @@ function Side({ group: g, whole, picked, selected, open, searching }: {
           <span>All of {g.side}</span>
         </label>
       ) : null}
-      <div className="pills wrap" ref={box} onChange={sync}>
+      <div className="area-list" ref={box} onChange={sync}>
         {g.areas.map((a) => (
-          <label key={a.name} className="pill">
+          <label key={a.name} className="area-row">
             <input type="checkbox" name="hood" value={a.name} defaultChecked={whole || selected.includes(a.name)} />
-            <span>
+            <span className="area-name">
               {a.name}
               {a.hint.length ? <small>{a.hint.slice(0, 2).join(", ")}</small> : null}
             </span>
+            {counts[a.name] ? (
+              <span className="area-count" aria-label={`${counts[a.name]} events`}>{counts[a.name]}</span>
+            ) : null}
           </label>
         ))}
       </div>

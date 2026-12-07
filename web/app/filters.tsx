@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
 import { PRICE_OPTIONS, TIME_OPTIONS, WHEN_OPTIONS } from "@/lib/dates";
-import { type Filters, hrefWith, PAGE_SIZE } from "@/lib/events";
+import { type Filters, hrefWith, type NeighborhoodCount, PAGE_SIZE } from "@/lib/events";
 import { areaExample, groupAreas } from "@/lib/neighborhoods";
 import { AreaPicker } from "./area-picker";
 import { AutoSubmit } from "./auto-submit";
@@ -19,7 +19,7 @@ export function activeCount(f: Filters): number {
  * On wide screens the sheet is simply the sidebar. Works without JavaScript (plain GET form).
  */
 export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
-  filters: Filters; day: string; neighborhoods: string[]; calendar: React.ReactNode; total: number;
+  filters: Filters; day: string; neighborhoods: NeighborhoodCount[]; calendar: React.ReactNode; total: number;
 }) {
   const n = activeCount(filters);
   // Remount the inputs when the filters change from outside the form (so they show the new
@@ -129,7 +129,7 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
           {neighborhoods.length > 0 && (
             <fieldset className="section hood-field">
               <legend>Where</legend>
-              <AreaPicker groups={groupAreas(neighborhoods, filters.city)} selected={filters.neighborhoods} regions={filters.regions} example={areaExample(filters.city)} />
+              <AreaPicker groups={groupAreas(neighborhoods.map((n) => n.name), filters.city)} counts={Object.fromEntries(neighborhoods.map((n) => [n.name, n.events]))} selected={filters.neighborhoods} regions={filters.regions} example={areaExample(filters.city)} />
             </fieldset>
           )}
           </Stable>

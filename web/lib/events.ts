@@ -278,15 +278,23 @@ export function timeFilterHours(f: Filters, day: string): number[] | null {
   return allowedHours(f.times);
 }
 
-export async function getNeighborhoods(city: CitySlug = DEFAULT_CITY): Promise<string[]> {
+export type NeighborhoodCount = { name: string; events: number };
+
+/** Neighborhoods with upcoming events (next 60 days) and how many each has. */
+export async function getNeighborhoods(city: CitySlug = DEFAULT_CITY): Promise<NeighborhoodCount[]> {
   const cfg = supabaseConfig();
-  if (!cfg) return city === "chicago" ? SAMPLE_NEIGHBORHOODS : [];
-  const res = await fetch(`${cfg.url}/rest/v1/upcoming_neighborhoods?select=neighborhood&order=neighborhood.asc&city=eq.${city}`, {
+  if (!cfg) {
+    if (city !== "chicago") return [];
+    const n: Record<string, number> = {};
+    for (const e of SAMPLE_EVENTS) if (e.row.neighborhood) n[e.row.neighborhood] = (n[e.row.neighborhood] ?? 0) + 1;
+    return SAMPLE_NEIGHBORHOODS.map((name) => ({ name, events: n[name] ?? 1 }));
+  }
+  const res = await fetch(`${cfg.url}/rest/v1/upcoming_neighborhoods?select=neighborhood,events&order=neighborhood.asc&city=eq.${city}`, {
     headers: { apikey: cfg.key },
     next: { revalidate: 900 },
   });
   if (!res.ok) return []; // the filter just won't offer neighborhoods
-  return ((await res.json()) as { neighborhood: string }[]).map((r) => r.neighborhood);
+  return ((await res.json()) as { neighborhood: string; events: number }[]).map((r) => ({ name: r.neighborhood, events: Number(r.events) }));
 }
 
 // ---------------------------------------------------------------- sample data (no Supabase)
