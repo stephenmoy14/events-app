@@ -49,6 +49,7 @@ export function NightMap({ pins, center, walkMi, rideMi, route = [], moveHref, z
   const router = useRouter();
   const centerKey = `${center.lat.toFixed(5)},${center.lon.toFixed(5)},${rideMi ?? ""}`;
   const fitted = useRef<string>("");
+  const lastPinTap = useRef(0);
   const move = useRef(moveHref);
   move.current = moveHref;
 
@@ -89,6 +90,8 @@ export function NightMap({ pins, center, walkMi, rideMi, route = [], moveHref, z
   // List ↔ map: pointing at a row lights up its pin.
   useEffect(() => {
     const on = (e: Event) => {
+      // Right after a pin tap the list scrolls under the pointer; don't let that steal the highlight.
+      if (Date.now() - lastPinTap.current < 1200) return;
       const row = (e.target as Element | null)?.closest?.("[data-pin]") as HTMLElement | null;
       highlight(row?.dataset.pin ?? null, false);
     };
@@ -137,7 +140,7 @@ export function NightMap({ pins, center, walkMi, rideMi, route = [], moveHref, z
       const icon = L.divIcon({ className: "pin-wrap", html, iconSize: [size, size], iconAnchor: [size / 2, size / 2], popupAnchor: [0, -size / 2] });
       const mk = L.marker([p.lat, p.lon], { icon, title: p.name, keyboard: true, zIndexOffset: p.n ? 1000 : 0 }).addTo(g);
       mk.bindPopup(() => popup(p), { closeButton: false, autoPanPadding: [24, 24] });
-      mk.on("click", () => highlight(p.id, true));
+      mk.on("click", () => { lastPinTap.current = Date.now(); highlight(p.id, true); });
       markers.current.set(p.id, mk);
     }
     if (fitted.current !== centerKey) {

@@ -55,6 +55,9 @@ export default async function NightPage({ params, searchParams }: Props) {
   const s = await suggestions(city, n);
   const here = nightHref(city.slug, p);
   const mode = otherMode(city.slug);
+  const dn = dayName(n.date, n.today);
+  const onDay = dn === "Tonight" || dn === "Tomorrow" ? dn.toLowerCase() : `on ${dn}`;
+  const pick = (k: Stop["kind"]) => n.stops.find((st) => st.kind === k) ?? null;
   const pinHref = `${nightHref(city.slug, p, { at: undefined })}&at=__AT__`;
 
   // Map pins: the start (no event), every suggestion, and the chosen stops numbered.
@@ -148,17 +151,17 @@ export default async function NightPage({ params, searchParams }: Props) {
 
             <ol className="slots">
               <SlotView
-                kind="event" title="Event (optional)" chosen={n.eventStop}
+                kind="event" title={n.eventStop ? "Event" : "Event (optional)"} chosen={pick("event") ?? n.eventStop}
                 swap={nightHref(city.slug, p, { e: undefined, at: n.anchor })}
-                slot={s.events} empty={`Nothing else listed nearby ${dayName(n.date, n.today).toLowerCase()}.`}
+                slot={s.events} empty={`No events listed nearby ${onDay}.`}
                 note={null}
               />
               <SlotView
-                kind="eat" title="Eat" chosen={n.eat} swap={nightHref(city.slug, p, { eat: undefined })}
+                kind="eat" title="Eat" chosen={pick("eat") ?? n.eat} swap={nightHref(city.slug, p, { eat: undefined })}
                 slot={s.eat} empty="No restaurants found nearby." note={n.eatNote}
               />
               <SlotView
-                kind="do" title="Do" chosen={n.doIt} swap={nightHref(city.slug, p, { do: undefined })}
+                kind="do" title="Do" chosen={pick("do") ?? n.doIt} swap={nightHref(city.slug, p, { do: undefined })}
                 slot={s.doIt} empty={`No ${city.name} classics nearby.`} note={null}
               />
             </ol>
