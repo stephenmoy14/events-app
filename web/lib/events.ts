@@ -1,5 +1,5 @@
 import { type CitySlug, CITIES, DEFAULT_CITY } from "./cities";
-import { addDays, chicagoDate, chicagoMidnight, isAllDay, PRICE_OPTIONS, type PriceKey, rangeFor, TIME_OPTIONS, type TimeKey, type When, WHEN_OPTIONS, weekday } from "./dates";
+import { addDays, chicagoDate, chicagoMidnight, hoursCovered, PRICE_OPTIONS, type PriceKey, rangeFor, TIME_OPTIONS, type TimeKey, type When, WHEN_OPTIONS, weekday } from "./dates";
 import { isCategory, type CategoryKey } from "./categories";
 import { areasFor, regionAreas, regionFor, regionNames } from "./neighborhoods";
 import { SAMPLE_EVENTS, SAMPLE_NEIGHBORHOODS } from "./sample";
@@ -31,7 +31,7 @@ export type Filters = {
   categories: CategoryKey[];
   price: PriceKey;
   times: TimeKey[];
-  weekendAny: boolean;  // time-of-day filter applies Mon–Fri only
+  weekendAny: boolean;  // "Weekends: any time": the time-of-day filter applies Mon–Fri only
   neighborhoods: string[];  // community areas (any of them)
   regions: string[];        // whole sides of town / boroughs (any of them), on top of neighborhoods
   q: string;
@@ -188,15 +188,13 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
   if (f.q) conditions.push(`or(title.ilike.*${f.q}*,venue_name.ilike.*${f.q}*,neighborhood.ilike.*${f.q}*)`);
   if (f.price === "free") qs.set("is_free", "is.true");
   else if (f.price !== "any") conditions.push(`or(is_free.is.true,price_min.lt.${f.price})`);
+  // Time of day: the event is happening during a picked slot (its `hours` overlap the slot's).
   if (searching && f.times.length) {
-    const h = `and(all_day.is.false,start_hour.in.(${allowedHours(f.times).join(",")}))`;
+    const h = `hours.ov.{${allowedHours(f.times).join(",")}}`;
     conditions.push(f.weekendAny ? `or(start_dow.in.(6,7),${h})` : h);
   } else {
     const hours = timeFilterHours(f, day);
-    if (hours) {
-      conditions.push("all_day.is.false");
-      qs.set("start_hour", `in.(${hours.join(",")})`);
-    }
+    if (hours) qs.set("hours", `ov.{${hours.join(",")}}`);
   }
   qs.set("and", `(${conditions.join(",")})`);
   if (f.categories.length) qs.set("category_group", `in.(${f.categories.join(",")})`);
@@ -216,7 +214,7 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
   if (f.price === "free") rs.set("is_free", "is.true");
   else if (f.price !== "any") rc.push(`or(is_free.is.true,price_min.lt.${f.price})`);
   if (f.times.length) {
-    const h = `and(all_day.is.false,start_hour.in.(${allowedHours(f.times).join(",")}))`;
+    const h = `hours.ov.{${allowedHours(f.times).join(",")}}`;
     rc.push(f.weekendAny ? `or(start_dow.in.(6,7),${h})` : h);
   }
   rs.set("and", `(${rc.join(",")})`);
@@ -311,10 +309,9 @@ function sampleView(f: Filters, now: Date, today: string, days: string[], day: s
     .filter((e) => !q || [e.title, e.venue_name, e.neighborhood].some((v) => v?.toLowerCase().includes(q)))
     .sort((a, b) => a.start_at.localeCompare(b.start_at));
 
-  const hourOf = (iso: string) => Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).format(new Date(iso)));
   const timeOk = (e: EventRow, d: string) => {
     const hours = timeFilterHours(f, d);
-    return !hours || (!isAllDay(e.start_at, e.end_at) && hours.includes(hourOf(e.start_at)));
+    return !hours || hoursCovered(e.start_at, e.end_at, tz).some((h) => hours.includes(h));
   };
   const overlaps = (e: EventRow, s: string, end: string, d: string) =>
     e.start_at < end && (e.end_at ?? e.start_at) >= s && timeOk(e, d);

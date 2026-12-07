@@ -123,6 +123,23 @@ export function isAllDay(startIso: string, endIso: string | null, tz: string = T
   return !endIso || new Date(endIso).getTime() - start.getTime() >= 20 * 3600_000;
 }
 
+/**
+ * The local hours of the day (0–23) an event covers, for the time-of-day filter. Same rule as
+ * the `hours` column in the database (migration 0019): all day or 20+ hours → every hour; no
+ * end → its start hour; otherwise each hour from start to end, wrapping past midnight.
+ */
+export function hoursCovered(startIso: string, endIso: string | null, tz: string = TZ): number[] {
+  const all = Array.from({ length: 24 }, (_, i) => i);
+  const start = new Date(startIso).getTime();
+  const end = endIso ? new Date(endIso).getTime() : null;
+  if (isAllDay(startIso, endIso, tz) || (end !== null && end - start >= 20 * 3600_000)) return all;
+  const hourOf = (t: number) => Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).format(new Date(t)));
+  if (end === null || end <= start) return [hourOf(start)];
+  const out = new Set<number>();
+  for (let t = start - (start % 3600_000); t < end; t += 3600_000) out.add(hourOf(Math.max(t, start)));
+  return [...out];
+}
+
 export function dayHeading(ymd: string, today: string): { name: string; date: string } {
   const d = dayDate(ymd);
   const date = dayFormat({ month: "long", day: "numeric" }).format(d);

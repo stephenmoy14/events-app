@@ -122,7 +122,7 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
             </div>
             <label className="switch">
               <input type="checkbox" name="wkend" value="1" defaultChecked={filters.weekendAny} />
-              <span>Only on weekdays</span>
+              <span>Weekends: any time</span>
             </label>
           </fieldset>
 
