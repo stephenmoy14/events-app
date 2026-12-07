@@ -65,6 +65,17 @@ sources:
     library: rochesterpubliclibrary
     venue: {name: Rochester Public Library, address: 101 2nd St SE}
 
+  # Experience Rochester (the visitor bureau's calendar), read the ordinary way: the public
+  # sitemap lists each event page, then each page is fetched. robots.txt allows it with a
+  # 2-second crawl delay; ~136 pages, about 6 minutes a run. Listed after the library so the
+  # library's own listing wins when both have the same event. Out-of-town events (Byron,
+  # Stewartville…) are dropped by the radius.
+  experience_rochester:
+    enabled: true
+    fetcher: simpleview_pages
+    cadence: daily
+    base_url: https://www.experiencerochestermn.com
+
 # Venues that only host one kind of thing (see chicago.yaml).
 venue_categories:
   music: [Mayo Civic Center Presentation Hall, CH Mayo Presentation Hall, North Star Bar]

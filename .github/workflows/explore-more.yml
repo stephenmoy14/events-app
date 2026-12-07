@@ -17,4 +17,7 @@ jobs:
       - name: New sources dry run (no database)
         env:
           USER_AGENT: EventsAppProbe/0.1 (github.com/stephenmoy14/events-app)
-        run: python probe_exp.py
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          EVENTBRITE_TOKEN: ${{ secrets.EVENTBRITE_TOKEN }}
+        run: python dryrun_rochester.py
