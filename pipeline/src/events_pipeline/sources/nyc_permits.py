@@ -3,8 +3,9 @@
 Audit (2026-12-06): one public dataset of approved permits, no key. Most rows aren't things to do
 (youth and adult sports field bookings, lawn closures, film shoots, "Special Event" park permits
 with private names), so only these types are kept: Greenmarkets and farmstands, street fairs
-and festivals, parades, and plaza and open-street events. About 130 in 60 days in winter, more
-in summer. Rows have a name, local start and end, borough and a street location
+and festivals, parades, and plaza and open-street events. Street, plaza and open-street permits
+are mostly company promotions, so they're kept only when the name says it's public (a fair, a
+menorah lighting, a parade). About 60 in 60 days in winter, many more in summer. Rows have a name, local start and end, borough and a street location
 ("BROADWAY between WEST 113 STREET and WEST 116 STREET"), but no description and no
 coordinates. Times are permit times, so a market's setup can start before it opens.
 """
@@ -19,9 +20,20 @@ from .base import Fetcher
 DATASET = "https://data.cityofnewyork.us/resource/tvpp-9vvx.json"
 DEFAULT_TYPES = ["Farmers Market", "Street Event", "Street Festival", "Parade",
                  "Plaza Event", "Plaza Partner Event", "Open Street Partner Event"]
-# Permits that aren't public events even within those types.
+# Permits that aren't public events even within those types: setup work, company and store
+# promotions, NYSE listing events, health-outreach vans.
 DEFAULT_SKIP_TITLES = [r"\bsetup\b", r"\bset up\b", r"\bload[- ]?(in|out)\b", r"\bstaging\b",
-                       r"\bclean[- ]?up\b", r"\bmaintenance\b", r"\brehearsal\b", r"\bprivate\b"]
+                       r"\bclean[- ]?up\b", r"\bmaintenance\b", r"\brehearsal\b", r"\bprivate\b",
+                       r"\bnyse\b", r"store opening", r"\boutreach\b", r"\bactivation\b", r"\bsampling\b",
+                       r"\bdisplay\b", r"\bphoto ?shoot\b", r"\bevent at\b", r"\bpress\b"]
+# Street, plaza and open-street permits are mostly company promotions, so those types are kept
+# only when the name says it's something the public would go to. Markets, parades and street
+# festivals are kept as they are.
+ALWAYS_KEEP = {"Farmers Market", "Parade", "Street Festival"}
+PUBLIC_WORDS = re.compile(r"fair|festival|\bfest\b|market|bazaar|parade|block party|carnival|celebration|"
+                          r"menorah|hanukkah|chanukah|christmas|tree lighting|diwali|lunar new year|kwanzaa|"
+                          r"concert|dance|music|movie|film night|art walk|open streets?|halloween|"
+                          r"easter|juneteenth|pride|heritage|cultural|family day|kids day|community day", re.I)
 LABELS = {"Farmers Market": "Farmers Market", "Parade": "Parade", "Street Festival": "Street Festival",
           "Street Event": "Street Fair"}
 PAGE = 1000
@@ -69,6 +81,8 @@ class NycPermitsFetcher(Fetcher):
         for r in rows:
             title = tidy_title(r.get("event_name", ""))
             if not title or not r.get("event_id") or any(p.search(title) for p in skip):
+                continue
+            if r.get("event_type") not in ALWAYS_KEEP and not PUBLIC_WORDS.search(title):
                 continue
             try:
                 start_at = datetime.fromisoformat(r["start_date_time"][:19]).replace(tzinfo=self.tz)

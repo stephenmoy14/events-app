@@ -20,6 +20,7 @@ def test_artic_times_price_and_private():
          "web_url": None, "program_titles": ["Families"]},
         {"id": 3, "title": "Members' Preview", "start_date": "2026-12-08T00:00:00-06:00", "is_private": True},
         {"id": 4, "title": "Drop-In Sketching", "start_date": "2027-01-07T00:00:00-06:00"},
+        {"id": 5, "title": "Member Lecture: Mary Cassatt", "start_date": "2026-12-18T00:00:00-06:00", "start_time": "11:00"},
     ]
     evs = {e.title: e for e in ArticFetcher({"timezone": "America/Chicago"}, {}, "art_institute").parse_rows(rows)}
     assert set(evs) == {"Spotlight Talk: Gabriel Metsu", "Holiday Art Making", "Drop-In Sketching"}
@@ -45,9 +46,16 @@ def test_nyc_permits_keeps_public_events_and_tidies_places():
         {"event_id": "3", "event_name": "Holiday Market Setup", "start_date_time": "2026-12-11T06:00:00.000",
          "event_type": "Plaza Event", "event_borough": "Manhattan", "event_location": "Union Square"},
         {"event_id": "4", "event_name": "", "start_date_time": "2026-12-11T06:00:00.000", "event_type": "Parade"},
+        {"event_id": "5", "event_name": "Pinterest Event at Studio 525", "start_date_time": "2026-12-10T11:00:00.000",
+         "event_type": "Street Event", "event_location": "WEST 24 STREET between 10 AVENUE and 11 AVENUE"},
+        {"event_id": "6", "event_name": "Street Health Outreach and Wellness", "start_date_time": "2026-12-10T07:30:00.000",
+         "event_type": "Street Event", "event_location": "HART STREET"},
+        {"event_id": "7", "event_name": "Astor Place Hanukkah Celebration Menorah Lighting", "start_date_time": "2026-12-10T16:45:00.000",
+         "event_type": "Plaza Event", "event_location": "Astor Place Plaza"},
     ]
     evs = {e.title: e for e in NycPermitsFetcher({"timezone": "America/New_York"}, {}, "nyc_permits").parse_rows(rows)}
-    assert set(evs) == {"Columbia Thursday Sunday Greenmarket", "Holiday Street Fair"}
+    assert set(evs) == {"Columbia Thursday Sunday Greenmarket", "Holiday Street Fair",
+                        "Astor Place Hanukkah Celebration Menorah Lighting"}
     gm = evs["Columbia Thursday Sunday Greenmarket"]
     assert gm.start_at == datetime(2026, 12, 10, 6, 0, tzinfo=ET)
     assert gm.venue_name == "Broadway between West 113 Street and West 116 Street"
@@ -62,3 +70,10 @@ def test_new_sources_are_configured():
         for n in names:
             cfg = city["sources"][n]
             assert cfg["enabled"] and cfg.get("fetcher", n) in REGISTRY
+
+
+def test_forest_preserves_labels():
+    from events_pipeline.enrich import category_group
+    assert category_group("Cross-Country Skiing / Central Cook County", "Ski Seminar") == "sports"
+    assert category_group("Animal Ambassador / North Cook County", "Wildlife Connections") == "outdoors"
+    assert category_group("Hiking & Walking", "Evening Owl Prowl") == "outdoors"
