@@ -3,20 +3,17 @@ on:
   push:
     branches: [explore-more-sources]
 jobs:
-  check:
+  shots:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     defaults:
       run:
-        working-directory: pipeline
+        working-directory: shotsjob
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install -q -e .
-      - name: New sources dry run (no database)
-        env:
-          USER_AGENT: EventsAppProbe/0.1 (github.com/stephenmoy14/events-app)
-          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
-          EVENTBRITE_TOKEN: ${{ secrets.EVENTBRITE_TOKEN }}
-        run: python dryrun_rochester.py
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - run: npm init -y >/dev/null && npm i -s playwright@1 && npx playwright install --with-deps chromium >/dev/null
+      - run: mkdir -p shots && node shoot_ny.mjs
+      - name: Print screenshots (base64)
+        run: for f in shots/*.png; do echo "=====BEGIN $f"; base64 -w 0 "$f"; echo; echo "=====END $f"; done
