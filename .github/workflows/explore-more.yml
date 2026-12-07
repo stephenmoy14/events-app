@@ -15,4 +15,4 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -q httpx
       - name: More sources probe
-        run: python probe_more.py
+        run: python probe_more2.py
