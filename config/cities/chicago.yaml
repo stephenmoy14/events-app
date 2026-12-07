@@ -107,6 +107,23 @@ sources:
     delay_seconds: 10
     default_venue: {name: DuSable Black History Museum, address: 740 E. 56th Pl., lat: 41.7918, lon: -87.6073}
 
+  # Forest Preserves of Cook County: nature-center programs, guided hikes, yoga, storytimes
+  # (same WordPress calendar plugin). Checked 2026-12-06: ~200 events in 60 days, API public,
+  # robots.txt allows it (it only blocks AI crawlers by name).
+  forest_preserves_cook_county:
+    enabled: true
+    fetcher: tribe_events
+    cadence: daily       # about 4 requests a run
+    base_url: https://fpdcc.com
+    delay_seconds: 5
+
+  # Art Institute of Chicago public API: gallery talks, studio nights, family art-making.
+  # Checked 2026-12-06: ~30 public programs in 60 days.
+  art_institute:
+    enabled: true
+    fetcher: artic
+    cadence: daily       # one or two requests a run
+
   # Chicago Park District one-off events (city open data, refreshed daily). Classes and
   # leagues in the same dataset are skipped. Audit 2026-12-02.
   chicago_park_district:
