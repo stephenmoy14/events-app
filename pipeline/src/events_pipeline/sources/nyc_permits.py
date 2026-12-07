@@ -64,7 +64,7 @@ class NycPermitsFetcher(Fetcher):
                  " AND event_type in(" + ",".join("'" + t.replace("'", "''") + "'" for t in types) + ")")
         rows, offset = [], 0
         while True:
-            page = self.get(DATASET, params={"$where": where, "$order": "event_id", "$limit": PAGE, "$offset": offset}).json()
+            page = self.get(DATASET, params={"$where": where, "$order": ":id", "$limit": PAGE, "$offset": offset}).json()
             rows += page
             if len(page) < PAGE:
                 break
