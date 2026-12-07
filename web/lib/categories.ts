@@ -49,4 +49,5 @@ export const SOURCE_NAMES: Record<string, string> = {
   rochester_ticketmaster: "Ticketmaster",
   rochester_eventbrite: "Eventbrite",
   rochester_public_library: "Rochester Public Library",
+  experience_rochester: "Experience Rochester",
 };

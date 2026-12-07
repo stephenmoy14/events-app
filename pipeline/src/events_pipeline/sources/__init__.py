@@ -9,6 +9,7 @@ from .eventbrite import EventbriteFetcher
 from .librarymarket import LibraryMarketFetcher
 from .artic import ArticFetcher
 from .nyc_permits import NycPermitsFetcher
+from .simpleview_pages import SimpleviewPagesFetcher
 from .localist import LocalistFetcher
 from .nyc_parks import NycParksFetcher
 from .park_district import ParkDistrictFetcher
@@ -19,5 +20,5 @@ REGISTRY: dict[str, type[Fetcher]] = {
     f.name: f
     for f in (TicketmasterFetcher, EventbriteFetcher, BiblioCommonsFetcher, TribeEventsFetcher,
               ParkDistrictFetcher, LocalistFetcher, NycParksFetcher, LibraryMarketFetcher,
-              ArticFetcher, NycPermitsFetcher)
+              ArticFetcher, NycPermitsFetcher, SimpleviewPagesFetcher)
 }
