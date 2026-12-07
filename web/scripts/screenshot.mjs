@@ -86,7 +86,7 @@ const shots = [
   ["mobile-suggest", phone, "/chicago?when=week", false, async (p) => { await p.fill("#q", "pil"); await p.waitForTimeout(800); }],
   ["mobile-search", phone, "/chicago?when=week&q=jazz", false],
   ["mobile-pilsen", phone, "/chicago?when=week&q=pilsen", false],
-  ["mobile-list-picker", phone, "/chicago?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.click("text=Add to a shared list"); await p.waitForTimeout(600); }],
+  ["mobile-list-picker", phone, "/chicago?when=week&day=__TOMORROW__", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.click("text=Add to a shared list"); await p.waitForTimeout(600); }],
   ["mobile-lists", phone, "/lists", false],
   ["mobile-classics", phone, "/chicago/classics", false],
   ["mobile-classic-event", phone, "/e/__GREENMILL__", false, async (p) => { await p.evaluate(() => window.scrollTo(0, 500)); }],
@@ -99,7 +99,7 @@ const shots = [
   ["dark-mobile-week", phone, "/chicago?when=week", false],
   ["dark-mobile-sheet", phone, "/chicago?when=week&cat=music", false, openSheet],
   ["dark-mobile-calendar", phone, "/chicago?when=custom&from=__DAY2__&to=__DAY2__&pick=1", false, openSheet],
-  ["dark-mobile-menu", phone, "/chicago?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
+  ["dark-mobile-menu", phone, "/chicago?when=week&day=__TOMORROW__", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
   ["dark-mobile-event-page", phone, "/e/__FIRST__", false],
   ["dark-desktop-pick-city", desktop, "/?pick=1", false],
 ];
@@ -115,7 +115,9 @@ for (const [name, viewport, path, fullPage, action] of shots) {
     url = url.replace("__TOMORROW__", t.toISOString().slice(0, 10));
   }
   if (url.includes("__FIRST__")) {
-    const j = await (await fetch(base + "/api/events?when=week")).json();
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date());
+    const t = new Date(today + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + 1);
+    const j = await (await fetch(base + "/api/events?when=week&day=" + t.toISOString().slice(0, 10))).json();
     url = url.replace("__FIRST__", j.events?.[0]?.id ?? "none");
   }
   if (url.includes("__GREENMILL__")) {
