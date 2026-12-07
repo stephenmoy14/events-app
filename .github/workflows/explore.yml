@@ -1,0 +1,18 @@
+name: Explore sources (temporary)
+on:
+  push:
+    branches: [explore-sources]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          echo "== old address, with a path"
+          curl -s -o /dev/null -D - "https://events-app-chicago.vercel.app/l/abc?x=1" | grep -iE "^HTTP|^location"
+          echo "== new address"
+          curl -s -o /dev/null -w "home %{http_code}\n" https://lastminuteplanners.vercel.app/chicago
+          curl -s https://lastminuteplanners.vercel.app/c/katzs-delicatessen | grep -o 'og:url" content="[^"]*'
+          echo "== sign-in page"
+          curl -s https://lastminuteplanners.vercel.app/login | grep -oE 'accounts.google.com/gsi/client|data-client_id="[^"]{0,20}|client_id[^,]{0,30}' | head -3
+          curl -s https://lastminuteplanners.vercel.app/login | grep -o 'events-app-chicago[^"]*' | head -3
