@@ -90,6 +90,14 @@ sources:
     delay_seconds: 10
     default_venue: {name: Queens Botanical Garden, address: 43-50 Main St, Flushing, lat: 40.7514, lon: -73.8281}
 
+  # The city's permitted-events open data (tvpp-9vvx): Greenmarkets, street fairs, parades,
+  # plaza and open-street events; sports permits, lawn closures and film shoots are left out.
+  # Checked 2026-12-06: ~130 in 60 days in winter. No descriptions or coordinates.
+  nyc_permits:
+    enabled: true
+    fetcher: nyc_permits
+    cadence: daily
+
 # Venues that only host one kind of thing (see chicago.yaml).
 venue_categories:
   music: [Blue Note, Village Vanguard, Smalls, Mezzrow, Birdland, Jazz Standard, Dizzy's Club,
