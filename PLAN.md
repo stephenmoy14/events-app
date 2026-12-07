@@ -57,7 +57,7 @@ Rule: one source working end to end before adding more. Each phase ends with som
 - [x] Works without JavaScript; mobile-first; sample data when Supabase isn't configured
 - [x] CI: typecheck, build and screenshots on every push (`.github/workflows/web.yml`)
 - [x] Run `db/migrations/0006_web.sql` and `0007` in Supabase
-- [x] Deploy on Vercel (events-app-chicago.vercel.app)
+- [x] Deploy on Vercel (lastminuteplanners.vercel.app; the old events-app-chicago.vercel.app redirects there)
 - [x] Day strip + arrows, custom date range, price ranges, time of day with weekend override
 - [ ] Check it on your phone with real data; note what's annoying
 

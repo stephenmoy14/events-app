@@ -6,7 +6,7 @@ import { getAccount } from "@/lib/account";
 import { googleCalendarUrl } from "@/lib/calendar-links";
 import { category, SOURCE_NAMES } from "@/lib/categories";
 import { chicagoDate, dayDate, dayFormat, formatTime, isAllDay } from "@/lib/dates";
-import { tzOf } from "@/lib/cities";
+import { cityOf, tzOf } from "@/lib/cities";
 import { getEventsByIds } from "@/lib/events";
 import { classicMatcher, CLASSIC_TYPES, getClassics } from "@/lib/classics";
 import { ClassicsNearby, EatNearby } from "../../nearby";
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${e.title} | Chicago, for last-minute planners`,
     description,
-    openGraph: { title: e.title, description, url: `${SITE_URL}/e/${e.id}`, siteName: "Chicago, for last-minute planners", type: "website" },
+    openGraph: { title: e.title, description, url: `${SITE_URL}/e/${e.id}`, siteName: `${cityOf(e.city).name}, for last-minute planners`, type: "website" },
   };
 }
 
