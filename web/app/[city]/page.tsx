@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { RememberCity } from "../remember-city";
 import { Flag } from "../flag";
-import { type DayView, type EventRow, type Filters, getDayView, getNeighborhoods, hrefWith, LoadError, PAGE_SIZE, parseFilters } from "@/lib/events";
+import { type DayView, type EventRow, type Filters, getDayView, getNeighborhoods, type NeighborhoodCount, hrefWith, LoadError, PAGE_SIZE, parseFilters } from "@/lib/events";
 import { RangeCalendar } from "../calendar";
 import { DayPager, DayStrip, dayLabel } from "../day-strip";
 import Link from "next/link";
@@ -54,7 +54,7 @@ export default async function Page({ params, searchParams }: Props) {
 
   const filters = parseFilters(raw, city.slug);
   let view: DayView;
-  let neighborhoods: string[];
+  let neighborhoods: NeighborhoodCount[];
   let classics: Awaited<ReturnType<typeof getClassics>>;
   try {
     [view, neighborhoods, classics] = await Promise.all([getDayView(filters), getNeighborhoods(city.slug), getClassics(city.slug)]);

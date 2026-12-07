@@ -28,14 +28,14 @@ const shots = [
   ["mobile-where-partial", phone, "/chicago?when=month&region=North+Side", false, async (p) => {
     await openSheet(p);
     await p.evaluate(() => { document.querySelectorAll(".side").forEach((d) => (d.open = true)); document.querySelector(".hood-field").scrollIntoView({ block: "start" }); });
-    await p.click(".side .pill:has(input[value='Lake View'])");
+    await p.click(".side .area-row:has(input[value='Lake View'])");
     await p.waitForTimeout(100);
   }],
   // Quick clicks: three neighborhoods tapped fast must all still be ticked once the page settles.
   ["mobile-where-quick", phone, "/chicago?when=month", false, async (p) => {
     await openSheet(p);
     await p.evaluate(() => { document.querySelectorAll(".side").forEach((d) => (d.open = true)); document.querySelector(".hood-field").scrollIntoView({ block: "start" }); });
-    for (const v of ["Loop", "Lake View", "West Town"]) { await p.click(`.side .pill:has(input[value='${v}'])`); await p.waitForTimeout(120); }
+    for (const v of ["Loop", "Lake View", "West Town"]) { await p.click(`.side .area-row:has(input[value='${v}'])`); await p.waitForTimeout(120); }
     await p.waitForTimeout(3000);
     const on = await p.$$eval(".side input[name=hood]:checked", (xs) => xs.map((x) => x.value));
     console.log("quick-click check:", JSON.stringify(on), "url:", p.url());
