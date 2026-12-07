@@ -74,8 +74,10 @@ const shots = [
   ["desktop-pick-city", desktop, "/?pick=1", false],
   ["mobile-city-menu", phone, "/chicago?when=week", false, async (p) => { await p.click(".city-switch > summary"); await p.waitForTimeout(150); }],
   ["legacy-redirect", phone, "/?when=week&cat=music", false],
-  ["mobile-menu", phone, "/chicago?when=week", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
-  ["mobile-saved-nudge", phone, "/chicago?when=week", false, async (p) => { await p.click(".event .save"); await p.waitForTimeout(300); }],
+  // These need an event on screen. Sample events are offsets from today, and late in the
+  // evening today's have all ended, so they look at tomorrow.
+  ["mobile-menu", phone, "/chicago?when=week&day=__TOMORROW__", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
+  ["mobile-saved-nudge", phone, "/chicago?when=week&day=__TOMORROW__", false, async (p) => { await p.click(".event .save"); await p.waitForTimeout(300); }],
   ["mobile-event-page", phone, "/e/__FIRST__", false],
   ["mobile-calendar-open", phone, "/chicago?when=custom", false, async (p) => { await openSheet(p); }],
   ["mobile-calendar-picking", phone, "/chicago?when=custom&from=__DAY2__&to=__DAY2__&pick=1", false, async (p) => { await openSheet(p); }],
@@ -107,6 +109,11 @@ const browser = await chromium.launch();
 for (const [name, viewport, path, fullPage, action] of shots) {
   const page = await browser.newPage({ viewport, deviceScaleFactor: 1, colorScheme: name.startsWith("dark-") ? "dark" : "light" });
   let url = path.replace("__DAY2__", dayN(2)).replace("__DAY4__", dayN(4)).replace("__DAY6__", dayN(6));
+  if (url.includes("__TOMORROW__")) {
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(new Date());
+    const t = new Date(today + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + 1);
+    url = url.replace("__TOMORROW__", t.toISOString().slice(0, 10));
+  }
   if (url.includes("__FIRST__")) {
     const j = await (await fetch(base + "/api/events?when=week")).json();
     url = url.replace("__FIRST__", j.events?.[0]?.id ?? "none");

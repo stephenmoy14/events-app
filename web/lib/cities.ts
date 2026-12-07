@@ -1,7 +1,6 @@
 /**
  * The cities the site covers. Each has its own address (/chicago, /ny), time zone and look.
  * "live" cities appear in the city picker; others only open by direct link while being built.
- * (Rochester, MN: being built, Dec 2026.)
  */
 export type CitySlug = "chicago" | "ny" | "rochester";
 
@@ -25,7 +24,7 @@ export const CITIES: Record<CitySlug, City> = {
     center: { lat: 40.7128, lon: -74.006 }, tagline: "for last-minute planners",
   },
   rochester: {
-    slug: "rochester", name: "Rochester", tz: "America/Chicago", live: false,
+    slug: "rochester", name: "Rochester", tz: "America/Chicago", live: true,
     center: { lat: 44.0225, lon: -92.463 }, tagline: "for last-minute planners",
   },
 };
