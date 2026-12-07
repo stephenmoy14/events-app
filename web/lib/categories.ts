@@ -43,4 +43,7 @@ export const SOURCE_NAMES: Record<string, string> = {
   nyc_parks: "NYC Parks",
   moca_nyc: "Museum of Chinese in America",
   queens_botanical_garden: "Queens Botanical Garden",
+  rochester_ticketmaster: "Ticketmaster",
+  rochester_eventbrite: "Eventbrite",
+  rochester_public_library: "Rochester Public Library",
 };

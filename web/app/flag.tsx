@@ -5,9 +5,12 @@ import { Star } from "./star";
 /**
  * The city's flag across the page. Chicago: two light-blue stripes with the four red stars
  * between them. New York: a blue stripe over an orange one (the city flag's colors), with one
- * mark for each of the five boroughs. On the home page the band also carries the live count.
+ * mark for each of the five boroughs. Rochester: royal blue over gold (the city flag is royal
+ * blue with a white circle), with one ring for that circle. On the home page the band also
+ * carries the live count.
  * Pages that belong to no city (Saved, Lists, sign-in) use the city you last picked.
- * The whole page takes the flag's colors (see :root:has(.flag-band-ny) in globals.css).
+ * The whole page takes the flag's colors (see :root:has(.flag-band-ny) and .flag-band-rochester
+ * in globals.css).
  */
 export async function Flag({ count, city }: { count?: number; city?: string }) {
   if (!city) {
@@ -19,7 +22,9 @@ export async function Flag({ count, city }: { count?: number; city?: string }) {
       <span className="flag-stars" aria-hidden="true">
         {city === "ny"
           ? [0, 1, 2, 3, 4].map((i) => <span key={i} className="borough-mark" />)
-          : <><Star /> <Star /> <Star /> <Star /></>}
+          : city === "rochester"
+            ? <span className="ring-mark" />
+            : <><Star /> <Star /> <Star /> <Star /></>}
       </span>
       {count ? (
         <p className="flag-count">

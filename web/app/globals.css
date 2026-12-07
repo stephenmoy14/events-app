@@ -1561,6 +1561,47 @@ a.city-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
   --busy3: #244878;
   --range: #3563a8;
 }
+/* ---------- Rochester's colors ----------
+   The city flag is royal blue with a white circle; gold is the accent. Gold used for text is
+   darkened to stay readable. */
+:root:has(.flag-band-rochester) {
+  --line: #005fac;
+  --line2: #c6832f;
+  --star: #9a5f14;
+  --busy1: #eaf2fa;
+  --busy2: #d2e3f4;
+  --busy3: #a9c9ea;
+  --range: #9cc0e6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):has(.flag-band-rochester) {
+    --line: #5b9ee0;
+    --line2: #e2a85a;
+    --star: #e2a85a;
+    --busy1: #132538;
+    --busy2: #183350;
+    --busy3: #20456d;
+    --range: #2f62a0;
+  }
+}
+:root[data-theme="dark"]:has(.flag-band-rochester) {
+  --line: #5b9ee0;
+  --line2: #e2a85a;
+  --star: #e2a85a;
+  --busy1: #132538;
+  --busy2: #183350;
+  --busy3: #20456d;
+  --range: #2f62a0;
+}
+.ring-mark {
+  display: inline-block;
+  width: clamp(18px, 4.6vw, 26px);
+  height: clamp(18px, 4.6vw, 26px);
+  margin: 1px 2px;
+  border-radius: 50%;
+  border: 4px solid var(--line);
+  background: #fff;
+}
 .flag { border-bottom-color: var(--line2, var(--line)); }
 .borough-mark {
   display: inline-block;

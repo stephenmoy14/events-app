@@ -1,0 +1,74 @@
+# Rochester, Minnesota. Same shape as chicago.yaml (see the notes there).
+# Not shown on the site until `live` is turned on in web/lib/cities.ts and the cities table.
+# Source check Dec 5, 2026 (project doc "Rochester, MN — source check"): about 150 events in
+# 60 days, mostly the library, a hand-picked Eventbrite list and Mayo Civic Center shows.
+city: rochester
+display_name: Rochester
+timezone: America/Chicago
+window_days: 65          # fetch window; the app shows 60
+state_code: MN
+country_code: US
+
+# Downtown (Peace Plaza). Kept to the city itself: 12 km reaches the city's edges but not
+# Byron, Stewartville or Mantorville.
+center: [44.0225, -92.4630]
+radius_km: 12
+# Box for Eat nearby restaurants (OpenStreetMap): [south, west, north, east]
+places_bbox: [43.94, -92.58, 44.11, -92.36]
+
+# No neighborhoods: Rochester has no official neighborhood map like Chicago's community areas,
+# so events aren't tagged and the Where filter doesn't show.
+
+# Source names are unique across cities, so shared fetchers get a city prefix here.
+sources:
+  rochester_ticketmaster:
+    enabled: true
+    fetcher: ticketmaster
+    cadence: daily
+    # About 10 events in 60 days (checked 2026-12-05), nearly all at Mayo Civic Center.
+    chunk_days: 30
+    keep_states: [MN]
+    skip_started_before_window: true
+    collapse_timed_entry: true
+    skip_titles: ['\bparking\b', '\bgeneral admission\b', '\bday pass\b', '\bflex(ible)? (entry|admission)\b']
+    params:
+      latlong: "44.0225,-92.4630"
+      radius: "10"
+      unit: miles
+
+  rochester_eventbrite:
+    enabled: true
+    fetcher: eventbrite
+    cadence: daily
+    include_online: false
+    # Built 2026-12-05 from Eventbrite's Rochester listings: local organizers only (events in
+    # the next 60 days at the time in brackets). Left out: out-of-town training sellers, job
+    # fairs, store promotions, church services and one-off private sellers.
+    venue_ids: []
+    organizer_ids: [
+      31215548913,    # Quarry Hill Nature Center (3)
+      38476008843,    # Next Stop Comedy (2)
+      26833384999,    # Rochester Pops Orchestra (1)
+      45845083793,    # Sargent's: garden center workshops (2)
+      55772935673,    # Jack's Bottle Shop: tastings (1)
+      121903534994,   # Day & Night Collective (1)
+      17827507074,    # Destination Medical Center: downtown talks and events (1)
+      42410065813,    # Collider Foundation (1)
+      120650052611,   # Puzzled Professionals: puzzle competitions at HyperSpace Starcade (7)
+      39819195793,    # Rose Craft Shows: holiday craft and gift show at Mayo Civic Center (1)
+    ]
+
+  rochester_public_library:
+    enabled: true
+    fetcher: librarymarket
+    cadence: daily       # one request a run
+    library: rochesterpubliclibrary
+    venue: {name: Rochester Public Library, address: 101 2nd St SE}
+
+# Venues that only host one kind of thing (see chicago.yaml).
+venue_categories:
+  music: [Mayo Civic Center Presentation Hall, CH Mayo Presentation Hall, North Star Bar]
+  theater: [Rochester Civic Theatre, Rochester Repertory Theatre, Words Players]
+  arts: [Rochester Art Center, History Center of Olmsted County, Historic Chateau Theatre, SEMVA]
+  outdoors: [Quarry Hill Nature Center, Quarry Hill Park, Silver Lake Park, Oxbow Park, Zollman Zoo]
+  comedy: [Goonies Comedy Club]

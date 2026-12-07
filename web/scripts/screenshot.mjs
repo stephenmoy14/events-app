@@ -60,6 +60,8 @@ const shots = [
     const after = await p.$$eval(".applied .chip", (xs) => xs.map((x) => x.textContent.trim()));
     console.log("chips-quick check:", JSON.stringify({ right, after }), "url:", p.url());
   }],
+  ["mobile-rochester-preview", phone, "/rochester?when=week", false],
+  ["dark-mobile-rochester-preview", phone, "/rochester?when=week", false],
   ["desktop-where-regions", desktop, "/chicago?when=month&region=North+Side&region=Downtown&hood=Lower+West+Side", false, async (p) => {
     await p.evaluate(() => { document.querySelectorAll(".side").forEach((d) => (d.open = true)); document.querySelector(".hood-field").scrollIntoView({ block: "start" }); });
   }],
