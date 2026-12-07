@@ -17,4 +17,4 @@ jobs:
       - name: New sources dry run (no database)
         env:
           USER_AGENT: EventsAppProbe/0.1 (github.com/stephenmoy14/events-app)
-        run: python dryrun_more.py
+        run: python probe_exp.py
