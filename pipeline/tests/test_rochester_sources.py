@@ -55,5 +55,5 @@ def test_rochester_config_loads_and_fetchers_exist():
     assert city["city"] == "rochester" and city["timezone"] == "America/Chicago"
     assert not city.get("neighborhoods")
     for name, cfg in city["sources"].items():
-        assert name.startswith("rochester_")
+        assert "rochester" in name
         assert cfg.get("fetcher", name) in REGISTRY

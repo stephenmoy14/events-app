@@ -24,7 +24,7 @@ print("by group", collections.Counter(e.category_group for e in allev).most_comm
 print("by source+group", collections.Counter((e.source, e.category_group) for e in allev).most_common(40))
 print("experience labels", collections.Counter(e.category_group for e in allev if e.source == "experience_rochester").most_common())
 print("library labels", collections.Counter(e.category for e in allev if e.source == "rochester_public_library").most_common(30))
-for e in sorted([x for x in allev if x.source == 'experience_rochester'], key=lambda e: e.start_at)[:45]:
+for e in sorted([x for x in allev if x.source == 'experience_rochester'], key=lambda e: e.start_at)[:60]:
     print(f"  {e.start_at:%a %b %d %H:%M} [{e.category_group}] {e.title[:60]} @ {e.venue_name} ({e.source})")
 print("week sample:", [(str(d), n) for d, n in sorted(days.items())[:14]])
 

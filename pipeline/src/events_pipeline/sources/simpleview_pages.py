@@ -8,7 +8,8 @@ Address, Time and Price as text, and carries the same fields as JSON (startDate,
 recurType, startTime, endTime, location, address1, city, latitude, longitude, admission).
 The site's own event search goes through a token-protected API, which isn't used here.
 
-Recurring events are expanded into dates inside the window:
+Recurring events are expanded into dates inside the window (exhibitions and open hours that
+recur daily for weeks stay one listing spanning the stretch):
   - a list of dates ("12/4/2026, 12/5/2026")
   - "Recurring weekly on Wednesday" (or several days) between the start and end dates
   - "Recurring daily"
@@ -66,14 +67,21 @@ def _clock(value: str | None) -> time | None:
     return None
 
 
-def _day(value: str | None, tz) -> date | None:
-    """'2026-12-12T05:00:00.000Z' (local midnight in UTC) → 2026-12-12 in the city's zone."""
+def _day(value: str | None, tz=None) -> date | None:
+    """The calendar day a stored date stands for. The site stores days as local midnight with a
+    fixed offset, whatever the season: '2026-12-12T05:00:00Z' is Dec 12 and
+    '2026-12-13T04:59:59Z' (an end of day) is Dec 12, so the UTC date is used, minus one for
+    an end-of-day value in the early hours. Converting to Central time would land a day early
+    in winter."""
     if not value:
         return None
     try:
-        return datetime.fromisoformat(value.replace("Z", "+00:00")).astimezone(tz).date()
+        dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
     except ValueError:
         return None
+    if dt.hour < 12 and dt.minute == 59 and dt.second == 59:
+        return dt.date() - timedelta(days=1)
+    return dt.date()
 
 
 def occurrence_days(dates_text: str | None, recurrence: str | None, first: date | None, last: date | None,
@@ -112,15 +120,16 @@ class SimpleviewPagesFetcher(Fetcher):
         base = self.cfg["base_url"].rstrip("/")
         sitemap = self.get(base + "/sitemap.xml").text
         urls = [u for u in re.findall(r"<loc>([^<]+)</loc>", sitemap) if re.search(r"/event/[^/]+/\d+/?$", u)]
-        events: dict[str, Event] = {}
+        events: dict[tuple, Event] = {}
         for url in urls[: self.cfg.get("max_pages", 400)]:
             try:
                 page = self.get(url).text
             except Exception:       # one missing page shouldn't stop the rest
                 continue
             for ev in self.parse_page(page, url):
+                # The same show often has a page per run of dates; keep one per showing.
                 if self.in_window(ev):
-                    events[ev.source_event_id] = ev
+                    events.setdefault((ev.title.lower(), ev.start_at, (ev.venue_name or "").lower()), ev)
         return list(events.values())
 
     def parse_page(self, page: str, url: str) -> list[Event]:
@@ -148,7 +157,13 @@ class SimpleviewPagesFetcher(Fetcher):
         price = (_field(lines, "Price") or _json(page, "admission") or "").strip()
         free = bool(re.fullmatch(r"(?i)free\.?|\$?0(\.00)?", price)) or None
         image = _meta(page, "og:image")
-        ranged = not _field(lines, "Recurrence") and first and last and last > first and len(days) == 1
+        recurrence = (_field(lines, "Recurrence") or "").lower()
+        ranged = not recurrence and first and last and last > first and len(days) == 1
+        # Exhibitions and open hours come as "every day" (or 4+ days a week) for weeks: one
+        # listing that runs the whole stretch, not a copy on every day.
+        busy_week = recurrence.startswith("recurring weekly") and sum(w in recurrence for w in WEEKDAYS) >= 4
+        if (recurrence.startswith("recurring daily") or busy_week) and first and last and (last - first).days > 14 and days:
+            days, ranged = days[:1], True
         out = []
         for d in days[:MAX_PER_PAGE]:
             s = datetime.combine(d, t0 or time(0, 0), self.tz)
