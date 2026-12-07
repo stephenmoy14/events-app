@@ -61,8 +61,8 @@ class ArticFetcher(Fetcher):
         out = []
         for r in rows:
             title = (r.get("title") or "").strip()
-            if not title or not r.get("id") or r.get("is_private"):
-                continue
+            if not title or not r.get("id") or r.get("is_private") or re.match(r"members?\b", title, re.I):
+                continue          # private and members-only programs
             try:
                 day = datetime.fromisoformat(str(r["start_date"]).replace("Z", "+00:00")[:19]).date()
             except (KeyError, ValueError):

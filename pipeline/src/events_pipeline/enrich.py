@@ -92,6 +92,19 @@ _EXACT_LABELS = {
     "book clubs": "learning",
     "celebrations": "community",
     "tours": "outdoors",
+    # Forest Preserves of Cook County event categories
+    "animal ambassador": "outdoors",
+    "arts & crafts": "arts",
+    "education": "learning",
+    "fitness": "sports",
+    "cross-country skiing": "sports",   # not country music
+    "astronomy": "learning",
+    "hiking & walking": "outdoors",
+    "birding": "outdoors",
+    "campfire": "outdoors",
+    "wellness in the woods": "sports",
+    "storytelling": "family",
+    "volunteer": "outdoors",
     # Rochester (MN) Public Library program types (LibraryMarket)
     "creative": "arts",
     "learning": "learning",
@@ -104,7 +117,10 @@ _TITLE_FIRST = {"art, music and performances", "performing & visual arts"}
 
 # Labels that mean "no label" (Ticketmaster uses these for unclassified events).
 _EMPTY_LABELS = {"undefined", "miscellaneous", "other", "n/a",
-                 "social gathering", "partner program"}   # library labels that don't say what it is
+                 "social gathering", "partner program",   # library labels that don't say what it is
+                 # Forest Preserves regions
+                 "north cook county", "northwest cook county", "central cook county",
+                 "southwest cook county", "south cook county"}
 
 
 def category_group(raw: str | None, title: str | None = None) -> str:
