@@ -1514,6 +1514,8 @@ a.city-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
   background: linear-gradient(#fff 0 17%, #41b6e6 17% 33%, #fff 33% 67%, #41b6e6 67% 83%, #fff 83%);
 }
 .flag-ny { background: linear-gradient(90deg, #003884 0 33.3%, #fff 33.3% 66.6%, #ff6b00 66.6%); }
+/* Rochester: royal blue with a white circle, like the city flag. */
+.flag-rochester { background: radial-gradient(circle at 50% 50%, #fff 0 9px, transparent 9.5px), #005fac; }
 .brand-star.none { color: var(--muted); }
 .picker .summary { margin-top: 12px; }
 .flag-chicago { position: relative; }
