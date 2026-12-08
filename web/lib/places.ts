@@ -12,14 +12,14 @@ const KIND: Record<string, string> = {
 export const kindText = (p: Pick<Place, "kind" | "cuisine">) =>
   [p.cuisine, KIND[p.kind] ?? p.kind].filter(Boolean).join(" · ");
 
-/** Restaurants, cafés and bars within a mile, nearest first (OpenStreetMap data). */
-export async function placesNear(lat: number, lon: number): Promise<Place[]> {
+/** Restaurants, cafés and bars within `withinMi` (a mile by default), nearest first (OpenStreetMap data). */
+export async function placesNear(lat: number, lon: number, withinMi = 1, limit = 60): Promise<Place[]> {
   const cfg = supabaseConfig();
   if (!cfg) return [];
   const r = await fetch(`${cfg.url}/rest/v1/rpc/places_near`, {
     method: "POST",
     headers: { apikey: cfg.key, Authorization: `Bearer ${cfg.key}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ p_lat: lat, p_lon: lon, p_miles: 1, p_limit: 60 }),
+    body: JSON.stringify({ p_lat: lat, p_lon: lon, p_miles: withinMi, p_limit: limit }),
     next: { revalidate: 3600 },
   }).catch(() => null);
   if (!r?.ok) return [];

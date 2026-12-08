@@ -13,13 +13,15 @@
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "@supabase/ssr": "^0.5.2",
-    "@supabase/supabase-js": "^2.45.0"
+    "@supabase/supabase-js": "^2.45.0",
+    "leaflet": "^1.9.4"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
-    "typescript": "^5.8.0"
+    "typescript": "^5.8.0",
+    "@types/leaflet": "^1.9.12"
   },
   "engines": {
     "node": ">=20"

@@ -3,7 +3,7 @@ import { classicLabel } from "@/lib/cities";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flag } from "@/app/flag";
-import { CLASSIC_TYPES, directionsUrl, eventsAt, getClassic, getClassics, hoursUrl, seasonText } from "@/lib/classics";
+import { CLASSIC_TYPES, directionsUrl, eventsAt, getClassic, getClassics, goodNow, hoursUrl, seasonText } from "@/lib/classics";
 import { chicagoDate, formatTime, isAllDay } from "@/lib/dates";
 import { tzOf } from "@/lib/cities";
 import { SITE_URL } from "@/lib/site";
@@ -81,7 +81,15 @@ export default async function ClassicPage({ params, searchParams }: Props) {
           </section>
         ) : null}
 
-        <EatNearby at={c} classics={all} skip={c.slug} label={c.name} />
+        {goodNow(c) ? (
+          <p className="night-cta" data-city={c.city ?? "chicago"}>
+            <Link href={`/${c.city ?? "chicago"}/night?at=${c.lat.toFixed(5)},${c.lon.toFixed(5)}&${c.type === "eat" || c.tags.includes("eat") ? "eat" : "do"}=c:${c.slug}`} data-track="night_open_classic">
+              <strong>Make it a night from here</strong>
+              <span>Find what’s on nearby and {c.type === "eat" ? "one more thing to do" : "a place to eat"}</span>
+            </Link>
+          </p>
+        ) : null}
+        <EatNearby at={c} classics={all} skip={c.slug} label={c.name} city={c.city ?? "chicago"} />
         <ClassicsNearby at={c} classics={all} skip={c.slug} />
 
         <ReportForm slug={c.slug} name={c.name} status={reported === "1" ? "sent" : reported === "0" ? "failed" : undefined} />

@@ -79,3 +79,17 @@ the filters. The design stays in the project doc for reference.
 - [ ] Personal-only or public?
 - [ ] Confirm stack: Python + TS (scaffolded this way)
 - [ ] Mobile-first or desktop?
+
+## Phase 12 — Make it a night
+An event (optional), a place to eat and one more thing nearby, as one plan. Started as a
+coworker's "pick 3" idea; built first, business questions later. Project doc: Phase 12.
+- [x] `/<city>/night`: start from an event (button on event pages), a classic (button on classic pages), "Near me", a tapped pin, or the "Night out" tab
+- [x] Three slots (Event optional, Eat, Do); 4 picks each by walking distance, more behind "Show more"; Swap / Remove
+- [x] Walking radius 0.5 mi (1 mi when thin); "Include a short ride" toggle widens to 2.5 mi, labeled "short ride"
+- [x] Map (Leaflet + OpenStreetMap tiles): start pin, event / eat / do pins in their own color and shape, chosen stops numbered and joined, walking and ride circles; list and map highlight each other
+- [x] Timing: evening event → eat ~90 min before; daytime event → eat after
+- [x] `/<city>/plan?...`: the plan to share (the address is the plan), Google Maps links per leg (Walk + Transit; Walk + Drive in Rochester) and for the whole night
+- [x] Save plans to an account (shown under Saved)
+- [x] Counts in `night_stats` (no personal data); weekly totals in the `night_stats_weekly` view
+- [ ] Run `db/migrations/0020_night_out.sql` in Supabase (until then counting and saving do nothing; everything else works)
+- [ ] Later: opening hours (OSM `opening_hours` isn't in `places` yet), "Surprise me", more Do options, station badges from GTFS

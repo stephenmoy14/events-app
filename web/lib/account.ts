@@ -50,3 +50,17 @@ export function filtersQuery(params: URLSearchParams): string {
   return keep.toString();
 }
 
+
+export type SavedPlan = { id: string; city: string; plan_date: string; query: string; title: string };
+
+/** Plans kept from "Make it a night", soonest first (empty before migration 0020). */
+export async function getSavedPlans(): Promise<SavedPlan[]> {
+  const { supabase, user } = await currentUser();
+  if (!supabase || !user) return [];
+  const { data, error } = await supabase
+    .from("saved_plans")
+    .select("id,city,plan_date,query,title")
+    .order("plan_date", { ascending: true })
+    .limit(50);
+  return error ? [] : ((data ?? []) as SavedPlan[]);
+}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { classicLabel } from "@/lib/cities";
+import { classicLabel, cityOf } from "@/lib/cities";
 import { type Classic, goodNow, milesText, nameWords, nearby } from "@/lib/classics";
 import { kindText, mapsSearchUrl, type Place, placesNear } from "@/lib/places";
 import { ClassicCard } from "./classic-card";
@@ -28,7 +28,7 @@ type Row = { key: string; name: string; detail: string; mi: number; href: string
  * (more behind "Show more", up to 15); widens to a mile when fewer than 3 are that close;
  * a Google Maps link when nothing is within a mile. Classic restaurants and bars come first.
  */
-export async function EatNearby({ at, classics, skip, label }: { at: At; classics: Classic[]; skip?: string; label: string }) {
+export async function EatNearby({ at, classics, skip, label, city = "chicago" }: { at: At; classics: Classic[]; skip?: string; label: string; city?: string }) {
   const places = await placesNear(at.lat, at.lon);
   const eats = nearby<Classic>(
     classics.filter((c) => (c.type === "eat" || c.type === "drink" || c.tags.includes("eat")) && c.slug !== skip && goodNow(c)),
@@ -43,7 +43,7 @@ export async function EatNearby({ at, classics, skip, label }: { at: At; classic
       nameWords(item.name).some((w) => nameWords(p.name).includes(w)));
   const placeRows: Row[] = places.filter((p) => p.miles > 0.003 && !isClassic(p)).map((p) => ({
     key: p.osm_id, name: p.name, detail: kindText(p), mi: p.miles,
-    href: p.website || mapsSearchUrl(`${p.name}${p.address ? `, ${p.address}` : ""}, Chicago`),
+    href: p.website || mapsSearchUrl(`${p.name}${p.address ? `, ${p.address}` : ""}, ${cityOf(city).name}`),
   }));
   const all = [...classicRows, ...placeRows].sort((a, b) => Number(!!b.classic) - Number(!!a.classic) || a.mi - b.mi);
   const close = all.filter((r) => r.mi <= 0.5);
@@ -53,7 +53,7 @@ export async function EatNearby({ at, classics, skip, label }: { at: At; classic
   const find = mapsSearchUrl(`restaurants near ${at.lat},${at.lon}`);
 
   return (
-    <section className="classic-section eat-nearby">
+    <section className="classic-section eat-nearby" data-city={city}>
       <h2>Eat nearby</h2>
       {!pool.length ? (
         <p>No restaurants within a mile of {label}. <a href={find} target="_blank" rel="noopener">Find food near here</a>.</p>
@@ -83,9 +83,9 @@ function EatRow({ r }: { r: Row }) {
   return (
     <li>
       {r.classic ? (
-        <Link href={r.href} className="eat-name"><span className="eat-star" aria-hidden="true">★</span> {r.name}</Link>
+        <Link href={r.href} className="eat-name" data-track="eat_nearby_click"><span className="eat-star" aria-hidden="true">★</span> {r.name}</Link>
       ) : (
-        <a href={r.href} className="eat-name" target={external ? "_blank" : undefined} rel="noopener">{r.name}</a>
+        <a href={r.href} className="eat-name" target={external ? "_blank" : undefined} rel="noopener" data-track="eat_nearby_click">{r.name}</a>
       )}
       <span className="eat-detail">{r.detail}</span>
       <span className="eat-mi">{milesText(r.mi)}</span>

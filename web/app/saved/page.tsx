@@ -1,4 +1,5 @@
-import { getSavedEvents } from "@/lib/account";
+import { getSavedEvents, getSavedPlans, type SavedPlan } from "@/lib/account";
+import { addDays } from "@/lib/dates";
 import { classicMatcher, getClassics } from "@/lib/classics";
 import { Flag } from "@/app/flag";
 import { chicagoDate, dayDate, dayFormat } from "@/lib/dates";
@@ -12,7 +13,7 @@ export const dynamic = "force-dynamic";
 const longDate = dayFormat({ month: "long", day: "numeric" });
 
 export default async function Saved() {
-  const [{ user, events, savedCount }, classics] = await Promise.all([getSavedEvents(), getClassics()]);
+  const [{ user, events, savedCount }, classics, plans] = await Promise.all([getSavedEvents(), getClassics(), getSavedPlans()]);
   const classicOf = classicMatcher(classics);
   if (!user) {
     // Not signed in: show what's saved on this device, and why an account helps.
@@ -77,7 +78,31 @@ export default async function Saved() {
             ))}
           </div>
         )}
+        <SavedPlans plans={plans.filter((pl) => pl.plan_date >= addDays(today, -1))} />
       </main>
     </div>
+  );
+}
+
+/** Plans kept from "Make it a night" (yesterday's stay a day, then drop off). */
+function SavedPlans({ plans }: { plans: SavedPlan[] }) {
+  if (!plans.length) return null;
+  return (
+    <section className="classic-section saved-plans" aria-labelledby="plans-h">
+      <h2 id="plans-h">Saved plans</h2>
+      <ul className="eat-list">
+        {plans.map((pl) => (
+          <li key={pl.id}>
+            <a className="eat-name" href={`/${pl.city}/plan?${pl.query}`}>{pl.title.replace(/^Night out · /, "")}</a>
+            <form method="post" action="/api/plans" className="eat-mi">
+              <input type="hidden" name="action" value="remove" />
+              <input type="hidden" name="id" value={pl.id} />
+              <input type="hidden" name="back" value="/saved" />
+              <button type="submit" className="link-button quiet">Remove</button>
+            </form>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }

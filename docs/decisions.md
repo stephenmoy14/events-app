@@ -18,3 +18,7 @@
 | 2026-11-11 | Own Next.js API routes in front of Supabase's generated API | Defined endpoints and inputs; Supabase becomes an implementation detail |
 | 2026-11-11 | Accounts via Supabase Auth email links; saved events and default filters | Personal features without passwords; row rules keep data private |
 | 2026-11-11 | Dropped the event chatbot after building it | Little gain over the filters for the cost and upkeep |
+| 2026-12-07 | Make it a night: the plan lives in its address, no table needed to share | Free, shareable right away, nothing to clean up; saved plans just store the address |
+| 2026-12-07 | Starting area is a pin and a walking radius, not neighborhood boundaries | Simpler, works the same in every city |
+| 2026-12-07 | Transit: Google Maps links per leg plus a "short ride" toggle; no routing API | Stays free; real trip times need a paid service or a server |
+| 2026-12-07 | Map: Leaflet with OpenStreetMap's tiles | Free with credit for light use; one constant to swap if traffic grows |

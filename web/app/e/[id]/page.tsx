@@ -112,7 +112,15 @@ export default async function EventPage({ params }: Props) {
             {classic.tips.length ? <p className="field-note">Tip: {classic.tips[0]}</p> : null}
           </section>
         ) : null}
-        {at ? <EatNearby at={at} classics={classics} skip={classic?.slug} label={e.venue_name || "this event"} /> : null}
+        {at ? (
+          <p className="night-cta" data-city={e.city ?? "chicago"}>
+            <Link href={`${home}/night?e=${e.id}`} data-track="night_open_event">
+              <strong>Make it a night</strong>
+              <span>Add dinner and one more thing nearby, with a map and directions</span>
+            </Link>
+          </p>
+        ) : null}
+        {at ? <EatNearby at={at} classics={classics} skip={classic?.slug} label={e.venue_name || "this event"} city={e.city ?? "chicago"} /> : null}
         {at ? <ClassicsNearby at={at} classics={classics} skip={classic?.slug} /> : null}
         {!account.user ? <SaveNudge next={back} /> : null}
       </main>

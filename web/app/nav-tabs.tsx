@@ -14,6 +14,7 @@ export function NavTabs({ remembered }: { remembered?: string }) {
     ...(city ? [
       { href: base, label: "Events", match: (p: string) => p === base || p.startsWith("/e/") },
       { href: `${base}/classics`, label: "Classics", match: (p: string) => /^\/[a-z]+\/classics/.test(p) || p.startsWith("/c/") },
+      { href: `${base}/night`, label: "Night out", match: (p: string) => /^\/[a-z]+\/(night|plan)/.test(p), track: "night_open_tab" },
     ] : []),
     { href: "/saved", label: "Saved", match: (p: string) => p.startsWith("/saved") },
     { href: "/lists", label: "Lists", match: (p: string) => p.startsWith("/lists") || p.startsWith("/l/") },
@@ -23,7 +24,8 @@ export function NavTabs({ remembered }: { remembered?: string }) {
       {TABS.map((t) => {
         const on = t.match(path);
         return (
-          <Link key={t.href} href={t.href} className={on ? "tab on" : "tab"} aria-current={on ? "page" : undefined}>
+          <Link key={t.href} href={t.href} className={on ? "tab on" : "tab"} aria-current={on ? "page" : undefined}
+            data-track={"track" in t && !on ? t.track : undefined}>
             {t.label}
           </Link>
         );
