@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useTransition } from "react";
 import { markFormNav } from "@/lib/form-nav";
+import { clearPreview, previewFilters } from "@/lib/filter-preview";
 
 /**
  * Re-runs the filter form as soon as a choice changes, without a full page load, so the page
@@ -14,6 +15,7 @@ export function AutoSubmit({ formId }: { formId: string }) {
 
   useEffect(() => {
     document.documentElement.toggleAttribute("data-loading", pending);
+    if (!pending) clearPreview();
   }, [pending]);
 
   useEffect(() => {
@@ -34,6 +36,7 @@ export function AutoSubmit({ formId }: { formId: string }) {
       if (t.type === "search" || t.type === "text") return; // search waits for Enter
       // A new date range starts at its first day.
       if (t.name === "when") form.querySelectorAll<HTMLInputElement>("input[data-range]").forEach((i) => (i.disabled = true));
+      previewFilters(form);
       if (t.type === "checkbox") {
         clearTimeout(timer);
         timer = setTimeout(go, 350);

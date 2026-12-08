@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cookies } from "next/headers";
 import { CITY_COOKIE } from "@/lib/cities";
 import { currentUser } from "@/lib/supabase";
@@ -13,6 +14,9 @@ import { ThemeToggle } from "./theme-toggle";
 export async function TopBar() {
   const { user } = await currentUser();
   const remembered = (await cookies()).get(CITY_COOKIE)?.value;
+  const meta = (user?.user_metadata ?? {}) as Record<string, string | undefined>;
+  const avatar = meta.avatar_url ?? meta.picture;
+  const initial = (meta.full_name ?? meta.name ?? user?.email ?? "?").slice(0, 1).toUpperCase();
   return (
     <div className="topbar">
       <div className="topbar-in">
@@ -22,9 +26,12 @@ export async function TopBar() {
           {user ? (
             <>
               <MergeLocalSaves />
-              <form method="post" action="/auth/signout">
-                <button type="submit" className="bar-link" title={user.email ?? undefined}>Sign out</button>
-              </form>
+              <Link href="/me" className="me-link" aria-label="Your profile and Wrapped" title={user.email ?? undefined}>
+                {avatar
+                  ? // eslint-disable-next-line @next/next/no-img-element
+                    <img src={avatar} alt="" width={30} height={30} referrerPolicy="no-referrer" />
+                  : <span aria-hidden="true">{initial}</span>}
+              </Link>
             </>
           ) : (
             <SignInLink />

@@ -4,8 +4,8 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
 /**
- * Instant feedback when you tap a link: a thin bar under the top bar and the page dims until
- * the next page arrives. New sections (Events → Classics, another city) also show a loading
+ * Instant feedback when you tap a link: a thin bar under the top bar, and (for another page)
+ * the page dims until the next one arrives. New sections (Events → Classics, another city) also show a loading
  * skeleton right away (the loading.tsx files).
  */
 export function NavProgress() {
@@ -27,7 +27,10 @@ export function NavProgress() {
       const url = new URL(a.href, window.location.href);
       if (url.origin !== window.location.origin || url.pathname.startsWith("/api/")) return;
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;
-      document.documentElement.setAttribute("data-nav", "");
+      // Same page, new filters or day: just the thin bar. The page itself stays put (the event
+      // list dims on its own), so changing filters never looks like a reload. Dimming the whole
+      // page is only for going to another page.
+      document.documentElement.setAttribute("data-nav", url.pathname === window.location.pathname ? "soft" : "");
       clearTimeout(timer);
       timer = setTimeout(() => document.documentElement.removeAttribute("data-nav"), 10_000);
     };

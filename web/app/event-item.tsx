@@ -16,6 +16,11 @@ const shortDate = (tz: string) => {
   return f;
 };
 
+const hourOf = (iso: string, tz: string) =>
+  Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).format(new Date(iso)));
+const dowOf = (iso: string, tz: string) =>
+  ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short" }).format(new Date(iso)));
+
 /** One event in a list. `save` adds the save button: signed in → toggles; signed out → sign in. */
 export function EventItem({ e, untilFor, save, classic }: {
   e: EventRow;
@@ -41,7 +46,17 @@ export function EventItem({ e, untilFor, save, classic }: {
         : `Until ${shortDate(tz).format(end)}`;
   }
   return (
-    <li className="event" id={`ev-${e.id}`}>
+    <li
+      className="event"
+      id={`ev-${e.id}`}
+      // For instant filtering while the new list loads (see filter-preview.ts). Only events that
+      // start that day at a set time get an hour; others wait for the server.
+      data-cat={e.category_group ?? "other"}
+      data-free={e.is_free ? "1" : undefined}
+      data-pmin={e.price_min ?? undefined}
+      data-hour={!allDay && !untilFor ? hourOf(e.start_at, tz) : undefined}
+      data-dow={!allDay && !untilFor ? dowOf(e.start_at, tz) : undefined}
+    >
       <time className="time" dateTime={e.start_at}>{when}</time>
       <div className="body">
         <Link className="title" href={`/e/${e.id}`}>

@@ -51,6 +51,47 @@ const shots = [
     console.log("all-stays-open check:", await side.evaluate((d) => d.open), "url:", p.url());
   }],
   // Two chips removed quickly: both go right away, and both stay gone once the page settles.
+  ["desktop-filter-no-reload", desktop, "/chicago?when=week&day=__TOMORROW__", false, async (p) => {
+    await p.evaluate(() => {
+      window.__alive = 1;
+      window.__seen = { skeleton: false, removedMain: false };
+      new MutationObserver(() => {
+        if (document.querySelector(".sk-list")) window.__seen.skeleton = true;
+        if (!document.querySelector(".line-area")) window.__seen.removedMain = true;
+      }).observe(document.body, { childList: true, subtree: true });
+      const f = document.getElementById("filters");
+      f.__mark = 1;
+      window.__inputs = [...f.querySelectorAll("input")];
+      window.__scrollBefore = window.scrollY;
+    });
+    await p.click('.filters input[name="cat"] + span, .filters label:has(input[name="cat"])');
+    await p.waitForTimeout(60);
+    console.log("preview hid right away:", await p.evaluate(() => document.querySelectorAll("li.event[data-prehide]").length));
+    await p.waitForTimeout(190);
+    await p.screenshot({ path: "shots/desktop-filter-mid.jpg", type: "jpeg", quality: 60 });
+    const t0 = Date.now();
+    await p.waitForFunction(() => !document.documentElement.hasAttribute("data-loading"), null, { timeout: 8000 }).catch(() => {});
+    const waited = Date.now() - t0 + 250;
+    await p.waitForTimeout(800);
+    console.log("filter click:", JSON.stringify({
+      url: new URL(p.url()).search, msUntilDone: waited,
+      alive: await p.evaluate(() => window.__alive === 1), seen: await p.evaluate(() => window.__seen),
+      sameForm: await p.evaluate(() => document.getElementById("filters").__mark === 1),
+      inputsKept: await p.evaluate(() => window.__inputs.every((i) => i.isConnected)),
+      scrollKept: await p.evaluate(() => window.scrollY === window.__scrollBefore),
+      checked: await p.evaluate(() => [...document.querySelectorAll('#filters input[name="cat"]:checked')].map((i) => i.value)),
+    }));
+  }],
+  ["desktop-when-link", desktop, "/chicago?when=week", false, async (p) => {
+    const link = p.locator('#filters a[href*="when="]').first();
+    if (await link.count()) {
+      await link.click();
+      await p.waitForTimeout(120);
+      console.log("when link: sidebar opacity", await p.evaluate(() => getComputedStyle(document.querySelector(".sidebar")).opacity),
+        "nav attr", JSON.stringify(await p.evaluate(() => document.documentElement.getAttribute("data-nav"))));
+    } else console.log("when link: none (pills are inputs)");
+    await p.waitForTimeout(800);
+  }],
   ["desktop-chips-quick", desktop, "/chicago?when=week&cat=music&cat=comedy&price=20", false, async (p) => {
     await p.click(".applied a[aria-label='Remove Music']");
     await p.waitForTimeout(80);
@@ -216,6 +257,43 @@ await jumpCheck("desktop", desktop, async (p) => {
   }
   console.log(`JUMPCHECK day-arrows: ${res.join(", ")} url=${page.url().split("?")[1]}`);
   await page.close();
+}
+
+// The live site, with real data: what does a filter click look like there? (Read-only; a click
+// on a filter only changes the address.)
+try {
+  const page = await browser.newPage({ viewport: desktop, deviceScaleFactor: 1 });
+  await page.goto("https://lastminuteplanners.vercel.app/chicago?when=week", { waitUntil: "networkidle", timeout: 30000 });
+  await page.evaluate(() => {
+    window.__alive = 1;
+    window.__seen = { skeleton: false };
+    new MutationObserver(() => { if (document.querySelector(".sk-list")) window.__seen.skeleton = true; })
+      .observe(document.body, { childList: true, subtree: true });
+    const f = document.getElementById("filters");
+    if (f) f.__mark = 1;
+  });
+  for (const sel of ['#filters input[name="cat"] >> nth=0', '#filters input[name="when"] >> nth=1', '#filters input[name="price"] >> nth=1']) {
+    const t0 = Date.now();
+    await page.locator(sel).evaluate((el) => el.click());
+    const marks = [];
+    for (const ms of [100, 300, 700]) {
+      await page.waitForTimeout(ms - (Date.now() - t0) > 0 ? ms - (Date.now() - t0) : 0);
+      marks.push(await page.evaluate(() => ({
+        loading: document.documentElement.hasAttribute("data-loading"), nav: document.documentElement.getAttribute("data-nav"),
+        lineOpacity: getComputedStyle(document.querySelector(".line-area") ?? document.body).opacity,
+        sidebarOpacity: getComputedStyle(document.querySelector(".sidebar") ?? document.body).opacity,
+      })));
+    }
+    await page.waitForFunction(() => !document.documentElement.hasAttribute("data-loading"), null, { timeout: 10000 }).catch(() => {});
+    const done = Date.now() - t0;
+    console.log("LIVE", sel, JSON.stringify({ doneMs: done, marks, alive: await page.evaluate(() => window.__alive === 1),
+      sameForm: await page.evaluate(() => document.getElementById("filters")?.__mark === 1), seen: await page.evaluate(() => window.__seen) }));
+    await page.waitForTimeout(500);
+  }
+  await page.screenshot({ path: `${out}/live-after-filters.jpg`, type: "jpeg", quality: 60 });
+  await page.close();
+} catch (e) {
+  console.log("LIVE check skipped:", e.message);
 }
 
 await browser.close();
