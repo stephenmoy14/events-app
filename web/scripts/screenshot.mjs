@@ -51,7 +51,7 @@ const shots = [
     console.log("all-stays-open check:", await side.evaluate((d) => d.open), "url:", p.url());
   }],
   // Two chips removed quickly: both go right away, and both stay gone once the page settles.
-  ["desktop-filter-no-reload", desktop, "/chicago?when=week", false, async (p) => {
+  ["desktop-filter-no-reload", desktop, "/chicago?when=week&day=__TOMORROW__", false, async (p) => {
     await p.evaluate(() => {
       window.__alive = 1;
       window.__seen = { skeleton: false, removedMain: false };
@@ -65,7 +65,9 @@ const shots = [
       window.__scrollBefore = window.scrollY;
     });
     await p.click('.filters input[name="cat"] + span, .filters label:has(input[name="cat"])');
-    await p.waitForTimeout(250);
+    await p.waitForTimeout(60);
+    console.log("preview hid right away:", await p.evaluate(() => document.querySelectorAll("li.event[data-prehide]").length));
+    await p.waitForTimeout(190);
     await p.screenshot({ path: "shots/desktop-filter-mid.jpg", type: "jpeg", quality: 60 });
     const t0 = Date.now();
     await p.waitForFunction(() => !document.documentElement.hasAttribute("data-loading"), null, { timeout: 8000 }).catch(() => {});

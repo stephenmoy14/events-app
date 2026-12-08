@@ -904,7 +904,7 @@ a.chip:hover { background: var(--ink); color: var(--on-ink); }
 
 /* while new results load */
 html[data-loading] .line,
-html[data-loading] .stops { opacity: 0.55; transition: opacity 0.15s; }
+html[data-loading] .stops { opacity: 0.8; transition: opacity 0.2s 0.25s; }
 
 /* ---------- accounts ---------- */
 
@@ -1851,3 +1851,5 @@ html[data-nav=""] main, html[data-nav=""] .masthead, html[data-nav=""] .sidebar 
 .wr-value { font-size: 24px; font-weight: 800; font-stretch: 108%; }
 .wr-small { font-size: 14px; color: var(--muted); }
 .wr-list summary { cursor: pointer; font-weight: 700; }
+/* Instant filtering (lib/filter-preview.ts) */
+li.event[data-prehide] { display: none; }
