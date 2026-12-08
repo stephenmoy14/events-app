@@ -59,10 +59,26 @@ const shots = [
         if (document.querySelector(".sk-list")) window.__seen.skeleton = true;
         if (!document.querySelector(".line-area")) window.__seen.removedMain = true;
       }).observe(document.body, { childList: true, subtree: true });
+      const f = document.getElementById("filters");
+      f.__mark = 1;
+      window.__inputs = [...f.querySelectorAll("input")];
+      window.__scrollBefore = window.scrollY;
     });
     await p.click('.filters input[name="cat"] + span, .filters label:has(input[name="cat"])');
-    await p.waitForTimeout(2500);
-    console.log("filter click:", JSON.stringify({ url: new URL(p.url()).search, alive: await p.evaluate(() => window.__alive === 1), seen: await p.evaluate(() => window.__seen) }));
+    await p.waitForTimeout(250);
+    await p.screenshot({ path: "shots/desktop-filter-mid.jpg", type: "jpeg", quality: 60 });
+    const t0 = Date.now();
+    await p.waitForFunction(() => !document.documentElement.hasAttribute("data-loading"), null, { timeout: 8000 }).catch(() => {});
+    const waited = Date.now() - t0 + 250;
+    await p.waitForTimeout(800);
+    console.log("filter click:", JSON.stringify({
+      url: new URL(p.url()).search, msUntilDone: waited,
+      alive: await p.evaluate(() => window.__alive === 1), seen: await p.evaluate(() => window.__seen),
+      sameForm: await p.evaluate(() => document.getElementById("filters").__mark === 1),
+      inputsKept: await p.evaluate(() => window.__inputs.every((i) => i.isConnected)),
+      scrollKept: await p.evaluate(() => window.scrollY === window.__scrollBefore),
+      checked: await p.evaluate(() => [...document.querySelectorAll('#filters input[name="cat"]:checked')].map((i) => i.value)),
+    }));
   }],
   ["desktop-chips-quick", desktop, "/chicago?when=week&cat=music&cat=comedy&price=20", false, async (p) => {
     await p.click(".applied a[aria-label='Remove Music']");

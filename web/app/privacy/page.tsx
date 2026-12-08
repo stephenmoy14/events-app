@@ -33,7 +33,7 @@ export default function Privacy() {
           <li>the events you save, your default filters, the groups you make or join, and what you mark in them (“I’m in”, “I went”, notes).</li>
         </ul>
         <p>
-          We use these only to show you your saved events, filters and groups. With Google we ask only for basic profile
+          We use these only to show you your saved events, filters and groups, and your Wrapped (a yearly summary of what you marked “I went”). Your profile page and Wrapped are private to you; nothing is shared unless you share it. With Google we ask only for basic profile
           information; we can’t see your Gmail, contacts, calendar or anything else in your Google account.
         </p>
 

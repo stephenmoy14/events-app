@@ -104,3 +104,6 @@ coworker's "pick 3" idea; built first, business questions later. Project doc: Ph
 - [x] Profiles table (name and picture from sign-in), shown only to groupmates
 - [ ] Run `db/migrations/0021_groups.sql` (moves saved events and saved plans into Just me)
 - [ ] Profiles page, Wrapped
+- [x] Profile page (`/me`): name, picture, home city, groups, Wrapped teaser, sign out; the top bar shows your picture
+- [x] Wrapped (`/wrapped/<year>`): from your "I went" marks across all cities, plus a card image to save and share
+- [ ] Run `db/migrations/0022_wrapped.sql` (items keep neighborhood, category and location for Wrapped)
