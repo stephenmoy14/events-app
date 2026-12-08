@@ -116,6 +116,14 @@ const shots = [
   ["mobile-night-event", phone, "/chicago/night?e=__GREENMILL__", true, async (p) => p.waitForTimeout(1500)],
   ["mobile-plan", phone, "/chicago/plan?at=41.8836,-87.6302&eat=c:lou-mitchells&do=c:the-rookery", true, async (p) => p.waitForTimeout(1500)],
   ["dark-mobile-plan", phone, "/chicago/plan?at=41.8836,-87.6302&eat=c:lou-mitchells&do=c:the-rookery", true, async (p) => p.waitForTimeout(1500)],
+  ["mobile-night-morning", phone, "/chicago/night?at=41.8836,-87.6302&t=m", true, async (p) => p.waitForTimeout(1500)],
+  ["mobile-night-short-ride", phone, "/chicago/night?at=41.8836,-87.6302&r=2.5&t=a", false, async (p) => p.waitForTimeout(1500)],
+  ["mobile-saved-after-ny", phone, "/ny", false, async (p) => {
+    await p.click('.tabs a[href="/saved"]');
+    await p.waitForURL("**/saved");
+    await p.waitForTimeout(300);
+    console.log("city on Saved after New York:", await p.textContent(".city-switch summary"));
+  }],
   ["mobile-event-night-cta", phone, "/e/__GREENMILL__", false, async (p) => p.evaluate(() => document.querySelector(".night-cta")?.scrollIntoView({ block: "center" }))],
 ];
 

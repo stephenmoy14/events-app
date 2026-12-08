@@ -1745,3 +1745,16 @@ a.city-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
 .night-cta strong { font-size: 17px; font-weight: 800; font-stretch: 112%; }
 .night-cta strong::after { content: " →"; }
 .night-cta span { font-size: 14px; color: var(--muted); }
+
+/* Time of day and distance (Phase 12, part 2) */
+.part-pills { display: flex; gap: 6px; margin-top: 8px; }
+.slot-sub { font-size: 15px; font-weight: 700; color: var(--muted); font-stretch: 100%; margin-left: 4px; }
+.slot-sub::before { content: "· "; }
+.radius { display: grid; gap: 4px; margin: 0 0 12px; max-width: 420px; }
+.radius label { font-size: 15px; }
+.radius input[type="range"] { width: 100%; accent-color: var(--ink); margin: 4px 0 0; }
+.radius-ticks { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 600; }
+.radius-ticks span { flex: 1; text-align: center; }
+.radius-ticks span:first-child { text-align: left; }
+.radius-ticks span:last-child { text-align: right; }
+.radius-ticks .on { color: var(--ink); font-weight: 800; }

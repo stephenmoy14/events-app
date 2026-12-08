@@ -84,7 +84,7 @@ export default async function ClassicPage({ params, searchParams }: Props) {
         {goodNow(c) ? (
           <p className="night-cta" data-city={c.city ?? "chicago"}>
             <Link href={`/${c.city ?? "chicago"}/night?at=${c.lat.toFixed(5)},${c.lon.toFixed(5)}&${c.type === "eat" || c.tags.includes("eat") ? "eat" : "do"}=c:${c.slug}`} data-track="night_open_classic">
-              <strong>Make it a night from here</strong>
+              <strong>Plan an outing from here</strong>
               <span>Find what’s on nearby and {c.type === "eat" ? "one more thing to do" : "a place to eat"}</span>
             </Link>
           </p>

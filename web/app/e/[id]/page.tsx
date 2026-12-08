@@ -11,6 +11,7 @@ import { getEventsByIds } from "@/lib/events";
 import { classicMatcher, CLASSIC_TYPES, getClassics } from "@/lib/classics";
 import { ClassicsNearby, EatNearby } from "../../nearby";
 import { SITE_URL } from "@/lib/site";
+import { outingMeal, outingTitle } from "@/lib/night";
 import { SaveNudge } from "../../account-extras";
 import { priceText } from "../../event-item";
 import { SaveStar } from "../../save-star";
@@ -115,8 +116,8 @@ export default async function EventPage({ params }: Props) {
         {at ? (
           <p className="night-cta" data-city={e.city ?? "chicago"}>
             <Link href={`${home}/night?e=${e.id}`} data-track="night_open_event">
-              <strong>Make it a night</strong>
-              <span>Add dinner and one more thing nearby, with a map and directions</span>
+              <strong>{outingTitle(e.start_at, e.end_at, tz)}</strong>
+              <span>Add {outingMeal(e.start_at, e.end_at, tz)} and one more thing nearby, with a map and directions</span>
             </Link>
           </p>
         ) : null}

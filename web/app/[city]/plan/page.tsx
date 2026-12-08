@@ -23,7 +23,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const city = cityOf(slug);
   const n = await loadNight(city, parseNight(await searchParams, city));
   const title = n.stops.length ? n.stops.map((s) => s.name).join(" → ") : "A night out";
-  const description = `${dayName(n.date, n.today)} in ${city.name}: ${n.stops.map((s) => s.name).join(", ") || "an event, a place to eat and one more thing"}.`;
+  const description = `${dayName(n.date, n.today, n.part)} in ${city.name}: ${n.stops.map((s) => s.name).join(", ") || "an event, a place to eat and one more thing"}.`;
   return {
     title: `${title} | ${city.name}, ${city.tagline}`,
     description,
@@ -42,7 +42,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
   const shared = sp.s === "1";
   const justSaved = sp.saved === "1";
   const here = nightHref(city.slug, n.p, {}, "plan");
-  const day = dayName(n.date, n.today);
+  const day = dayName(n.date, n.today, n.part);
   const title = planTitle(n, day);
   const pins: Pin[] = n.stops.map((st, i) => ({ id: pinOf(st), kind: st.kind, lat: st.lat, lon: st.lon, name: st.name, detail: st.detail, n: i + 1 }));
   const center = n.stops.length
@@ -54,9 +54,9 @@ export default async function PlanPage({ params, searchParams }: Props) {
       <RememberCity slug={city.slug} />
       {shared ? <Track action="plan_view_shared" city={city.slug} /> : null}
       <header className="masthead">
-        <h1 className="page-title">{day === "Tonight" || day === "Tomorrow" ? `${day}’s plan` : `Plan for ${day}`}</h1>
+        <h1 className="page-title">{["Tonight", "Today", "Tomorrow"].includes(day) ? `${day}’s plan` : `Plan for ${day}`}</h1>
         <Flag city={city.slug} />
-        <p className="summary">A night out in {city.name}{n.stops.length ? `, ${n.stops.length} stops` : ""}.</p>
+        <p className="summary">A {n.part === "e" ? "night" : n.part === "a" ? "day" : "morning"} out in {city.name}{n.stops.length ? `, ${n.stops.length} stops` : ""}.</p>
         {justSaved ? <p className="notice">Saved. Find it any time under Saved.</p> : null}
       </header>
       <main className="night">
@@ -64,7 +64,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
           <div className="empty">
             <h2>This plan is empty</h2>
             <p>Its event may have ended. You can start a new one.</p>
-            <Link href={`/${city.slug}/night`}>Make it a night</Link>
+            <Link href={`/${city.slug}/night`}>Plan an outing</Link>
           </div>
         ) : (
           <>

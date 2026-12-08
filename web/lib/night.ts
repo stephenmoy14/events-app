@@ -12,13 +12,33 @@ import { type EventRow, supabaseConfig } from "./events";
 import { type Classic, goodNow, miles } from "./classics";
 import { type Place } from "./places";
 
-export const WALK_MI = 0.5;       // walking distance
-export const WALK_WIDE_MI = 1;    // widened when fewer than 3 are within walking distance
-export const RIDE_MI = 2.5;       // "Include a short ride"
+export const WALK_MI = 0.5;       // default distance (about 10 minutes on foot)
+export const WALK_WIDE_MI = 1;    // the default widens to this when fewer than 3 are close
+export const RIDE_MI = 2.5;       // the widest choice: a short ride
 export const DAYS_AHEAD = 60;
 
+/** The distance slider's stops: miles, and how they read. Past a mile counts as a short ride. */
+export const RADII = [
+  { mi: 0.25, label: "5 min walk" },
+  { mi: 0.5, label: "10 min walk" },
+  { mi: 1, label: "20 min walk" },
+  { mi: 2.5, label: "Short ride" },
+] as const;
+export const radiusLabel = (mi: number) => RADII.find((r) => r.mi === mi)?.label ?? `${mi} mi`;
+export const nextRadius = (mi: number) => RADII.find((r) => r.mi > mi)?.mi ?? null;
+
+/** Part of the day: m = morning (before 11), a = afternoon (11–4), e = evening (4 on). */
+export type Part = "m" | "a" | "e";
+export const partOfHour = (h: number): Part => (h < 11 ? "m" : h < 16 ? "a" : "e");
+export const PART_LABEL: Record<Part, string> = { m: "Morning", a: "Afternoon", e: "Evening" };
+/** "Make it a morning / day / night". */
+export const PART_TITLE: Record<Part, string> = { m: "Make it a morning", a: "Make it a day", e: "Make it a night" };
+export const MEAL: Record<Part, string> = { m: "Coffee or breakfast", a: "Lunch", e: "Dinner" };
+export const hourIn = (iso: string | Date, tz: string) =>
+  Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).format(new Date(iso)));
+
 export type At = { lat: number; lon: number };
-export type NightParams = { date: string; e?: string; eat?: string; do?: string; at?: At; ride: boolean };
+export type NightParams = { date: string; e?: string; eat?: string; do?: string; at?: At; r: number; t?: Part };
 
 type Raw = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -48,8 +68,18 @@ export function parseNight(raw: Raw, city: City): NightParams {
     eat: KEY.test(eat) ? eat : undefined,
     do: /^c:[a-z0-9-]{2,60}$/.test(dd) ? dd : undefined,
     at: parseAt(one(raw.at)),
-    ride: one(raw.ride) === "1",
+    r: parseRadius(raw),
+    t: ["m", "a", "e"].includes(one(raw.t)) ? (one(raw.t) as Part) : undefined,
   };
+}
+
+/** r = miles from the slider; ri = the slider's position (forms without JavaScript); ride=1 = old links. */
+function parseRadius(raw: Raw): number {
+  const r = Number(one(raw.r));
+  if (RADII.some((x) => x.mi === r)) return r;
+  const ri = one(raw.ri);
+  if (/^[0-3]$/.test(ri)) return RADII[Number(ri)].mi;
+  return one(raw.ride) === "1" ? RIDE_MI : WALK_MI;
 }
 
 /** The builder's address with some parts changed (undefined removes a part). */
@@ -61,7 +91,8 @@ export function nightHref(city: CitySlug, p: NightParams, change: Partial<NightP
   if (g.eat) q.set("eat", g.eat);
   if (g.do) q.set("do", g.do);
   if (g.at) q.set("at", atText(g.at));
-  if (g.ride) q.set("ride", "1");
+  if (g.r !== WALK_MI) q.set("r", String(g.r));
+  if (g.t) q.set("t", g.t);
   return `/${city}/${page}?${q}`;
 }
 
@@ -116,6 +147,26 @@ export async function placesByIds(ids: string[]): Promise<Place[]> {
 export const isEatClassic = (c: Classic) => c.type === "eat" || c.tags.includes("eat");
 export const isDoClassic = (c: Classic) => c.type !== "eat";
 
+/**
+ * How well a place fits the time of day: 0 first, 1 after, null leave out.
+ * Mornings: cafés and bakeries first, no bars. Evenings: restaurants and bars first.
+ */
+export function placeFit(kind: string, part: Part): 0 | 1 | null {
+  const bar = ["bar", "pub", "biergarten", "nightclub"].includes(kind);
+  const morning = ["cafe", "bakery"].includes(kind);
+  if (part === "m") return bar ? null : morning ? 0 : 1;
+  if (part === "a") return bar ? 1 : 0;
+  return morning ? 1 : 0;
+}
+
+/** Same for things to do. Days: outdoors, architecture, museums. Nights: music, bars; parks left out. */
+export function doFit(c: Classic, part: Part): 0 | 1 | null {
+  const t = c.type;
+  if (part === "e") return t === "outdoors" ? null : ["music", "drink", "experience"].includes(t) ? 0 : 1;
+  if (t === "drink") return null;
+  return ["outdoors", "architecture", "see", "neighborhood"].includes(t) ? 0 : 1;
+}
+
 /** Classics worth suggesting on the plan's date: open and in season that month. */
 export const goodOn = (c: Classic, date: string) => goodNow(c, Number(date.slice(5, 7)));
 
@@ -134,7 +185,10 @@ export type Stop = {
   when?: string;        // "7:30 PM" or "around 5:45 PM"
 };
 
-/** Order and times: with an evening event, eat first; with a daytime event, eat after. */
+/**
+ * Order and times. Evening event: eat about 90 minutes before. Earlier event: eat after.
+ * The note names the meal by the hour: coffee or breakfast, lunch, or dinner.
+ */
 export function arrange(event: (Stop & { start?: string; end?: string | null }) | null, eat: Stop | null, doIt: Stop | null, tz: string):
   { stops: Stop[]; eatNote: string | null } {
   if (!event) return { stops: [eat, doIt].filter((s): s is Stop => !!s), eatNote: null };
@@ -142,17 +196,18 @@ export function arrange(event: (Stop & { start?: string; end?: string | null }) 
     return { stops: [event, eat, doIt].filter((s): s is Stop => !!s), eatNote: null };
   }
   const start = new Date(event.start);
-  const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).format(start));
   const ev = { ...event, when: formatTime(event.start, tz) };
   const quarter = (t: number) => new Date(Math.round(t / 900_000) * 900_000).toISOString();
-  if (hour >= 16) {
+  const meal = (iso: string) => MEAL[partOfHour(hourIn(iso, tz))];
+  if (hourIn(start, tz) >= 16) {
     const t = quarter(start.getTime() - 90 * 60_000);
     const when = `around ${formatTime(t, tz)}`;
-    return { stops: [eat && { ...eat, when }, ev, doIt].filter((s): s is Stop => !!s), eatNote: `Eat before, ${when}` };
+    return { stops: [eat && { ...eat, when }, ev, doIt].filter((s): s is Stop => !!s), eatNote: `${meal(t)} before, ${when}` };
   }
   const end = event.end ? new Date(event.end).getTime() : start.getTime() + 2 * 3_600_000;
-  const when = `around ${formatTime(quarter(end + 15 * 60_000), tz)}`;
-  return { stops: [ev, eat && { ...eat, when }, doIt].filter((s): s is Stop => !!s), eatNote: `Eat after, ${when}` };
+  const t = quarter(end + 15 * 60_000);
+  const when = `around ${formatTime(t, tz)}`;
+  return { stops: [ev, eat && { ...eat, when }, doIt].filter((s): s is Stop => !!s), eatNote: `${meal(t)} after, ${when}` };
 }
 
 export type Mode = "walking" | "transit" | "driving";
@@ -173,8 +228,8 @@ export function legText(mi: number): string {
   return min <= 20 ? `about ${min} min walk` : `${mi.toFixed(1)} mi, a short ride`;
 }
 
-export const dayName = (date: string, today: string) =>
-  date === today ? "Tonight" : date === addDays(today, 1) ? "Tomorrow" :
+export const dayName = (date: string, today: string, part: Part = "e") =>
+  date === today ? (part === "e" ? "Tonight" : "Today") : date === addDays(today, 1) ? "Tomorrow" :
     new Intl.DateTimeFormat("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" })
       .format(new Date(`${date}T12:00:00Z`));
 
@@ -186,3 +241,13 @@ export const TRACK_ACTIONS = [
   "dir_walking", "dir_transit", "dir_driving", "dir_all",
 ] as const;
 export type TrackAction = (typeof TRACK_ACTIONS)[number];
+
+/** The event page's button: "Make it a morning / day / night", and the meal it adds. */
+export function outingTitle(start: string, end: string | null, tz: string): string {
+  return isAllDay(start, end, tz) ? "Plan an outing" : PART_TITLE[partOfHour(hourIn(start, tz))];
+}
+export function outingMeal(start: string, end: string | null, tz: string): string {
+  if (isAllDay(start, end, tz)) return "a place to eat";
+  const part = partOfHour(hourIn(start, tz));
+  return part === "m" ? "coffee or breakfast" : part === "a" ? "lunch" : "dinner";
+}
