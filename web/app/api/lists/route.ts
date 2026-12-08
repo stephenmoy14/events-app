@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { cityOf, isCitySlug } from "@/lib/cities";
 import { chicagoMidnight } from "@/lib/dates";
 import { getMyGroups, isDuplicate, myGroupId } from "@/lib/groups";
-import { parseNight, WALK_MI } from "@/lib/night";
+import { parseNight, planQuery } from "@/lib/night";
 import { currentUser, safeBack } from "@/lib/supabase";
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -17,6 +17,8 @@ export async function GET(request: Request) {
 /**
  * POST, as JSON (from the event menu) or a form (from group pages, redirects to `back`):
  *   create {name, event_id?}   toggle {list_id, event_id, on}   add_plan {list_id | "me", city, query, title}
+ *   save_plan {city, query, title, item?} (Just me; item = the saved plan being changed)
+ *   toggle_plan {list_id | "me", city, query, title, on}
  *   remove_item {item_id}   answer {item_id, going? | went?, note?}
  *   join {code}   leave {list_id}   delete {list_id}   rename {list_id, name}
  */
@@ -29,6 +31,12 @@ export async function POST(request: Request) {
     isJson ? NextResponse.json(json, { status }) : NextResponse.redirect(`${origin}${back}`, 303);
 
   const { supabase, user } = await currentUser();
+  const planCity = String(body.city ?? "");
+  if ((!supabase || !user) && !isJson && body.action === "save_plan" && isCitySlug(planCity)) {
+    // Signed out: nothing to save to, so just open the plan (it can still be shared by link).
+    const p = parseNight(Object.fromEntries(new URLSearchParams(String(body.query ?? "").slice(0, 400))), cityOf(planCity));
+    return NextResponse.redirect(`${origin}/${planCity}/plan?${planQuery(planCity, p)}`, 303);
+  }
   if (!supabase || !user) {
     return isJson
       ? NextResponse.json({ error: "Sign in to use groups." }, { status: 401 })
@@ -66,28 +74,44 @@ export async function POST(request: Request) {
       if (error && !isDuplicate(error)) return reply({ error: error.message }, 500);
       return reply({ list_id: listId, event_id: eventId, on: !!body.on });
     }
-    case "add_plan": {
+    case "add_plan":
+    case "toggle_plan":
+    case "save_plan": {
       const city = String(body.city ?? "");
       if (!isCitySlug(city)) return reply({ error: "Unknown city." }, 400);
-      const target = listId === "me" ? await myGroupId(supabase) : UUID.test(listId) ? listId : null;
-      if (!target) return reply({ error: "Unknown group." }, 400);
-      // Keep only the parts a plan understands, in a fixed order.
-      const raw = Object.fromEntries(new URLSearchParams(String(body.query ?? "").slice(0, 400)));
-      const p = parseNight(raw, cityOf(city));
-      const q = new URLSearchParams({ date: p.date });
-      if (p.e) q.set("e", p.e);
-      if (p.eat) q.set("eat", p.eat);
-      if (p.do) q.set("do", p.do);
-      if (raw.at && p.at) q.set("at", String(raw.at));
-      if (p.r !== WALK_MI) q.set("r", String(p.r));
-      if (p.t) q.set("t", p.t);
+      // Normalize the plan, so every saved copy of it has the same address.
+      const p = parseNight(Object.fromEntries(new URLSearchParams(String(body.query ?? "").slice(0, 400))), cityOf(city));
+      const q = planQuery(city, p);
+      const planPage = `/${city}/plan?${q}`;
       const title = String(body.title ?? "").trim().slice(0, 200) || "Plan";
       const startAt = new Date(chicagoMidnight(p.date, cityOf(city).tz).getTime() + 12 * 3_600_000).toISOString();
-      const { error } = await supabase.from("list_items").insert({
-        list_id: target, kind: "plan", title, start_at: startAt, city, plan_query: q.toString(), added_by: user.id,
-      });
+      const target = listId === "me" || action === "save_plan" ? await myGroupId(supabase) : UUID.test(listId) ? listId : null;
+      if (!target) return reply({ error: "Unknown group." }, 400);
+      const row = { list_id: target, kind: "plan", title, start_at: startAt, city, plan_query: q, added_by: user.id };
+
+      if (action === "save_plan") {
+        // "Save and share": keep it in Just me (changing a saved plan updates it everywhere).
+        const item = String(body.item ?? "");
+        let replaced = 0;
+        if (UUID.test(item)) {
+          const { data } = await supabase.rpc("replace_plan", { p_item: item, p_query: q, p_title: title, p_start: startAt });
+          replaced = Number(data ?? 0);
+        }
+        if (!replaced) {
+          const { error } = await supabase.from("list_items").insert(row);
+          if (error && !isDuplicate(error)) return reply({ error: error.message }, 500);
+        }
+        back = `${planPage}&saved=1`;
+        return reply({ saved: true, query: q });
+      }
+      if (action === "toggle_plan" && !(String(body.on) === "1" || body.on === true)) {
+        await supabase.from("list_items").delete().eq("list_id", target).eq("kind", "plan").eq("city", city).eq("plan_query", q);
+        back = planPage;
+        return reply({ removed: true });
+      }
+      const { error } = await supabase.from("list_items").insert(row);
       if (error && !isDuplicate(error)) return reply({ error: error.message }, 500);
-      if (!isJson) back = `${back}${back.includes("?") ? "&" : "?"}added=1`;
+      back = action === "toggle_plan" ? planPage : `${back}${back.includes("?") ? "&" : "?"}added=1`;
       return reply({ added: true });
     }
     case "remove_item": {

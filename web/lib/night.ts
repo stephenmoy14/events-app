@@ -38,7 +38,7 @@ export const hourIn = (iso: string | Date, tz: string) =>
   Number(new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" }).format(new Date(iso)));
 
 export type At = { lat: number; lon: number };
-export type NightParams = { date: string; e?: string; eat?: string; do?: string; at?: At; r: number; t?: Part };
+export type NightParams = { date: string; e?: string; eat?: string; do?: string; at?: At; r: number; t?: Part; item?: string };
 
 type Raw = Record<string, string | string[] | undefined>;
 const one = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -70,8 +70,12 @@ export function parseNight(raw: Raw, city: City): NightParams {
     at: parseAt(one(raw.at)),
     r: parseRadius(raw),
     t: ["m", "a", "e"].includes(one(raw.t)) ? (one(raw.t) as Part) : undefined,
+    item: UUID.test(one(raw.item)) ? one(raw.item) : undefined, // editing a saved plan
   };
 }
+
+/** A plan's identity: its address without the editing marker (how saved copies are matched). */
+export const planQuery = (city: CitySlug, p: NightParams) => nightHref(city, { ...p, item: undefined }, {}, "plan").split("?")[1] ?? "";
 
 /** r = miles from the slider; ri = the slider's position (forms without JavaScript); ride=1 = old links. */
 function parseRadius(raw: Raw): number {
@@ -93,6 +97,7 @@ export function nightHref(city: CitySlug, p: NightParams, change: Partial<NightP
   if (g.at) q.set("at", atText(g.at));
   if (g.r !== WALK_MI) q.set("r", String(g.r));
   if (g.t) q.set("t", g.t);
+  if (g.item && page === "night") q.set("item", g.item);
   return `/${city}/${page}?${q}`;
 }
 
