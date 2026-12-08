@@ -144,7 +144,7 @@ const shots = [
   ["dark-mobile-event-page", phone, "/e/__FIRST__", false],
   ["dark-desktop-pick-city", desktop, "/?pick=1", false],
   // Make it a night (sample mode: classics only, no restaurants or nearby events). Maps load tiles.
-  ["mobile-night-start", phone, "/chicago/night", false, async (p) => p.waitForTimeout(1500)],
+  ["mobile-night-start", phone, "/chicago/night?t=m", true, async (p) => p.waitForTimeout(1500)],
   ["mobile-night-pin", phone, "/chicago/night?at=41.8836,-87.6302", true, async (p) => p.waitForTimeout(1500)],
   ["mobile-night-pin-popup", phone, "/chicago/night?at=41.8836,-87.6302&ride=1", false, async (p) => {
     await p.waitForTimeout(1500);
