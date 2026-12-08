@@ -1862,3 +1862,9 @@ li.event[data-prehide] { display: none; }
 .ep-actions .primary { justify-content: center; }
 .ep-row .mi-icon, .list-actions .mi-icon, .leg .mi-icon, .field-note .mi-icon { color: currentColor; opacity: 0.8; }
 .button .mi-icon, .primary .mi-icon { opacity: 1; }
+
+/* Plan: where it's kept */
+.plan-keep { margin-top: 20px; }
+.plan-keep h2 { font-size: 17px; margin: 0 0 8px; }
+.keep-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.keep-chips form { margin: 0; }

@@ -6,10 +6,11 @@ import { cityOf, isCitySlug } from "@/lib/cities";
 import { addDays } from "@/lib/dates";
 import { milesText } from "@/lib/classics";
 import {
-  dayName, MEAL, nextRadius, nightHref, otherMode, PART_LABEL, PART_TITLE, type Part, parseNight, RADII, radiusLabel, type Stop,
+  dayName, MEAL, nextRadius, nightHref, planQuery, otherMode, PART_LABEL, PART_TITLE, type Part, parseNight, RADII, radiusLabel, type Stop,
   WALK_MI, WALK_WIDE_MI,
 } from "@/lib/night";
-import { loadNight, type Row, type Slot, suggestions } from "@/lib/night-load";
+import { loadNight, planTitle, type Row, type Slot, suggestions } from "@/lib/night-load";
+import { currentUser } from "@/lib/supabase";
 import { type Classic, CLASSIC_TYPES, type ClassicType } from "@/lib/classics";
 import { goodOn } from "@/lib/night";
 import { AutoSubmit } from "../../auto-submit";
@@ -55,7 +56,8 @@ export default async function NightPage({ params, searchParams }: Props) {
     }
   }
 
-  const n = await loadNight(city, base);
+  const [n, { user }] = await Promise.all([loadNight(city, base), currentUser()]);
+  const signedIn = !!user;
   const p = n.p;
   const s = await suggestions(city, n);
   const here = nightHref(city.slug, p);
@@ -202,9 +204,16 @@ export default async function NightPage({ params, searchParams }: Props) {
               <section className="night-plan" aria-labelledby="plan-h">
                 <h2 id="plan-h">Your {word}</h2>
                 <PlanStops stops={n.stops} mode={mode} />
-                <p className="list-actions">
-                  <Link className="button" href={nightHref(city.slug, p, {}, "plan")} data-track="plan_view">See and share your plan</Link>
-                </p>
+                <form method="post" action="/api/lists" className="list-actions">
+                  <input type="hidden" name="action" value="save_plan" />
+                  <input type="hidden" name="city" value={city.slug} />
+                  <input type="hidden" name="query" value={planQuery(city.slug, p)} />
+                  <input type="hidden" name="title" value={planTitle(n, dn)} />
+                  {p.item ? <input type="hidden" name="item" value={p.item} /> : null}
+                  <button type="submit" className="button" data-track="plan_view">
+                    {signedIn ? (p.item ? "Save changes and share" : "Save and share your plan") : "See and share your plan"}
+                  </button>
+                </form>
               </section>
             ) : (
               <p className="field-note night-hint">Pick at least two to see your {word} together, with directions.</p>

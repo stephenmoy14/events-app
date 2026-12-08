@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flag } from "@/app/flag";
 import { cityOf, isCitySlug } from "@/lib/cities";
-import { dayName, nightHref, otherMode, parseNight } from "@/lib/night";
+import { dayName, nightHref, otherMode, parseNight, planQuery } from "@/lib/night";
 import { loadNight, planTitle } from "@/lib/night-load";
 import { SITE_URL } from "@/lib/site";
 import { currentUser } from "@/lib/supabase";
-import { getMyGroups } from "@/lib/groups";
+import { getMyGroups, myGroupId } from "@/lib/groups";
+import { AutoPost } from "../../auto-post";
 import { NightMap, type Pin } from "../../night-map";
 import { pinOf, PlanStops } from "../../plan-stops";
 import { RememberCity } from "../../remember-city";
@@ -39,10 +40,19 @@ export default async function PlanPage({ params, searchParams }: Props) {
   if (!isCitySlug(slug)) notFound();
   const city = cityOf(slug);
   const sp = await searchParams;
-  const [n, { user }, { groups }] = await Promise.all([loadNight(city, parseNight(sp, city)), currentUser(), getMyGroups()]);
+  const [n, { supabase, user }, { groups }] = await Promise.all([loadNight(city, parseNight(sp, city)), currentUser(), getMyGroups()]);
   const shared = sp.s === "1";
-  const justSaved = sp.added === "1";
-  const here = nightHref(city.slug, n.p, {}, "plan");
+  const justSaved = sp.saved === "1";
+  const q = planQuery(city.slug, n.p);
+  const here = `/${city.slug}/plan?${q}`;
+  // Where this plan is kept: Just me and any of your groups.
+  const meId = supabase && user ? await myGroupId(supabase) : null;
+  const copies = supabase && user
+    ? ((await supabase.from("list_items").select("id,list_id").eq("kind", "plan").eq("city", city.slug).eq("plan_query", q)).data ?? [])
+    : [];
+  const inList = new Set(copies.map((c) => c.list_id as string));
+  const editItem = (copies.find((c) => c.list_id === meId) ?? copies[0])?.id as string | undefined;
+  const keepAfterSignIn = sp.keep === "1" && !!user && !!meId && !inList.has(meId);
   const day = dayName(n.date, n.today, n.part);
   const title = planTitle(n, day);
   const pins: Pin[] = n.stops.map((st, i) => ({ id: pinOf(st), kind: st.kind, lat: st.lat, lon: st.lon, name: st.name, detail: st.detail, n: i + 1 }));
@@ -58,7 +68,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
         <h1 className="page-title">{["Tonight", "Today", "Tomorrow"].includes(day) ? `${day}’s plan` : `Plan for ${day}`}</h1>
         <Flag city={city.slug} />
         <p className="summary">A {n.part === "e" ? "night" : n.part === "a" ? "day" : "morning"} out in {city.name}{n.stops.length ? `, ${n.stops.length} stops` : ""}.</p>
-        {justSaved ? <p className="notice">Added. Find it under Groups.</p> : null}
+        {justSaved ? <p className="notice">Saved to Just me. Share it, or add it to a group below.</p> : null}
       </header>
       <main className="night">
         {!n.stops.length ? (
@@ -75,25 +85,49 @@ export default async function PlanPage({ params, searchParams }: Props) {
             <PlanStops stops={n.stops} mode={otherMode(city.slug)} />
             <div className="list-actions">
               <span data-track="plan_share"><ShareLink path={`${here}&s=1`} title={title} label="Share plan" className="button share-plan" /></span>
-              {user ? (
-                <form method="post" action="/api/lists" className="plan-add">
-                  <input type="hidden" name="action" value="add_plan" />
-                  <input type="hidden" name="city" value={city.slug} />
-                  <input type="hidden" name="query" value={here.split("?")[1] ?? ""} />
-                  <input type="hidden" name="title" value={title} />
-                  <input type="hidden" name="back" value={here} />
-                  <label htmlFor="plan-group" className="visually-hidden">Add to</label>
-                  <select id="plan-group" name="list_id" defaultValue="me">
-                    <option value="me">Just me</option>
-                    {groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
-                  </select>
-                  <button type="submit" className="link-button" data-track="plan_save">Add to group</button>
-                </form>
-              ) : (
-                <a className="link-button" href={`/login?next=${encodeURIComponent(here)}`}>Sign in to keep it</a>
-              )}
-              <Link className="link-button quiet" href={nightHref(city.slug, n.p)}>Change the plan</Link>
+              <Link className="link-button quiet" href={nightHref(city.slug, { ...n.p, item: editItem })}>Change the plan</Link>
             </div>
+            {user && meId ? (
+              <section className="plan-keep" aria-labelledby="keep-h">
+                <h2 id="keep-h">Keep it in</h2>
+                <ul className="keep-chips">
+                  {[{ id: meId, name: "Just me" }, ...groups.map((g) => ({ id: g.id, name: g.name }))].map((g) => {
+                    const on = inList.has(g.id);
+                    return (
+                      <li key={g.id}>
+                        <form method="post" action="/api/lists">
+                          <input type="hidden" name="action" value="toggle_plan" />
+                          <input type="hidden" name="list_id" value={g.id === meId ? "me" : g.id} />
+                          <input type="hidden" name="city" value={city.slug} />
+                          <input type="hidden" name="query" value={q} />
+                          <input type="hidden" name="title" value={title} />
+                          <input type="hidden" name="on" value={on ? "0" : "1"} />
+                          <button type="submit" className={on ? "g-toggle on" : "g-toggle"} aria-pressed={on} data-track={on ? undefined : "plan_save"}>
+                            {on ? "✓ " : "+ "}{g.name}
+                          </button>
+                        </form>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {!groups.length ? <p className="field-note"><Link href="/groups">Make a group</Link> to share plans with the people you go with.</p> : null}
+              </section>
+            ) : !user ? (
+              <p className="field-note">
+                Anyone with the link can see this plan. <a href={`/login?next=${encodeURIComponent(`${here}&keep=1`)}`}>Sign in</a> to keep it and add it to your groups.
+              </p>
+            ) : null}
+            {keepAfterSignIn ? (
+              <>
+                <form id="keep-form" method="post" action="/api/lists" hidden>
+                  <input type="hidden" name="action" value="save_plan" />
+                  <input type="hidden" name="city" value={city.slug} />
+                  <input type="hidden" name="query" value={q} />
+                  <input type="hidden" name="title" value={title} />
+                </form>
+                <AutoPost formId="keep-form" />
+              </>
+            ) : null}
             <p className="field-note">Check hours before you go; places can change.</p>
           </>
         )}
