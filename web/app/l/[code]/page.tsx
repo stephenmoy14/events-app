@@ -1,111 +1,31 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Flag } from "@/app/flag";
-import { getAccount } from "@/lib/account";
-import { chicagoDate, dayDate, dayFormat } from "@/lib/dates";
-import { tzOf } from "@/lib/cities";
-import { getSharedList } from "@/lib/lists";
-import { classicMatcher, getClassics } from "@/lib/classics";
-import { dayLabel } from "../../day-strip";
-import { EventItem } from "../../event-item";
-import { ShareLink } from "../../share-link";
+import { getGroup, isUpcoming } from "@/lib/groups";
+import { currentUser } from "@/lib/supabase";
+import { GroupView } from "../../group-view";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ code: string }> };
-
-const longDate = dayFormat({ month: "long", day: "numeric" });
+type Props = { params: Promise<{ code: string }>; searchParams: Promise<{ tab?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const list = await getSharedList((await params).code);
-  if (!list) return { title: "List not found | Chicago, for last-minute planners" };
-  const description = `${list.events.length} upcoming ${list.events.length === 1 ? "event" : "events"}`;
-  return { title: `${list.name} | Chicago, for last-minute planners`, description, openGraph: { title: list.name, description } };
+  const g = await getGroup((await params).code);
+  if (!g || g.kind === "me") return { title: "Group not found | Last Minute Planners" };
+  const n = g.items.filter((i) => isUpcoming(i)).length;
+  const description = `${n} ${n === 1 ? "thing" : "things"} coming up`;
+  return { title: `${g.name} | Last Minute Planners`, description, openGraph: { title: g.name, description }, robots: { index: false } };
 }
 
-export default async function SharedListPage({ params }: Props) {
+/** A group by its link. */
+export default async function GroupPage({ params, searchParams }: Props) {
   const { code } = await params;
-  const [list, account, classics] = await Promise.all([getSharedList(code), getAccount(), getClassics()]);
-  const classicOf = classicMatcher(classics);
-  if (!list) notFound();
-  const here = `/l/${code}`;
-  const today = chicagoDate(new Date());
-  const byDay = new Map<string, typeof list.events>();
-  for (const e of list.events) {
-    const own = chicagoDate(new Date(e.start_at), tzOf(e.city));
-    const d = own < today ? today : own;
-    if (!byDay.has(d)) byDay.set(d, []);
-    byDay.get(d)!.push(e);
-  }
-  const past = list.total - list.events.length;
-
+  const { tab } = await searchParams;
+  const [g, { user }] = await Promise.all([getGroup(code), currentUser()]);
+  if (!g) notFound();
+  const here = `/l/${code}${tab === "past" ? "?tab=past" : ""}`;
   return (
     <div className="shell narrow">
-      <header className="masthead">
-        <h1 className="page-title">Shared list</h1>
-        <Flag />
-        <h2 className="list-title">{list.name}</h2>
-        <p className="summary">
-          {list.events.length} upcoming {list.events.length === 1 ? "event" : "events"} · {list.members}{" "}
-          {list.members === 1 ? "person" : "people"}
-          {past > 0 ? ` · ${past} already happened` : ""}
-        </p>
-        <div className="list-actions">
-          <ShareLink path={here} title={list.name} label="Share this list" className="button" />
-          {!account.user ? (
-            <a className="link-button" href={`/login?next=${encodeURIComponent(here)}`}>Sign in to join and add events</a>
-          ) : !list.isMember ? (
-            <form method="post" action="/api/lists">
-              <input type="hidden" name="action" value="join" />
-              <input type="hidden" name="code" value={code} />
-              <input type="hidden" name="back" value={here} />
-              <button type="submit" className="button">Join this list</button>
-            </form>
-          ) : list.isOwner ? (
-            <details className="danger">
-              <summary className="link-button quiet">Delete list</summary>
-              <form method="post" action="/api/lists">
-                <input type="hidden" name="action" value="delete" />
-                <input type="hidden" name="list_id" value={list.id} />
-                <span>Delete “{list.name}” for everyone? This can’t be undone.</span>
-                <button type="submit" className="button danger-button">Delete</button>
-              </form>
-            </details>
-          ) : (
-            <form method="post" action="/api/lists">
-              <input type="hidden" name="action" value="leave" />
-              <input type="hidden" name="list_id" value={list.id} />
-              <button type="submit" className="link-button quiet">Leave list</button>
-            </form>
-          )}
-        </div>
-      </header>
-      <main className="line-area">
-        {list.events.length === 0 ? (
-          <div className="empty">
-            <h2>Nothing on this list yet</h2>
-            <p>{list.isMember ? "Add events from the ⋯ menu next to any event." : "Check back once someone adds events."}</p>
-            <a href="/">Browse events</a>
-          </div>
-        ) : (
-          <div className="line">
-            {[...byDay.entries()].map(([d, events]) => (
-              <section key={d} className={d === today ? "stop today" : "stop"} aria-labelledby={`d-${d}`}>
-                <h2 id={`d-${d}`}>
-                  <span className="marker" aria-hidden="true" />
-                  <span className="day">{dayLabel(d, today)}</span>
-                  <span className="date">{longDate.format(dayDate(d))}</span>
-                </h2>
-                <ul className="events">
-                  {events.map((e) => (
-                    <EventItem key={e.id} e={e} save={{ signedIn: !!account.user, saved: account.savedIds.has(e.id), back: here }} classic={classicOf(e)} />
-                  ))}
-                </ul>
-              </section>
-            ))}
-          </div>
-        )}
-      </main>
+      <GroupView g={g} tab={tab === "past" ? "past" : "upcoming"} here={here} userId={user?.id ?? null} signedIn={!!user} />
     </div>
   );
 }

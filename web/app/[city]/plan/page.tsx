@@ -7,6 +7,7 @@ import { dayName, nightHref, otherMode, parseNight } from "@/lib/night";
 import { loadNight, planTitle } from "@/lib/night-load";
 import { SITE_URL } from "@/lib/site";
 import { currentUser } from "@/lib/supabase";
+import { getMyGroups } from "@/lib/groups";
 import { NightMap, type Pin } from "../../night-map";
 import { pinOf, PlanStops } from "../../plan-stops";
 import { RememberCity } from "../../remember-city";
@@ -38,9 +39,9 @@ export default async function PlanPage({ params, searchParams }: Props) {
   if (!isCitySlug(slug)) notFound();
   const city = cityOf(slug);
   const sp = await searchParams;
-  const [n, { user }] = await Promise.all([loadNight(city, parseNight(sp, city)), currentUser()]);
+  const [n, { user }, { groups }] = await Promise.all([loadNight(city, parseNight(sp, city)), currentUser(), getMyGroups()]);
   const shared = sp.s === "1";
-  const justSaved = sp.saved === "1";
+  const justSaved = sp.added === "1";
   const here = nightHref(city.slug, n.p, {}, "plan");
   const day = dayName(n.date, n.today, n.part);
   const title = planTitle(n, day);
@@ -57,7 +58,7 @@ export default async function PlanPage({ params, searchParams }: Props) {
         <h1 className="page-title">{["Tonight", "Today", "Tomorrow"].includes(day) ? `${day}’s plan` : `Plan for ${day}`}</h1>
         <Flag city={city.slug} />
         <p className="summary">A {n.part === "e" ? "night" : n.part === "a" ? "day" : "morning"} out in {city.name}{n.stops.length ? `, ${n.stops.length} stops` : ""}.</p>
-        {justSaved ? <p className="notice">Saved. Find it any time under Saved.</p> : null}
+        {justSaved ? <p className="notice">Added. Find it under Groups.</p> : null}
       </header>
       <main className="night">
         {!n.stops.length ? (
@@ -75,16 +76,21 @@ export default async function PlanPage({ params, searchParams }: Props) {
             <div className="list-actions">
               <span data-track="plan_share"><ShareLink path={`${here}&s=1`} title={title} label="Share plan" className="button share-plan" /></span>
               {user ? (
-                <form method="post" action="/api/plans">
-                  <input type="hidden" name="action" value="save" />
+                <form method="post" action="/api/lists" className="plan-add">
+                  <input type="hidden" name="action" value="add_plan" />
                   <input type="hidden" name="city" value={city.slug} />
                   <input type="hidden" name="query" value={here.split("?")[1] ?? ""} />
                   <input type="hidden" name="title" value={title} />
                   <input type="hidden" name="back" value={here} />
-                  <button type="submit" className="link-button" data-track="plan_save">Save to my account</button>
+                  <label htmlFor="plan-group" className="visually-hidden">Add to</label>
+                  <select id="plan-group" name="list_id" defaultValue="me">
+                    <option value="me">Just me</option>
+                    {groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}
+                  </select>
+                  <button type="submit" className="link-button" data-track="plan_save">Add to group</button>
                 </form>
               ) : (
-                <a className="link-button" href={`/login?next=${encodeURIComponent(here)}`}>Sign in to save it</a>
+                <a className="link-button" href={`/login?next=${encodeURIComponent(here)}`}>Sign in to keep it</a>
               )}
               <Link className="link-button quiet" href={nightHref(city.slug, n.p)}>Change the plan</Link>
             </div>

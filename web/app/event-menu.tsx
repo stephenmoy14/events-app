@@ -67,7 +67,7 @@ export function EventMenu({ id, title, googleUrl, sourceUrl, sourceName }: {
       <div className="ev-menu-list" role="menu">
         <button type="button" role="menuitem" onClick={share}><Icon d={copied ? ICON.check : ICON.share} />{copied ? "Link copied" : "Share"}</button>
         <button type="button" role="menuitem" aria-expanded={picking} onClick={() => setPicking((p) => !p)}>
-          <Icon d={ICON.group} />Add to a shared list…
+          <Icon d={ICON.group} />Add to a group…
         </button>
         {picking ? <ListPicker eventId={id} back={typeof window === "undefined" ? "/" : window.location.pathname + window.location.search} /> : null}
         <a role="menuitem" href={googleUrl} target="_blank" rel="noopener noreferrer"><Icon d={ICON.google} />Add to Google Calendar</a>

@@ -86,7 +86,7 @@ const shots = [
   ["mobile-suggest", phone, "/chicago?when=week", false, async (p) => { await p.fill("#q", "pil"); await p.waitForTimeout(800); }],
   ["mobile-search", phone, "/chicago?when=week&q=jazz", false],
   ["mobile-pilsen", phone, "/chicago?when=week&q=pilsen", false],
-  ["mobile-list-picker", phone, "/chicago?when=week&day=__TOMORROW__", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.click("text=Add to a shared list"); await p.waitForTimeout(600); }],
+  ["mobile-list-picker", phone, "/chicago?when=week&day=__TOMORROW__", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.click("text=Add to a group"); await p.waitForTimeout(600); }],
   ["mobile-lists", phone, "/lists", false],
   ["mobile-classics", phone, "/chicago/classics", false],
   ["mobile-classic-event", phone, "/e/__GREENMILL__", false, async (p) => { await p.evaluate(() => window.scrollTo(0, 500)); }],
@@ -119,8 +119,8 @@ const shots = [
   ["mobile-night-morning", phone, "/chicago/night?at=41.8836,-87.6302&t=m", true, async (p) => p.waitForTimeout(1500)],
   ["mobile-night-short-ride", phone, "/chicago/night?at=41.8836,-87.6302&r=2.5&t=a", false, async (p) => p.waitForTimeout(1500)],
   ["mobile-saved-after-ny", phone, "/ny", false, async (p) => {
-    await p.click('.tabs a[href="/saved"]');
-    await p.waitForURL("**/saved");
+    await p.click('.tabs a[href="/groups"]');
+    await p.waitForURL("**/groups");
     await p.waitForTimeout(300);
     console.log("city on Saved after New York:", await p.textContent(".city-switch summary"));
   }],
@@ -136,6 +136,8 @@ const shots = [
     console.log("switch on Saved stays:", new URL(p.url()).pathname, await p.textContent(".city-switch summary"));
   }],
   ["dark-mobile-menu", phone, "/chicago?when=week&day=__TOMORROW__", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
+  ["mobile-groups", phone, "/groups", false],
+  ["mobile-just-me-signed-out", phone, "/saved", false],
   ["mobile-event-night-cta", phone, "/e/__GREENMILL__", false, async (p) => p.evaluate(() => document.querySelector(".night-cta")?.scrollIntoView({ block: "center" }))],
 ];
 

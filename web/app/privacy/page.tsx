@@ -17,7 +17,7 @@ export default function Privacy() {
         <Flag />
       </header>
       <main className="prose">
-        <p className="summary">Short version: we keep only what’s needed to save your events and lists, we don’t sell it, and there are no ads or trackers.</p>
+        <p className="summary">Short version: we keep only what’s needed to save your events and groups, we don’t sell it, and there are no ads or trackers.</p>
         <p className="field-note">Last updated {UPDATED}</p>
 
         <h2>Browsing without an account</h2>
@@ -29,19 +29,19 @@ export default function Privacy() {
         <h2>If you sign in</h2>
         <p>Signing in with an email link or with Google gives us:</p>
         <ul>
-          <li>your email address (and, with Google, your name and profile picture, which we don’t display or use);</li>
-          <li>the events you save, your default filters, and the shared lists you make or join.</li>
+          <li>your email address, and your name (with Google, also your profile picture). Your name and picture are shown only to people in groups you’re in;</li>
+          <li>the events you save, your default filters, the groups you make or join, and what you mark in them (“I’m in”, “I went”, notes).</li>
         </ul>
         <p>
-          We use these only to show you your saved events, filters and lists. With Google we ask only for basic profile
+          We use these only to show you your saved events, filters and groups. With Google we ask only for basic profile
           information; we can’t see your Gmail, contacts, calendar or anything else in your Google account.
         </p>
 
-        <h2>Shared lists</h2>
+        <h2>Groups</h2>
         <p>
-          A shared list (its name and the events on it) can be seen by anyone who has its link, so don’t put anything
-          private in a list name. People who join a list can see how many members it has, not who they are.
-        </p>
+          A group’s name and the events and plans in it can be seen by anyone who has its link, so don’t put anything
+          private in a group name. Only people who join see who’s in the group, who added what, who’s in for each
+          event, who went and their notes. “Just me” is private to you and has no link to share.</p>
 
         <h2>Who handles the data</h2>
         <p>
@@ -59,7 +59,7 @@ export default function Privacy() {
 
         <h2>Deleting your data</h2>
         <p>
-          Unstar events or leave lists at any time. To delete your account and everything tied to it, email us
+          Unstar events or leave groups at any time. To delete your account and everything tied to it, email us
           {CONTACT ? <> at <a href={`mailto:${CONTACT}`}>{CONTACT}</a></> : null} and we’ll remove it within 30 days.
           Clearing your browser’s site data removes anything kept on your device.
         </p>

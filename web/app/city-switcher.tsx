@@ -17,11 +17,11 @@ function cookieCity(): CitySlug | null {
 
 /**
  * The city from the address (/chicago/…), else the last one you browsed. Pages without a city
- * (Saved, Lists) used the cookie as it was when the site first loaded: the top bar lives in the
+ * (Groups, Just me) used the cookie as it was when the site first loaded: the top bar lives in the
  * root layout and doesn't reload between pages, so after switching to New York those pages still
  * showed Chicago. Now they follow the city you were last on.
  */
-/** Switch the remembered city without leaving the page (Saved, Lists). */
+/** Switch the remembered city without leaving the page (Groups, Just me). */
 function rememberCity(slug: CitySlug) {
   try { document.cookie = `${CITY_COOKIE}=${slug}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`; } catch {}
   lastSeen = slug;
@@ -41,7 +41,7 @@ function keep(search: string, names: string[] | null): string {
 
 /**
  * Where switching to `slug` goes from here: the same section in the other city (Classics stays
- * Classics, Plan stays Plan), or null to stay on this page (Saved, Lists).
+ * Classics, Plan stays Plan), or null to stay on this page (Groups, Just me).
  */
 export function switchTarget(slug: CitySlug, path: string, search: string): string | null {
   const [, first = "", ...rest] = path.split("/");

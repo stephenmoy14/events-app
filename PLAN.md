@@ -93,3 +93,14 @@ coworker's "pick 3" idea; built first, business questions later. Project doc: Ph
 - [x] Counts in `night_stats` (no personal data); weekly totals in the `night_stats_weekly` view
 - [ ] Run `db/migrations/0020_night_out.sql` in Supabase (until then counting and saving do nothing; everything else works)
 - [ ] Later: opening hours (OSM `opening_hours` isn't in `places` yet), "Surprise me", more Do options, station badges from GTFS
+
+## Phase 13 — Groups
+- [x] Quick fixes: loading skeletons, ⋯ menu icons, city switch keeps your section (PR #6)
+- [x] Lists → Groups; Saved → "Just me" (private group). Tabs: Events, Classics, Plan, Groups
+- [x] Items keep a copy of the event (title, time, venue, city, link) so Past survives cleanup; events can be pruned later
+- [x] Plans can be added to any group (Plan page → "Add to group")
+- [x] Upcoming / Past tabs; "I'm in" (upcoming), "I went" + note (past), per person; anyone in a group can remove items
+- [x] Invite by link or by email (opens your mail app with the link)
+- [x] Profiles table (name and picture from sign-in), shown only to groupmates
+- [ ] Run `db/migrations/0021_groups.sql` (moves saved events and saved plans into Just me)
+- [ ] Profiles page, Wrapped

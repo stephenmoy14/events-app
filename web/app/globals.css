@@ -1792,3 +1792,34 @@ html[data-nav] main, html[data-nav] .masthead, html[data-nav] .sidebar { opacity
 @media (prefers-reduced-motion: reduce) {
   html[data-nav] .topbar::after { animation: none; transform: scaleX(0.6); }
 }
+
+/* Groups (Phase 13) */
+.g-people { display: flex; flex-wrap: wrap; gap: 6px 14px; list-style: none; margin: 10px 0 0; padding: 0; font-size: 14px; font-weight: 600; }
+.g-people li { display: inline-flex; align-items: center; gap: 6px; }
+.g-people img, .g-initial { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+.g-initial { display: inline-grid; place-items: center; background: var(--hover); color: var(--ink); font-weight: 800; }
+.g-tabs { display: flex; gap: 6px; margin: 4px 0 8px; }
+.g-items { list-style: none; margin: 0; padding: 0; }
+.g-item { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid var(--rule); scroll-margin-top: 80px; }
+.g-when { display: grid; align-content: start; gap: 2px; font-size: 14px; }
+.g-day { font-weight: 800; }
+.g-time { color: var(--muted); font-weight: 600; }
+.g-body { display: grid; gap: 3px; min-width: 0; }
+.g-body .title { font-size: 17px; font-weight: 800; color: var(--ink); text-decoration: none; }
+.g-body a.title:hover { text-decoration: underline; }
+.g-body p { margin: 0; }
+.g-body .where, .g-by { font-size: 14px; color: var(--muted); }
+.g-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 6px; }
+.g-actions form { margin: 0; }
+.g-toggle {
+  padding: 5px 14px; border: 2px solid var(--ink); border-radius: 999px; background: none; color: var(--ink);
+  font: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+}
+.g-toggle.on { background: var(--ink); color: var(--on-ink); }
+.g-who { font-size: 14px; font-weight: 700; }
+.g-note { display: flex; gap: 8px; margin-top: 6px; }
+.g-note input { flex: 1; min-width: 0; font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); }
+.g-notes { list-style: none; margin: 6px 0 0; padding: 0; font-size: 14px; display: grid; gap: 2px; }
+.g-me .ml-name::before { content: "★ "; color: var(--star); }
+.plan-add { display: inline-flex; align-items: center; gap: 8px; }
+.plan-add select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink); }

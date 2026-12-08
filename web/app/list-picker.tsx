@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 type L = { id: string; name: string; share_code: string; has?: boolean };
 
-/** Inside the ⋯ menu: tick the shared lists this event should be on, or start a new one. */
+/** Inside the ⋯ menu: tick the groups this event should be in, or start a new one. (Starring adds it to Just me.) */
 export function ListPicker({ eventId, back }: { eventId: string; back: string }) {
   const [state, setState] = useState<"loading" | "signedOut" | "notReady" | "ready" | "error">("loading");
   const [lists, setLists] = useState<L[]>([]);
@@ -54,15 +54,15 @@ export function ListPicker({ eventId, back }: { eventId: string; back: string })
     }
   }
 
-  if (state === "loading") return <p className="lp-note">Loading your lists…</p>;
+  if (state === "loading") return <p className="lp-note">Loading your groups…</p>;
   if (state === "signedOut")
     return (
       <p className="lp-note">
-        <a href={`/login?next=${encodeURIComponent(back)}`}>Sign in</a> to make lists you can share with friends.
+        <a href={`/login?next=${encodeURIComponent(back)}`}>Sign in</a> to make groups you can share with friends.
       </p>
     );
-  if (state === "notReady") return <p className="lp-note">Lists aren’t switched on yet.</p>;
-  if (state === "error") return <p className="lp-note">Couldn’t load your lists. Try again.</p>;
+  if (state === "notReady") return <p className="lp-note">Groups aren’t switched on yet.</p>;
+  if (state === "error") return <p className="lp-note">Couldn’t load your groups. Try again.</p>;
 
   return (
     <div className="list-picker">
@@ -75,8 +75,8 @@ export function ListPicker({ eventId, back }: { eventId: string; back: string })
       ))}
       <form className="lp-new" onSubmit={create}>
         <input
-          aria-label="New list name"
-          placeholder={lists.length ? "New list…" : "Name a list, e.g. Weekend plans"}
+          aria-label="New group name"
+          placeholder="New group…"
           value={name}
           maxLength={60}
           onChange={(e) => setName(e.target.value)}
