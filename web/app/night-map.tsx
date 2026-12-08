@@ -143,7 +143,7 @@ export function NightMap({ pins, center, walkMi, rideMi, route = [], moveHref, z
       mk.on("click", () => { lastPinTap.current = Date.now(); highlight(p.id, true); });
       markers.current.set(p.id, mk);
     }
-    if (fitted.current !== centerKey) {
+    if (fitted.current !== centerKey && (walkMi || rideMi || route.length > 1)) {
       fitted.current = centerKey;
       const span = (rideMi ?? walkMi ?? 0.5) * METERS_PER_MILE;
       m.fitBounds(L.latLng(center.lat, center.lon).toBounds(span * 2), { padding: [8, 8] });
