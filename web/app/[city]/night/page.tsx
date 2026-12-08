@@ -211,7 +211,7 @@ export default async function NightPage({ params, searchParams }: Props) {
             )}
             {n.anchor ? (
               <p className="field-note osm-credit">
-                Nearby places, not reviews; check hours before you go. Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.
+                Nearby places, not reviews. Places known to be closed then are left out; still check hours before you go. Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.
               </p>
             ) : null}
           </>

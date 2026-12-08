@@ -11,8 +11,8 @@ import type { AreaGroup } from "@/lib/neighborhoods";
  * Neighborhoods are a checkbox list, one per row with their event count, so long New York names
  * ("Upper East Side-Lenox Hill-Roosevelt Island") wrap inside the column instead of running out of it.
  */
-export function AreaPicker({ groups, selected, regions = [], example, counts = {} }: {
-  groups: AreaGroup[]; selected: string[]; regions?: string[]; example?: string; counts?: Record<string, number>;
+export function AreaPicker({ groups, selected, regions = [], counts = {} }: {
+  groups: AreaGroup[]; selected: string[]; regions?: string[]; counts?: Record<string, number>;
 }) {
   const [find, setFind] = useState("");
   const q = find.trim().toLowerCase();
@@ -40,7 +40,7 @@ export function AreaPicker({ groups, selected, regions = [], example, counts = {
         id="area-find"
         type="search"
         className="area-find"
-        placeholder={example ? `Find a neighborhood, e.g. ${example}` : "Find a neighborhood"}
+        placeholder="Find a neighborhood"
         value={find}
         onChange={(e) => setFind(e.target.value)}
         autoComplete="off"

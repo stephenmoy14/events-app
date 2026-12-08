@@ -4,6 +4,7 @@ import { formatTime, isAllDay } from "@/lib/dates";
 import { type Group, type GroupItem, isUpcoming, names } from "@/lib/groups";
 import { SITE_URL } from "@/lib/site";
 import { ShareLink } from "./share-link";
+import { Icon, ICON } from "./icons";
 
 const dayFmt = (tz: string) => new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", month: "short", day: "numeric" });
 
@@ -51,7 +52,7 @@ export function GroupView({ g, tab, here, userId, signedIn }: {
         {!me ? (
           <div className="list-actions">
             <ShareLink path={`/l/${g.code}`} title={g.name} label="Share invite link" className="button" />
-            {g.isMember ? <a className="link-button" href={mailto}>Invite by email</a> : null}
+            {g.isMember ? <a className="link-button" href={mailto}><Icon d={ICON.mail} />Invite by email</a> : null}
             {!signedIn ? (
               <a className="link-button" href={`/login?next=${encodeURIComponent(here)}`}>Sign in to join</a>
             ) : !g.isMember ? (

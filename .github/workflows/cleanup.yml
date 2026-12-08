@@ -1,0 +1,38 @@
+name: Cleanup
+
+# Deletes events that ended more than 90 days ago, to keep the database small. Groups keep their
+# own copy of each event, so nothing anyone saved is lost. Monthly, or by hand.
+on:
+  schedule:
+    - cron: "17 10 5 * *"     # 5th of each month, ~4am Chicago
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only count what would be deleted"
+        type: boolean
+        default: true
+      days:
+        description: "Delete events that ended more than this many days ago (30 or more)"
+        default: "90"
+
+concurrency:
+  group: cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q -e pipeline
+      - name: Delete old events
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          extra=""
+          if [ "${{ inputs.dry_run }}" = "true" ]; then extra="--dry-run"; fi
+          python -m events_pipeline.cleanup --days "${{ inputs.days || '90' }}" $extra

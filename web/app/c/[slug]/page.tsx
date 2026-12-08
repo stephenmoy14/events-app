@@ -3,6 +3,7 @@ import { classicLabel } from "@/lib/cities";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flag } from "@/app/flag";
+import { Icon, ICON } from "@/app/icons";
 import { CLASSIC_TYPES, directionsUrl, eventsAt, getClassic, getClassics, goodNow, hoursUrl, seasonText } from "@/lib/classics";
 import { chicagoDate, formatTime, isAllDay } from "@/lib/dates";
 import { tzOf } from "@/lib/cities";
@@ -59,9 +60,9 @@ export default async function ClassicPage({ params, searchParams }: Props) {
         ) : null}
         <p className="classic-address">{c.address}</p>
         <p className="list-actions">
-          <a className="button" href={hoursUrl(c)} target="_blank" rel="noopener">Check hours</a>
-          <a className="link-button" href={directionsUrl(c)} target="_blank" rel="noopener">Directions</a>
-          {c.website ? <a className="link-button" href={c.website} target="_blank" rel="noopener">Website</a> : null}
+          <a className="button" href={hoursUrl(c)} target="_blank" rel="noopener"><Icon d={ICON.clock} />Check hours</a>
+          <a className="link-button" href={directionsUrl(c)} target="_blank" rel="noopener"><Icon d={ICON.pin} />Directions</a>
+          {c.website ? <a className="link-button" href={c.website} target="_blank" rel="noopener"><Icon d={ICON.globe} />Website</a> : null}
         </p>
 
         {events.length ? (

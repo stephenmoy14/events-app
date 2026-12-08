@@ -107,3 +107,7 @@ coworker's "pick 3" idea; built first, business questions later. Project doc: Ph
 - [x] Profile page (`/me`): name, picture, home city, groups, Wrapped teaser, sign out; the top bar shows your picture
 - [x] Wrapped (`/wrapped/<year>`): from your "I went" marks across all cities, plus a card image to save and share
 - [ ] Run `db/migrations/0022_wrapped.sql` (items keep neighborhood, category and location for Wrapped)
+- [x] Opening hours from OpenStreetMap (Places refresh); Plan leaves out places known to be closed when you'd eat
+- [x] Monthly "Cleanup" workflow deletes events that ended 90+ days ago (groups keep their copies)
+- [x] More icons: event page, classic page, plan directions, group invites
+- [ ] Run `db/migrations/0023_hours_cleanup.sql`, then run "Places refresh" once by hand to fill in hours

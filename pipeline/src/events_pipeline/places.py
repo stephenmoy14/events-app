@@ -73,6 +73,7 @@ def parse(elements: list[dict], keep_chains: bool = False) -> list[dict]:
             "lon": round(float(lon), 6),
             "address": f"{num} {street}" if num and street else None,
             "website": t.get("website") or t.get("contact:website"),
+            "opening_hours": (t.get("opening_hours") or "").strip()[:255] or None,
         })
     return out
 
@@ -82,17 +83,20 @@ def save(conn, rows: list[dict], city: str = "chicago") -> str:
         return "skipped (run migration 0015)"
     from .db import has_column
     with_city = has_column(conn, "places", "city")
+    with_hours = has_column(conn, "places", "opening_hours")  # migration 0023
     for r in rows:
         r["city"] = city
+        r.setdefault("opening_hours", None)
     with conn.cursor() as cur:
         cur.executemany(
             """insert into places (osm_id, name, kind, cuisine, lat, lon, address, website, refreshed_at"""
-            + (", city" if with_city else "") + """)
+            + (", city" if with_city else "") + (", opening_hours" if with_hours else "") + """)
                values (%(osm_id)s, %(name)s, %(kind)s, %(cuisine)s, %(lat)s, %(lon)s, %(address)s, %(website)s, now()"""
-            + (", %(city)s" if with_city else "") + ")" + """
+            + (", %(city)s" if with_city else "") + (", %(opening_hours)s" if with_hours else "") + ")" + """
                on conflict (osm_id) do update set name = excluded.name, kind = excluded.kind,
                  cuisine = excluded.cuisine, lat = excluded.lat, lon = excluded.lon,
-                 address = excluded.address, website = excluded.website, refreshed_at = now()""",
+                 address = excluded.address, website = excluded.website, refreshed_at = now()"""
+            + (", opening_hours = excluded.opening_hours" if with_hours else ""),
             rows,
         )
     # Places gone from OSM (closed, renamed into a chain…) since this refresh started.

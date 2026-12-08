@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Icon, ICON } from "./icons";
 import { miles } from "@/lib/classics";
 import { directionsUrl, legText, type Mode, MODE_LABEL, type Stop } from "@/lib/night";
 
@@ -29,8 +30,8 @@ export function PlanStops({ stops, mode }: { stops: Stop[]; mode: Mode }) {
               {next ? (
                 <p className="leg">
                   <span>{legText(mi)} to stop {i + 2}</span>
-                  <a href={directionsUrl(st, next, "walking")} target="_blank" rel="noopener" data-track="dir_walking">{MODE_LABEL.walking}</a>
-                  <a href={directionsUrl(st, next, mode)} target="_blank" rel="noopener" data-track={`dir_${mode}`}>{MODE_LABEL[mode]}</a>
+                  <a href={directionsUrl(st, next, "walking")} target="_blank" rel="noopener" data-track="dir_walking"><Icon d={ICON.walk} size={16} />{MODE_LABEL.walking}</a>
+                  <a href={directionsUrl(st, next, mode)} target="_blank" rel="noopener" data-track={`dir_${mode}`}><Icon d={mode === "driving" ? ICON.drive : ICON.transit} size={16} />{MODE_LABEL[mode]}</a>
                 </p>
               ) : null}
             </li>
@@ -38,7 +39,7 @@ export function PlanStops({ stops, mode }: { stops: Stop[]; mode: Mode }) {
         })}
       </ol>
       <p className="field-note">
-        <a href={all} target="_blank" rel="noopener" data-track="dir_all">Directions for the whole night</a> (Google Maps). Walking times are estimates.
+        <a href={all} target="_blank" rel="noopener" data-track="dir_all"><Icon d={ICON.route} size={16} />Directions for the whole night</a> (Google Maps). Walking times are estimates.
       </p>
     </>
   );

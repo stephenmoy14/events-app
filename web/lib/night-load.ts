@@ -3,6 +3,8 @@ import { chicagoDate, formatTime, isAllDay } from "./dates";
 import { type EventRow, getEventsByIds } from "./events";
 import { type Classic, classicMatcher, CLASSIC_TYPES, getClassics, miles, nameWords } from "./classics";
 import { kindText, mapsSearchUrl, type Place, placesNear } from "./places";
+import { isOpenAt } from "./opening-hours";
+import { weekday } from "./dates";
 import {
   arrange, type At, doFit, eventsNear, goodOn, hourIn, isDoClassic, isEatClassic, type NightParams, nightHref, type Part,
   partOfHour, placeFit, placesByIds, type Stop, type StopKind, WALK_MI, WALK_WIDE_MI,
@@ -141,7 +143,10 @@ export async function suggestions(city: City, n: Night): Promise<{ events: Slot 
     .map((c) => classicRow(c, "eat")).filter((r) => r.mi <= maxMi && r.mi > 0.003);
   const isClassic = (pl: Place) => eatClassics.some((r) => Math.abs(r.lat - pl.lat) < 0.0015 && Math.abs(r.lon - pl.lon) < 0.002 &&
     nameWords(r.name).some((w) => nameWords(pl.name).includes(w)));
+  // Leave out places known to be closed when you'd eat (places without hours stay).
+  const when = eatMoment(n, city);
   const placeRows: Row[] = places.filter((pl) => {
+    if (when && isOpenAt(pl.opening_hours, when.dow, when.minutes) === false) return false;
     const f = placeFit(pl.kind, part);
     fitOf.set(`p:${pl.osm_id}`, f ?? 9);
     return f != null && !isClassic(pl) && pl.miles > 0.003;
@@ -164,6 +169,27 @@ export async function suggestions(city: City, n: Night): Promise<{ events: Slot 
     eat: n.eat ? null : split(eatRows, p.r),
     doIt: n.doIt ? null : split(doRows, p.r),
   };
+}
+
+/** When you'd eat: around the event (90 minutes before an evening one, after a daytime one),
+ * else a usual time for the part of the day. Null for all-day events. */
+function eatMoment(n: Night, city: City): { dow: number; minutes: number } | null {
+  const at = (iso: string) => {
+    const d = new Date(iso);
+    const parts = new Intl.DateTimeFormat("en-US", { timeZone: city.tz, hour: "numeric", minute: "numeric", hourCycle: "h23", weekday: "short" })
+      .formatToParts(d);
+    const get = (t: string) => parts.find((x) => x.type === t)?.value ?? "0";
+    return { dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(get("weekday")), minutes: Number(get("hour")) * 60 + Number(get("minute")) };
+  };
+  const e = n.event;
+  if (e) {
+    if (isAllDay(e.start_at, e.end_at, city.tz)) return null;
+    const start = Date.parse(e.start_at);
+    if (hourIn(e.start_at, city.tz) >= 16) return at(new Date(start - 90 * 60_000).toISOString());
+    const end = e.end_at ? Date.parse(e.end_at) : start + 2 * 3_600_000;
+    return at(new Date(end + 15 * 60_000).toISOString());
+  }
+  return { dow: weekday(n.date), minutes: { m: 540, a: 750, e: 1140 }[n.part] };
 }
 
 /** Plan title: "Fri, Dec 12 · Green Mill → Margie's Candies". */

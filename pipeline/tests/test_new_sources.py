@@ -128,3 +128,10 @@ def test_places_parse_skips_chains_closed_and_unnamed():
     assert [r["name"] for r in rows] == ["Lou Mitchell's", "Jim's Original"]
     assert rows[0]["cuisine"] == "American, Breakfast" and rows[0]["address"] == "565 West Jackson Boulevard"
     assert rows[1]["osm_id"] == "way/2" and rows[1]["lat"] == 41.8
+
+
+def test_places_parse_keeps_opening_hours():
+    from events_pipeline.places import parse
+    rows = parse([{"type": "node", "id": 9, "lat": 41.9, "lon": -87.6,
+                   "tags": {"amenity": "cafe", "name": "Morning Cup", "opening_hours": " Mo-Fr 07:00-15:00; Sa,Su 08:00-14:00 "}}])
+    assert rows[0]["opening_hours"] == "Mo-Fr 07:00-15:00; Sa,Su 08:00-14:00"
