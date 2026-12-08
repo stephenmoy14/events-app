@@ -68,8 +68,17 @@ alter table public.list_items add column if not exists url text;
 alter table public.list_items add column if not exists plan_query text check (plan_query is null or length(plan_query) <= 400);
 
 -- New key (plans have no event), and keep the item when its event is cleaned out.
-alter table public.list_items drop constraint if exists list_items_pkey;
-alter table public.list_items add primary key (id);
+do $$
+begin
+    if not exists (
+        select 1 from pg_constraint c
+        join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
+        where c.conrelid = 'public.list_items'::regclass and c.contype = 'p' and a.attname = 'id'
+    ) then
+        alter table public.list_items drop constraint if exists list_items_pkey;
+        alter table public.list_items add primary key (id);
+    end if;
+end $$;
 alter table public.list_items alter column event_id drop not null;
 alter table public.list_items drop constraint if exists list_items_event_id_fkey;
 alter table public.list_items add constraint list_items_event_id_fkey
