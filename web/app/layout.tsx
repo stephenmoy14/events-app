@@ -4,6 +4,8 @@ import "./globals.css";
 import { themeScript } from "@/lib/theme";
 import { TopBar } from "./top-bar";
 import { TrackClicks } from "./track";
+import { NavProgress } from "./nav-progress";
+import { Suspense } from "react";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -34,6 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <TopBar />
         {children}
         <TrackClicks />
+        <Suspense fallback={null}><NavProgress /></Suspense>
       </body>
     </html>
   );
