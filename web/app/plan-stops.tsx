@@ -39,7 +39,7 @@ export function PlanStops({ stops, mode }: { stops: Stop[]; mode: Mode }) {
         })}
       </ol>
       <p className="field-note">
-        <a href={all} target="_blank" rel="noopener" data-track="dir_all"><Icon d={ICON.route} size={16} />Directions for the whole night</a> (Google Maps). Walking times are estimates.
+        <a href={all} target="_blank" rel="noopener" data-track="dir_all"><Icon d={ICON.route} size={16} />Directions for the whole plan</a> (Google Maps). Walking times are estimates.
       </p>
     </>
   );
