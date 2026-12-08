@@ -2,14 +2,36 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef } from "react";
-import { CITIES, type CitySlug, isCitySlug } from "@/lib/cities";
+import { useEffect, useRef, useState } from "react";
+import { CITIES, CITY_COOKIE, type CitySlug, isCitySlug } from "@/lib/cities";
 
-/** The city from the address (/chicago/…), else the one remembered on this device. */
+// The last city seen in the address during this visit. Only set in the browser: on the server
+// a module-level value would be shared between visitors.
+let lastSeen: CitySlug | null = null;
+
+/** The city cookie as the browser has it now (it changes as you browse). */
+function cookieCity(): CitySlug | null {
+  const m = document.cookie.match(new RegExp(`(?:^|; )${CITY_COOKIE}=([^;]+)`));
+  return m && isCitySlug(m[1]) ? m[1] : null;
+}
+
+/**
+ * The city from the address (/chicago/…), else the last one you browsed. Pages without a city
+ * (Saved, Lists) used the cookie as it was when the site first loaded: the top bar lives in the
+ * root layout and doesn't reload between pages, so after switching to New York those pages still
+ * showed Chicago. Now they follow the city you were last on.
+ */
 export function useCurrentCity(remembered?: string): CitySlug | null {
   const first = (usePathname() ?? "/").split("/")[1];
-  if (isCitySlug(first)) return first;
-  return isCitySlug(remembered) ? remembered : null;
+  const inPath = isCitySlug(first) ? first : null;
+  const [fromCookie, setFromCookie] = useState<CitySlug | null>(isCitySlug(remembered) ? remembered : null);
+  if (inPath && typeof window !== "undefined") lastSeen = inPath;
+  useEffect(() => {
+    // After the page's own effects (RememberCity writes the cookie on city pages).
+    const t = setTimeout(() => { const c = cookieCity(); if (c) setFromCookie(c); }, 0);
+    return () => clearTimeout(t);
+  }, [first]);
+  return inPath ?? lastSeen ?? fromCookie;
 }
 
 /** "✶ Chicago ▾": shows the current city and switches to another. */

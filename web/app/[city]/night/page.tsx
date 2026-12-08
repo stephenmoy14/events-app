@@ -5,10 +5,13 @@ import { Flag } from "@/app/flag";
 import { cityOf, isCitySlug } from "@/lib/cities";
 import { addDays } from "@/lib/dates";
 import { milesText } from "@/lib/classics";
-import { dayName, nightHref, otherMode, parseNight, RIDE_MI, type Stop, WALK_MI } from "@/lib/night";
+import {
+  dayName, MEAL, nextRadius, nightHref, otherMode, PART_LABEL, PART_TITLE, type Part, parseNight, RADII, radiusLabel, type Stop,
+  WALK_MI, WALK_WIDE_MI,
+} from "@/lib/night";
 import { loadNight, type Row, type Slot, suggestions } from "@/lib/night-load";
 import { AutoSubmit } from "../../auto-submit";
-import { NearMe } from "../../night-bits";
+import { NearMe, RadiusSlider } from "../../night-bits";
 import { NightMap, type Pin } from "../../night-map";
 import { pinOf, PlanStops } from "../../plan-stops";
 import { RememberCity } from "../../remember-city";
@@ -22,13 +25,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isCitySlug(slug)) return {};
   const city = cityOf(slug);
   return {
-    title: `Make it a night | ${city.name}, ${city.tagline}`,
-    description: `Plan a night out in ${city.name}: an event, a place to eat and one more thing to do, all close together.`,
+    title: `Plan an outing | ${city.name}, ${city.tagline}`,
+    description: `Plan a morning, day or night out in ${city.name}: an event, a place to eat and one more thing to do, all close together.`,
   };
 }
 
 /**
- * Make it a night: pick an event (optional), a place to eat and one more thing, all within
+ * Make it a morning / day / night (named by the time of day): pick an event (optional), a place to eat and one more thing, all within
  * walking distance (or a short ride). Every choice is a plain link, so it works without
  * JavaScript; the map is an extra.
  */
@@ -55,10 +58,18 @@ export default async function NightPage({ params, searchParams }: Props) {
   const s = await suggestions(city, n);
   const here = nightHref(city.slug, p);
   const mode = otherMode(city.slug);
-  const dn = dayName(n.date, n.today);
-  const onDay = dn === "Tonight" || dn === "Tomorrow" ? dn.toLowerCase() : `on ${dn}`;
+  const dn = dayName(n.date, n.today, n.part);
+  const onDay = ["Tonight", "Today", "Tomorrow"].includes(dn) ? dn.toLowerCase() : `on ${dn}`;
   const pick = (k: Stop["kind"]) => n.stops.find((st) => st.kind === k) ?? null;
   const pinHref = `${nightHref(city.slug, p, { at: undefined })}&at=__AT__`;
+  const word = n.part === "e" ? "night" : n.part === "a" ? "day" : "morning";
+  const parts: Part[] = ["m", "a", "e"];
+  // Distance slider: its stops, and the plan's other settings for the no-JavaScript form.
+  const radiusIdx = Math.max(0, RADII.findIndex((x) => x.mi === p.r));
+  const others = [...new URLSearchParams(nightHref(city.slug, p, { r: WALK_MI }).split("?")[1])];
+  const widened = p.r === WALK_MI && [s.events, s.eat, s.doIt].some((x) => x?.widened);
+  const wider = nextRadius(p.r);
+  const widerLink = wider ? { href: nightHref(city.slug, p, { r: wider }), label: radiusLabel(wider).toLowerCase() } : null;
 
   // Map pins: the start (no event), every suggestion, and the chosen stops numbered.
   const pins: Pin[] = [];
@@ -76,7 +87,7 @@ export default async function NightPage({ params, searchParams }: Props) {
     <div className={`shell narrow city-${city.slug}`}>
       <RememberCity slug={city.slug} />
       <header className="masthead">
-        <h1 className="page-title">Make it a night</h1>
+        <h1 className="page-title">{PART_TITLE[n.part]}</h1>
         <Flag city={city.slug} />
         <p className="summary">An event, a place to eat and one more thing to do, close together.</p>
       </header>
@@ -84,16 +95,26 @@ export default async function NightPage({ params, searchParams }: Props) {
       <main className="night">
         <section className="night-when" aria-label="When">
           {n.event ? (
-            <p className="field-note night-date">{dayName(n.date, n.today)}, the day of your event.</p>
+            <p className="field-note night-date">{dn}, the day of your event.</p>
           ) : (
             <nav className="pills wrap" aria-label="Pick a night">
               {dates.map((d) => (
                 <Link key={d} className={d === n.date ? "pill-link on" : "pill-link"} href={nightHref(city.slug, p, { date: d })} scroll={false}>
-                  {dayName(d, n.today)}
+                  {dayName(d, n.today, n.part)}
                 </Link>
               ))}
             </nav>
           )}
+          {!n.partFromEvent ? (
+            <nav className="pills part-pills" aria-label="Time of day">
+              {parts.map((t) => (
+                <Link key={t} className={t === n.part ? "pill-link on" : "pill-link"} href={nightHref(city.slug, p, { t })} scroll={false}
+                  aria-current={t === n.part ? "true" : undefined}>
+                  {PART_LABEL[t]}
+                </Link>
+              ))}
+            </nav>
+          ) : null}
         </section>
 
         {!n.anchor ? (
@@ -128,54 +149,52 @@ export default async function NightPage({ params, searchParams }: Props) {
               {!n.event ? (
                 <Link className="link-button quiet" href={nightHref(city.slug, p, { at: undefined })} scroll={false}>Change starting point</Link>
               ) : null}
-              <Link
-                className={p.ride ? "pill-link on" : "pill-link"}
-                href={nightHref(city.slug, p, { ride: !p.ride })}
-                scroll={false}
-                data-track={p.ride ? undefined : "ride_on"}
-                aria-pressed={p.ride}
-              >
-                {p.ride ? "✓ " : ""}Include a short ride
-              </Link>
             </div>
+            <RadiusSlider
+              index={radiusIdx}
+              labels={RADII.map((x) => x.label)}
+              hrefs={RADII.map((x) => nightHref(city.slug, p, { r: x.mi }))}
+              hidden={others}
+              action={`/${city.slug}/night`}
+            />
 
             <NightMap
               pins={pins}
               center={n.anchor}
-              walkMi={WALK_MI}
-              rideMi={p.ride ? RIDE_MI : null}
+              walkMi={widened ? WALK_WIDE_MI : Math.min(p.r, WALK_WIDE_MI)}
+              rideMi={p.r > WALK_WIDE_MI ? p.r : null}
               route={n.stops}
               moveHref={!n.event ? pinHref : undefined}
-              label={`Map of your night in ${city.name}`}
+              label={`Map of your ${word} in ${city.name}`}
             />
 
             <ol className="slots">
               <SlotView
                 kind="event" title={n.eventStop ? "Event" : "Event (optional)"} chosen={pick("event") ?? n.eventStop}
                 swap={nightHref(city.slug, p, { e: undefined, at: n.anchor })}
-                slot={s.events} empty={`No events listed nearby ${onDay}.`}
-                note={null}
+                slot={s.events} empty={`No events listed nearby ${onDay}${p.t ? ` in the ${PART_LABEL[p.t].toLowerCase()}` : ""}.`}
+                note={null} wider={widerLink}
               />
               <SlotView
-                kind="eat" title="Eat" chosen={pick("eat") ?? n.eat} swap={nightHref(city.slug, p, { eat: undefined })}
+                kind="eat" title="Eat" sub={n.eat ? null : MEAL[n.part]} wider={widerLink} chosen={pick("eat") ?? n.eat} swap={nightHref(city.slug, p, { eat: undefined })}
                 slot={s.eat} empty="No restaurants found nearby." note={n.eatNote}
               />
               <SlotView
                 kind="do" title="Do" chosen={pick("do") ?? n.doIt} swap={nightHref(city.slug, p, { do: undefined })}
-                slot={s.doIt} empty={`No ${city.name} classics nearby.`} note={null}
+                slot={s.doIt} empty={`No ${city.name} classics nearby that suit the ${n.part === "e" ? "evening" : "daytime"}.`} note={null} wider={widerLink}
               />
             </ol>
 
             {n.stops.length >= 2 ? (
               <section className="night-plan" aria-labelledby="plan-h">
-                <h2 id="plan-h">Your night</h2>
+                <h2 id="plan-h">Your {word}</h2>
                 <PlanStops stops={n.stops} mode={mode} />
                 <p className="list-actions">
                   <Link className="button" href={nightHref(city.slug, p, {}, "plan")} data-track="plan_view">See and share your plan</Link>
                 </p>
               </section>
             ) : (
-              <p className="field-note night-hint">Pick at least two to see your night together, with directions.</p>
+              <p className="field-note night-hint">Pick at least two to see your {word} together, with directions.</p>
             )}
             {n.anchor ? (
               <p className="field-note osm-credit">
@@ -190,12 +209,13 @@ export default async function NightPage({ params, searchParams }: Props) {
   );
 }
 
-function SlotView({ kind, title, chosen, swap, slot, empty, note }: {
-  kind: "event" | "eat" | "do"; title: string; chosen: Stop | null; swap: string; slot: Slot | null; empty: string; note: string | null;
+function SlotView({ kind, title, sub, chosen, swap, slot, empty, note, wider }: {
+  kind: "event" | "eat" | "do"; title: string; sub?: string | null; chosen: Stop | null; swap: string; slot: Slot | null;
+  empty: string; note: string | null; wider?: { href: string; label: string } | null;
 }) {
   return (
     <li className={`slot slot-${kind}`}>
-      <h2><span className={`pin pin-${kind}`} aria-hidden="true" /> {title}</h2>
+      <h2><span className={`pin pin-${kind}`} aria-hidden="true" /> {title}{sub ? <span className="slot-sub">{sub}</span> : null}</h2>
       {chosen ? (
         <div className="slot-chosen" data-pin={pinOf(chosen)}>
           {chosen.internal
@@ -207,7 +227,7 @@ function SlotView({ kind, title, chosen, swap, slot, empty, note }: {
         </div>
       ) : slot && (slot.walk.length || slot.ride.length) ? (
         <>
-          {slot.widened ? <p className="field-note">Few within a short walk; these go up to a mile.</p> : null}
+          {slot.widened ? <p className="field-note">Few within a 10 minute walk; these go up to a mile.</p> : null}
           <ul className="eat-list pick-list">{slot.walk.slice(0, 4).map((r) => <PickRow key={r.key} r={r} />)}</ul>
           {slot.walk.length > 4 ? (
             <details className="eat-more">
@@ -223,7 +243,10 @@ function SlotView({ kind, title, chosen, swap, slot, empty, note }: {
           ) : null}
         </>
       ) : (
-        <p className="field-note">{empty}</p>
+        <p className="field-note">
+          {empty}
+          {wider ? <> <Link href={wider.href} scroll={false}>Try a {wider.label}</Link>.</> : null}
+        </p>
       )}
     </li>
   );

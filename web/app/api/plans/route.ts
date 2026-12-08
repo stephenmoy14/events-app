@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { cityOf, isCitySlug } from "@/lib/cities";
-import { parseNight } from "@/lib/night";
+import { parseNight, WALK_MI } from "@/lib/night";
 import { currentUser, safeBack } from "@/lib/supabase";
 
 const UUID = /^[0-9a-f-]{36}$/i;
@@ -35,8 +35,9 @@ export async function POST(request: Request) {
     if (p.eat) q.set("eat", p.eat);
     if (p.do) q.set("do", p.do);
     if (raw.at && p.at) q.set("at", String(raw.at));
-    if (p.ride) q.set("ride", "1");
-    const title = String(form.get("title") ?? "").trim().slice(0, 200) || "Night out";
+    if (p.r !== WALK_MI) q.set("r", String(p.r));
+    if (p.t) q.set("t", p.t);
+    const title = String(form.get("title") ?? "").trim().slice(0, 200) || "Plan";
     await supabase.from("saved_plans").upsert(
       { user_id: user.id, city, plan_date: p.date, query: q.toString(), title },
       { onConflict: "user_id,city,query", ignoreDuplicates: true },

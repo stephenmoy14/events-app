@@ -4,8 +4,8 @@ import { type EventRow, getEventsByIds } from "./events";
 import { type Classic, classicMatcher, CLASSIC_TYPES, getClassics, miles, nameWords } from "./classics";
 import { kindText, mapsSearchUrl, type Place, placesNear } from "./places";
 import {
-  arrange, type At, eventsNear, goodOn, isDoClassic, isEatClassic, type NightParams, nightHref, placesByIds,
-  RIDE_MI, type Stop, type StopKind, WALK_MI, WALK_WIDE_MI,
+  arrange, type At, doFit, eventsNear, goodOn, hourIn, isDoClassic, isEatClassic, type NightParams, nightHref, type Part,
+  partOfHour, placeFit, placesByIds, type Stop, type StopKind, WALK_MI, WALK_WIDE_MI,
 } from "./night";
 
 /** One suggestion in a slot's list (and a pin on the map). */
@@ -38,6 +38,8 @@ export type Night = {
   eventStop: Stop | null;
   stops: Stop[];                   // in order
   eatNote: string | null;
+  part: Part;                      // morning, afternoon or evening: names the page and sorts picks
+  partFromEvent: boolean;          // true when the event's start time decided it
   classics: Classic[];             // the city's, all of them
 };
 
@@ -86,24 +88,31 @@ export async function loadNight(city: City, p: NightParams): Promise<Night> {
     href: `/e/${event.id}`, internal: true, start: event.start_at, end: event.end_at,
   } : null;
   const { stops, eatNote } = arrange(eventStop, eat, doIt, city.tz);
-  return { p: { ...p, date }, date, today, event, venue, anchor, eat, doIt, eventStop, stops, eatNote, classics };
+  // Part of the day: the event's start time, else the one chosen, else now (today) or evening.
+  const timed = event && !isAllDay(event.start_at, event.end_at, city.tz);
+  const part: Part = timed ? partOfHour(hourIn(event.start_at, city.tz))
+    : p.t ?? (date === today ? partOfHour(hourIn(new Date(), city.tz)) : "e");
+  return { p: { ...p, date }, date, today, event, venue, anchor, eat, doIt, eventStop, stops, eatNote, part, partFromEvent: !!timed, classics };
 }
 
-/** Nearest first, split into walking distance (0.5 mi, widened to 1 mi when thin) and a short ride. */
-function split(rows: Row[], ride: boolean): Slot {
-  const close = rows.filter((r) => r.mi <= WALK_MI);
-  const widened = close.length < 3;
-  const cut = widened ? WALK_WIDE_MI : WALK_MI;
-  const walk = rows.filter((r) => r.mi <= cut).slice(0, 10);
-  const far = ride ? rows.filter((r) => r.mi > cut && r.mi <= RIDE_MI).slice(0, 3) : [];
-  return { walk, ride: far, widened: widened && walk.some((r) => r.mi > WALK_MI) };
+/**
+ * Split into close by and a short ride. Within the chosen distance, up to a mile counts as
+ * walking; past a mile is "short ride". The default (0.5 mi) widens to a mile when thin.
+ */
+function split(rows: Row[], r: number): Slot {
+  const wide = r === WALK_MI && rows.filter((x) => x.mi <= WALK_MI).length < 3;
+  const cut = wide ? WALK_WIDE_MI : Math.min(r, WALK_WIDE_MI);
+  const walk = rows.filter((x) => x.mi <= cut).slice(0, 10);
+  const ride = r > WALK_WIDE_MI ? rows.filter((x) => x.mi > cut && x.mi <= r).slice(0, 3) : [];
+  return { walk, ride, widened: wide && walk.some((x) => x.mi > WALK_MI) };
 }
 
 /** Suggestions for the empty slots, around the anchor. */
 export async function suggestions(city: City, n: Night): Promise<{ events: Slot | null; eat: Slot | null; doIt: Slot | null }> {
   const { anchor, p } = n;
   if (!anchor) return { events: null, eat: null, doIt: null };
-  const maxMi = p.ride ? RIDE_MI : WALK_WIDE_MI;
+  const maxMi = p.r === WALK_MI ? WALK_WIDE_MI : p.r;
+  const part = n.part;
   const chosen = new Set([n.eat?.key, n.doIt?.key, n.venue ? `c:${n.venue.slug}` : undefined].filter(Boolean));
   const mi = (s: At) => miles(anchor.lat, anchor.lon, s.lat, s.lon);
   const good = n.classics.filter((c) => goodOn(c, n.date) && !chosen.has(`c:${c.slug}`));
@@ -113,7 +122,9 @@ export async function suggestions(city: City, n: Night): Promise<{ events: Slot 
     n.eat ? Promise.resolve([] as Place[]) : placesNear(anchor.lat, anchor.lon, maxMi, 100),
   ]);
 
-  const eventRows: Row[] = events.map((e) => ({
+  // With a part of the day picked, only events starting then (all-day ones always fit).
+  const inPart = (e: EventRow) => !p.t || isAllDay(e.start_at, e.end_at, city.tz) || partOfHour(hourIn(e.start_at, city.tz)) === p.t;
+  const eventRows: Row[] = events.filter(inPart).map((e) => ({
     key: e.id, pin: `e:${e.id}`, kind: "event", name: e.title, detail: eventDetail(e, city.tz), mi: e.mi,
     lat: e.lat!, lon: e.lon!, href: `/e/${e.id}`, internal: true, classic: false,
     add: nightHref(city.slug, n.p, { e: e.id, at: n.p.at ?? anchor }),
@@ -124,28 +135,39 @@ export async function suggestions(city: City, n: Night): Promise<{ events: Slot 
     href: `/c/${c.slug}`, internal: true, classic: true,
     add: nightHref(city.slug, n.p, kind === "eat" ? { eat: `c:${c.slug}` } : { do: `c:${c.slug}` }),
   });
-  const eatClassics = good.filter(isEatClassic).map((c) => classicRow(c, "eat")).filter((r) => r.mi <= maxMi && r.mi > 0.003);
+  const fitOf = new Map<string, number>();
+  const eatClassics = good.filter(isEatClassic)
+    .filter((c) => { const f = placeFit(c.type === "drink" ? "bar" : "restaurant", part); fitOf.set(`c:${c.slug}`, f ?? 9); return f != null; })
+    .map((c) => classicRow(c, "eat")).filter((r) => r.mi <= maxMi && r.mi > 0.003);
   const isClassic = (pl: Place) => eatClassics.some((r) => Math.abs(r.lat - pl.lat) < 0.0015 && Math.abs(r.lon - pl.lon) < 0.002 &&
     nameWords(r.name).some((w) => nameWords(pl.name).includes(w)));
-  const placeRows: Row[] = places.filter((pl) => !isClassic(pl) && pl.miles > 0.003).map((pl) => ({
+  const placeRows: Row[] = places.filter((pl) => {
+    const f = placeFit(pl.kind, part);
+    fitOf.set(`p:${pl.osm_id}`, f ?? 9);
+    return f != null && !isClassic(pl) && pl.miles > 0.003;
+  }).map((pl) => ({
     key: `p:${pl.osm_id}`, pin: `p:${pl.osm_id}`, kind: "eat", name: pl.name, detail: kindText(pl), mi: pl.miles,
     lat: pl.lat, lon: pl.lon, href: placeHref(pl, city), internal: false, classic: false,
     add: nightHref(city.slug, n.p, { eat: `p:${pl.osm_id}` }),
   }));
-  // Classics first, then nearest (same as Eat nearby on event pages).
-  const eatRows = [...eatClassics, ...placeRows].sort((a, b) => Number(b.classic) - Number(a.classic) || a.mi - b.mi);
-  const doRows = good.filter(isDoClassic).map((c) => classicRow(c, "do")).filter((r) => r.mi <= maxMi && r.mi > 0.003)
-    .sort((a, b) => a.mi - b.mi);
+  // Classics first, then what suits the time of day (cafés in the morning), then nearest.
+  const fit = (r: Row) => fitOf.get(r.key) ?? 9;
+  const eatRows = [...eatClassics, ...placeRows]
+    .sort((a, b) => Number(b.classic) - Number(a.classic) || fit(a) - fit(b) || a.mi - b.mi);
+  const doRows = good.filter(isDoClassic)
+    .filter((c) => { const f = doFit(c, part); fitOf.set(`c:${c.slug}`, f ?? 9); return f != null; })
+    .map((c) => classicRow(c, "do")).filter((r) => r.mi <= maxMi && r.mi > 0.003)
+    .sort((a, b) => fit(a) - fit(b) || a.mi - b.mi);
 
   return {
-    events: n.event ? null : split(eventRows, p.ride),
-    eat: n.eat ? null : split(eatRows, p.ride),
-    doIt: n.doIt ? null : split(doRows, p.ride),
+    events: n.event ? null : split(eventRows, p.r),
+    eat: n.eat ? null : split(eatRows, p.r),
+    doIt: n.doIt ? null : split(doRows, p.r),
   };
 }
 
-/** Plan title: "Night out · Fri, Dec 12 · Green Mill → Margie's Candies". */
+/** Plan title: "Fri, Dec 12 · Green Mill → Margie's Candies". */
 export function planTitle(n: Night, dayLabel: string): string {
   const names = n.stops.map((s) => s.name).join(" → ");
-  return ["Night out", dayLabel, names].filter(Boolean).join(" · ").slice(0, 200);
+  return [dayLabel, names].filter(Boolean).join(" · ").slice(0, 200);
 }
