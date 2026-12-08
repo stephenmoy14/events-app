@@ -51,6 +51,19 @@ const shots = [
     console.log("all-stays-open check:", await side.evaluate((d) => d.open), "url:", p.url());
   }],
   // Two chips removed quickly: both go right away, and both stay gone once the page settles.
+  ["desktop-filter-no-reload", desktop, "/chicago?when=week", false, async (p) => {
+    await p.evaluate(() => {
+      window.__alive = 1;
+      window.__seen = { skeleton: false, removedMain: false };
+      new MutationObserver(() => {
+        if (document.querySelector(".sk-list")) window.__seen.skeleton = true;
+        if (!document.querySelector(".line-area")) window.__seen.removedMain = true;
+      }).observe(document.body, { childList: true, subtree: true });
+    });
+    await p.click('.filters input[name="cat"] + span, .filters label:has(input[name="cat"])');
+    await p.waitForTimeout(2500);
+    console.log("filter click:", JSON.stringify({ url: new URL(p.url()).search, alive: await p.evaluate(() => window.__alive === 1), seen: await p.evaluate(() => window.__seen) }));
+  }],
   ["desktop-chips-quick", desktop, "/chicago?when=week&cat=music&cat=comedy&price=20", false, async (p) => {
     await p.click(".applied a[aria-label='Remove Music']");
     await p.waitForTimeout(80);
