@@ -22,3 +22,7 @@
 | 2026-12-07 | Starting area is a pin and a walking radius, not neighborhood boundaries | Simpler, works the same in every city |
 | 2026-12-07 | Transit: Google Maps links per leg plus a "short ride" toggle; no routing API | Stays free; real trip times need a paid service or a server |
 | 2026-12-07 | Map: Leaflet with OpenStreetMap's tiles | Free with credit for light use; one constant to swap if traffic grows |
+| 2026-12-07 | Lists become Groups; Saved becomes a private "Just me" group | One place for things you want to do, alone or with people; Past keeps what you did |
+| 2026-12-07 | Group items keep a small copy of the event | History survives after old events are pruned; a few hundred bytes each |
+| 2026-12-07 | "I'm in" and "I went" are per person | Accurate for each person's Wrapped |
+| 2026-12-07 | Email invites open the visitor's mail app | Free; no email service or server key needed |

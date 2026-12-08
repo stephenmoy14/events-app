@@ -16,8 +16,7 @@ export function NavTabs({ remembered }: { remembered?: string }) {
       { href: `${base}/classics`, label: "Classics", match: (p: string) => /^\/[a-z]+\/classics/.test(p) || p.startsWith("/c/") },
       { href: `${base}/night`, label: "Plan", match: (p: string) => /^\/[a-z]+\/(night|plan)/.test(p), track: "night_open_tab" },
     ] : []),
-    { href: "/saved", label: "Saved", match: (p: string) => p.startsWith("/saved") },
-    { href: "/lists", label: "Lists", match: (p: string) => p.startsWith("/lists") || p.startsWith("/l/") },
+    { href: "/groups", label: "Groups", match: (p: string) => p.startsWith("/groups") || p.startsWith("/saved") || p.startsWith("/l/") },
   ];
   return (
     <nav className="tabs" aria-label="Sections">

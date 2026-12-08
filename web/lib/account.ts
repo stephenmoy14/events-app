@@ -1,5 +1,6 @@
 import type { User } from "@supabase/supabase-js";
 import type { EventRow } from "./events";
+import { savedEventIds } from "./groups";
 import { currentUser } from "./supabase";
 
 export type Account = {
@@ -15,13 +16,15 @@ const EVENT_COLUMNS =
 export async function getAccount(): Promise<Account> {
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return { user: null, savedIds: new Set(), defaultFilters: null };
-  const [saved, prefs] = await Promise.all([
-    supabase.from("saved_events").select("event_id"),
+  const [mine, prefs] = await Promise.all([
+    savedEventIds(supabase),
     supabase.from("user_preferences").select("filters").maybeSingle(),
   ]);
+  // Before migration 0021, saves are still in saved_events.
+  const ids = mine ?? new Set(((await supabase.from("saved_events").select("event_id")).data ?? []).map((r) => r.event_id as string));
   return {
     user,
-    savedIds: new Set((saved.data ?? []).map((r) => r.event_id as string)),
+    savedIds: ids,
     defaultFilters: prefs.data?.filters || null,
   };
 }
