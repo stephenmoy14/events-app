@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { type MouseEvent as ClickEvent, useEffect, useRef, useState } from "react";
 import { CITIES, CITY_COOKIE, type CitySlug, isCitySlug } from "@/lib/cities";
 
 // The last city seen in the address during this visit. Only set in the browser: on the server
@@ -21,6 +21,42 @@ function cookieCity(): CitySlug | null {
  * root layout and doesn't reload between pages, so after switching to New York those pages still
  * showed Chicago. Now they follow the city you were last on.
  */
+/** Switch the remembered city without leaving the page (Saved, Lists). */
+function rememberCity(slug: CitySlug) {
+  try { document.cookie = `${CITY_COOKIE}=${slug}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`; } catch {}
+  lastSeen = slug;
+  window.dispatchEvent(new CustomEvent("citychange", { detail: slug }));
+}
+
+// Settings that mean the same thing in every city; the rest (neighborhoods, search, pins) don't carry over.
+const KEEP_EVENTS = ["when", "from", "to", "day", "cat", "price", "time", "wkend"];
+const KEEP_PLAN = ["date", "t", "r"];
+function keep(search: string, names: string[] | null): string {
+  const from = new URLSearchParams(search);
+  const to = new URLSearchParams();
+  from.forEach((v, k) => { if (!names || names.includes(k)) to.append(k, v); });
+  const q = to.toString();
+  return q ? `?${q}` : "";
+}
+
+/**
+ * Where switching to `slug` goes from here: the same section in the other city (Classics stays
+ * Classics, Plan stays Plan), or null to stay on this page (Saved, Lists).
+ */
+export function switchTarget(slug: CitySlug, path: string, search: string): string | null {
+  const [, first = "", ...rest] = path.split("/");
+  const section = rest.join("/");
+  if (isCitySlug(first)) {
+    if (section === "") return `/${slug}${keep(search, KEEP_EVENTS)}`;
+    if (section === "classics") return `/${slug}/classics${keep(search, null)}`;
+    if (section === "night" || section === "plan") return `/${slug}/night${keep(search, KEEP_PLAN)}`;
+    return `/${slug}/${section}`;
+  }
+  if (first === "e" || first === "") return `/${slug}`;
+  if (first === "c") return `/${slug}/classics`;
+  return null;
+}
+
 export function useCurrentCity(remembered?: string): CitySlug | null {
   const first = (usePathname() ?? "/").split("/")[1];
   const inPath = isCitySlug(first) ? first : null;
@@ -31,6 +67,11 @@ export function useCurrentCity(remembered?: string): CitySlug | null {
     const t = setTimeout(() => { const c = cookieCity(); if (c) setFromCookie(c); }, 0);
     return () => clearTimeout(t);
   }, [first]);
+  useEffect(() => {
+    const on = (e: Event) => setFromCookie((e as CustomEvent<CitySlug>).detail);
+    window.addEventListener("citychange", on);
+    return () => window.removeEventListener("citychange", on);
+  }, []);
   return inPath ?? lastSeen ?? fromCookie;
 }
 
@@ -39,6 +80,15 @@ export function CitySwitcher({ remembered }: { remembered?: string }) {
   const city = useCurrentCity(remembered);
   const ref = useRef<HTMLDetailsElement>(null);
   const path = usePathname() ?? "/";
+  const router = useRouter();
+  const go = (e: ClickEvent, slug: CitySlug) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    if (ref.current) ref.current.open = false;
+    const to = switchTarget(slug, path, window.location.search);
+    if (to) router.push(to);
+    else rememberCity(slug);
+  };
   useEffect(() => {
     const close = (e: MouseEvent) => {
       if (ref.current?.open && !ref.current.contains(e.target as Node)) ref.current.open = false;
@@ -57,7 +107,8 @@ export function CitySwitcher({ remembered }: { remembered?: string }) {
       </summary>
       <div className="city-menu" role="menu">
         {others.map((c) => (
-          <Link key={c.slug} href={`/${c.slug}`} role="menuitem" className={c.slug === city ? "on" : undefined}>
+          <Link key={c.slug} href={switchTarget(c.slug, path, "") ?? `/${c.slug}`} role="menuitem" className={c.slug === city ? "on" : undefined}
+            onClick={(e) => go(e, c.slug)}>
             {c.name}{c.live ? "" : " (preview)"}
           </Link>
         ))}

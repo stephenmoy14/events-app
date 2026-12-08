@@ -124,6 +124,18 @@ const shots = [
     await p.waitForTimeout(300);
     console.log("city on Saved after New York:", await p.textContent(".city-switch summary"));
   }],
+  ["mobile-switch-keeps-section", phone, "/ny/classics", false, async (p) => {
+    await p.click(".city-switch > summary");
+    await p.click('.city-menu a:has-text("Chicago")');
+    await p.waitForURL("**/chicago/classics**");
+    console.log("switch from NY Classics went to:", new URL(p.url()).pathname);
+    await p.goto(p.url().replace(/\/chicago\/classics.*/, "/saved"));
+    await p.click(".city-switch > summary");
+    await p.click('.city-menu a:has-text("New York")');
+    await p.waitForTimeout(300);
+    console.log("switch on Saved stays:", new URL(p.url()).pathname, await p.textContent(".city-switch summary"));
+  }],
+  ["dark-mobile-menu", phone, "/chicago?when=week&day=__TOMORROW__", false, async (p) => { await p.click(".event .ev-menu > summary"); await p.waitForTimeout(150); }],
   ["mobile-event-night-cta", phone, "/e/__GREENMILL__", false, async (p) => p.evaluate(() => document.querySelector(".night-cta")?.scrollIntoView({ block: "center" }))],
 ];
 
