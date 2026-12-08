@@ -10,6 +10,8 @@ import {
   WALK_MI, WALK_WIDE_MI,
 } from "@/lib/night";
 import { loadNight, type Row, type Slot, suggestions } from "@/lib/night-load";
+import { type Classic, CLASSIC_TYPES, type ClassicType } from "@/lib/classics";
+import { goodOn } from "@/lib/night";
 import { AutoSubmit } from "../../auto-submit";
 import { NearMe, RadiusSlider } from "../../night-bits";
 import { NightMap, type Pin } from "../../night-map";
@@ -81,6 +83,13 @@ export default async function NightPage({ params, searchParams }: Props) {
   }
   n.stops.forEach((st, i) => pins.push({ id: pinOf(st), kind: st.kind, lat: st.lat, lon: st.lon, name: st.name, detail: st.detail, n: i + 1 }));
 
+  // "Start from a place you like": open that day, suited to the time (no bars in the morning),
+  // grouped by kind and sorted by name so the list is easy to scan.
+  const startGroups: [ClassicType, Classic[]][] = (Object.keys(CLASSIC_TYPES) as ClassicType[])
+    .map((type): [ClassicType, Classic[]] => [type, n.classics
+      .filter((c) => c.type === type && goodOn(c, n.date) && !(type === "drink" && n.part !== "e"))
+      .sort((a, b) => a.name.localeCompare(b.name))])
+    .filter(([, list]) => list.length > 0);
   const dates = Array.from({ length: 7 }, (_, i) => addDays(n.today, i));
 
   return (
@@ -137,7 +146,11 @@ export default async function NightPage({ params, searchParams }: Props) {
               <label htmlFor="start">Or start from a place you like</label>
               <select id="start" name="start" defaultValue="">
                 <option value="" disabled>Choose a {city.name} classic…</option>
-                {n.classics.map((c) => <option key={c.slug} value={`c:${c.slug}`}>{c.name} · {c.area}</option>)}
+                {startGroups.map(([type, list]) => (
+                  <optgroup key={type} label={CLASSIC_TYPES[type]}>
+                    {list.map((c) => <option key={c.slug} value={`c:${c.slug}`}>{c.name}</option>)}
+                  </optgroup>
+                ))}
               </select>
               <noscript><button type="submit" className="button">Start here</button></noscript>
             </form>

@@ -17,6 +17,9 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "Chicago, for last-minute planners",
   description: "Concerts, shows, library programs, markets and more happening in Chicago and New York over the next two months, refreshed every morning.",
+  // Add to Home Screen: opens full screen like an app, with its own icon and name.
+  appleWebApp: { capable: true, title: "Last Minute", statusBarStyle: "default" },
+  icons: { apple: "/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {
