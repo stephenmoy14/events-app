@@ -1760,7 +1760,7 @@ a.city-card:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px
 .radius-ticks .on { color: var(--ink); font-weight: 800; }
 
 /* ⋯ menu icons */
-.ev-menu-list a, .ev-menu-list button { display: flex; align-items: center; gap: 10px; }
+.ev-menu-list > [role="menuitem"] { display: flex; align-items: center; gap: 10px; }
 .mi-icon { flex: none; color: var(--muted); }
 .ev-menu-list a:hover .mi-icon, .ev-menu-list button:hover .mi-icon { color: var(--ink); }
 
