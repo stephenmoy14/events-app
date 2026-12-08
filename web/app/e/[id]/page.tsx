@@ -16,6 +16,7 @@ import { SaveNudge } from "../../account-extras";
 import { priceText } from "../../event-item";
 import { SaveStar } from "../../save-star";
 import { ShareButton } from "./share-button";
+import { Icon, ICON } from "../../icons";
 
 export const dynamic = "force-dynamic";
 
@@ -92,12 +93,12 @@ export default async function EventPage({ params }: Props) {
         </dl>
 
         <div className="ep-actions">
-          <a className="primary" href={e.url} target="_blank" rel="noopener noreferrer">Details and tickets on {source}</a>
+          <a className="primary" href={e.url} target="_blank" rel="noopener noreferrer"><Icon d={ICON.ticket} size={20} />Details and tickets on {source}</a>
           <div className="ep-row">
             <SaveStar id={e.id} title={e.title} signedIn={!!account.user} initialSaved={account.savedIds.has(e.id)} />
             <ShareButton id={e.id} title={e.title} />
-            <a href={googleCalendarUrl(e, `${SITE_URL}/e/${e.id}`)} target="_blank" rel="noopener noreferrer">Google Calendar</a>
-            <a href={`/api/ics/${e.id}`}>Apple / Outlook</a>
+            <a href={googleCalendarUrl(e, `${SITE_URL}/e/${e.id}`)} target="_blank" rel="noopener noreferrer"><Icon d={ICON.google} />Google Calendar</a>
+            <a href={`/api/ics/${e.id}`}><Icon d={ICON.calendar} />Apple / Outlook</a>
           </div>
         </div>
 

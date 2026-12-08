@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CATEGORIES } from "@/lib/categories";
 import { PRICE_OPTIONS, TIME_OPTIONS, WHEN_OPTIONS } from "@/lib/dates";
 import { type Filters, hrefWith, type NeighborhoodCount, PAGE_SIZE } from "@/lib/events";
-import { areaExample, groupAreas } from "@/lib/neighborhoods";
+import { groupAreas } from "@/lib/neighborhoods";
 import { AreaPicker } from "./area-picker";
 import { AutoSubmit } from "./auto-submit";
 import { SearchBox } from "./search-box";
@@ -129,7 +129,7 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
           {neighborhoods.length > 0 && (
             <fieldset className="section hood-field">
               <legend>Where</legend>
-              <AreaPicker groups={groupAreas(neighborhoods.map((n) => n.name), filters.city)} counts={Object.fromEntries(neighborhoods.map((n) => [n.name, n.events]))} selected={filters.neighborhoods} regions={filters.regions} example={areaExample(filters.city)} />
+              <AreaPicker groups={groupAreas(neighborhoods.map((n) => n.name), filters.city)} counts={Object.fromEntries(neighborhoods.map((n) => [n.name, n.events]))} selected={filters.neighborhoods} regions={filters.regions} />
             </fieldset>
           )}
           </Stable>

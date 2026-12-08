@@ -1854,3 +1854,11 @@ html[data-nav=""] main, html[data-nav=""] .masthead, html[data-nav=""] .sidebar 
 .wr-list summary { cursor: pointer; font-weight: 700; }
 /* Instant filtering (lib/filter-preview.ts) */
 li.event[data-prehide] { display: none; }
+
+/* Icons next to action text */
+.ep-row a, .ep-row .link-button, .ep-actions .primary, .list-actions a, .leg a, .night-plan .field-note a, .plan-stops + .field-note a {
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.ep-actions .primary { justify-content: center; }
+.ep-row .mi-icon, .list-actions .mi-icon, .leg .mi-icon, .field-note .mi-icon { color: currentColor; opacity: 0.8; }
+.button .mi-icon, .primary .mi-icon { opacity: 1; }

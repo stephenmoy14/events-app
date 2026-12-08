@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Icon, ICON } from "../../icons";
 
 export function ShareButton({ id, title }: { id: string; title: string }) {
   const [copied, setCopied] = useState(false);
@@ -20,7 +21,7 @@ export function ShareButton({ id, title }: { id: string; title: string }) {
         } catch {}
       }}
     >
-      {copied ? "Link copied" : "Share"}
+      <Icon d={copied ? ICON.check : ICON.share} />{copied ? "Link copied" : "Share"}
     </button>
   );
 }

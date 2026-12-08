@@ -3,6 +3,7 @@ import { supabaseConfig } from "./events";
 export type Place = {
   osm_id: string; name: string; kind: string; cuisine: string | null; lat: number; lon: number;
   address: string | null; website: string | null; miles: number;
+  opening_hours?: string | null; // OpenStreetMap's format; from migration 0023
 };
 
 const KIND: Record<string, string> = {
