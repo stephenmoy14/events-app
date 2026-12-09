@@ -1868,3 +1868,21 @@ li.event[data-prehide] { display: none; }
 .plan-keep h2 { font-size: 17px; margin: 0 0 8px; }
 .keep-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .keep-chips form { margin: 0; }
+
+/* Pick a city: three cards side by side (flag on top) when there's room; one per row on phones.
+   City names never wrap or spill out of their card. */
+.city-cards { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.city-card {
+  min-width: 0;
+  grid-template-columns: 1fr;
+  grid-template-areas: "flag" "name" "note";
+  justify-items: start;
+  row-gap: 6px;
+}
+.city-card-name { white-space: nowrap; font-size: 22px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.cc-flag { margin-bottom: 6px; }
+@media (max-width: 560px) {
+  .city-cards { grid-template-columns: 1fr; }
+  .city-card { grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "flag name" "flag note"; row-gap: 0; }
+  .cc-flag { margin-bottom: 0; }
+}

@@ -113,6 +113,7 @@ const shots = [
   ["desktop-ny-preview", desktop, "/ny?when=week", false],
   ["dark-mobile-ny-preview", phone, "/ny?when=week", false],
   ["desktop-pick-city", desktop, "/?pick=1", false],
+  ["tablet-pick-city", { width: 700, height: 700 }, "/?pick=1", false],
   ["mobile-city-menu", phone, "/chicago?when=week", false, async (p) => { await p.click(".city-switch > summary"); await p.waitForTimeout(150); }],
   ["legacy-redirect", phone, "/?when=week&cat=music", false],
   // These need an event on screen. Sample events are offsets from today, and late in the
