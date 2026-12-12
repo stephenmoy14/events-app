@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { classicLabel, cityOf } from "@/lib/cities";
 import { type Classic, goodNow, milesText, nameWords, nearby } from "@/lib/classics";
-import { kindText, mapsSearchUrl, type Place, placesNear } from "@/lib/places";
+import { kindText, mapsSearchUrl, restaurantsNearUrl, type Place, placesNear } from "@/lib/places";
 import { ClassicCard } from "./classic-card";
 
 type At = { lat: number; lon: number };
@@ -50,7 +50,7 @@ export async function EatNearby({ at, classics, skip, label, city = "chicago" }:
   const widened = close.length < 3;
   const pool = (widened ? all : close).slice(0, 15);
   const first = pool.slice(0, 6), more = pool.slice(6);
-  const find = mapsSearchUrl(`restaurants near ${at.lat},${at.lon}`);
+  const find = restaurantsNearUrl(at.lat, at.lon);
 
   return (
     <section className="classic-section eat-nearby" data-city={city}>
