@@ -28,3 +28,11 @@ export async function placesNear(lat: number, lon: number, withinMi = 1, limit =
 }
 
 export const mapsSearchUrl = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+
+/**
+ * Google Maps searching for restaurants around a point. "restaurants near 41.9,-87.6" as a text
+ * query isn't reliable (Maps often searches near you, or just drops a pin), so this centers the
+ * map on the point and searches there; it works in the browser and opens the Maps app on phones.
+ */
+export const restaurantsNearUrl = (lat: number, lon: number) =>
+  `https://www.google.com/maps/search/restaurants/@${lat.toFixed(5)},${lon.toFixed(5)},16z`;
