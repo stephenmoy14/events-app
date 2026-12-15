@@ -8,6 +8,7 @@ import { type DayView, type EventRow, type Filters, getDayView, getNeighborhoods
 import { RangeCalendar } from "../calendar";
 import { DayPager, DayStrip, dayLabel } from "../day-strip";
 import { LoadingDone, StayLink } from "../stay-link";
+import { ScrollAnchor } from "../scroll-anchor";
 import { type TimeSlot, TimeStrip } from "../time-strip";
 import { redirect } from "next/navigation";
 import { type Account, filtersQuery, getAccount } from "@/lib/account";
@@ -72,6 +73,9 @@ export default async function Page({ params, searchParams }: Props) {
   const classicOf = classicMatcher(classics);
 
   return (
+    <>
+    {/* First on the page on purpose: keeps the scroll position on every filter change (see the file). */}
+    <ScrollAnchor />
     <div className="shell">
       <RememberCity slug={city.slug} />
       <LoadingDone />
@@ -181,6 +185,7 @@ export default async function Page({ params, searchParams }: Props) {
         <p><a href="/privacy">Privacy</a></p>
       </footer>
     </div>
+    </>
   );
 }
 
