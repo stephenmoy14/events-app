@@ -11,26 +11,30 @@
  * for counts as its own, so an older page arriving late doesn't remount the inputs and undo the
  * newer clicks (the "some clicks don't stick" bug).
  */
-let pending: string[] = [];
+let pending: { q: string; day: boolean }[] = [];
 let last: { k: string; same: boolean } | null = null;
 
-function norm(href: string): string {
+function norm(href: string, dropDay = false): string {
   const q = href.split("#")[0].split("?")[1] ?? "";
   return [...new URLSearchParams(q)]
-    .filter(([key, v]) => v !== "" && v !== "any" && key !== "limit")
+    .filter(([key, v]) => v !== "" && v !== "any" && key !== "limit" && !(dropDay && key === "day"))
     .map(([key, v]) => `${key}=${v}`)
     .sort()
     .join("&");
 }
 
 export function markFormNav(href: string) {
-  pending = [...pending.slice(-9), norm(href)];
+  // A new "When" sends no day; the page picks the range's first day and its address carries it.
+  // That's still the page the form asked for (it used to count as "from outside" and remount the
+  // whole sheet, which reset its scroll: the sheet jumped on every When tap).
+  const day = new URLSearchParams(href.split("?")[1] ?? "").has("day");
+  pending = [...pending.slice(-9), { q: norm(href), day }];
 }
 
 /** For the page's canonical href `k`: true if it's what the form just asked for. */
 export function cameFromForm(k: string): boolean {
   if (last?.k === k) return last.same; // several parts of the form ask about the same render
-  const i = pending.indexOf(norm(k));
+  const i = pending.findIndex((p) => p.q === (p.day ? norm(k) : norm(k, true)));
   const same = i >= 0;
   // The page that came back answers that request; older ones are done too. Newer ones stay.
   if (same) pending = pending.slice(i + 1);

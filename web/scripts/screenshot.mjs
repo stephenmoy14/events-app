@@ -260,6 +260,131 @@ await jumpCheck("desktop", desktop, async (p) => {
   await page.close();
 }
 
+// Phase 14: every tap shows at once, and nothing sends the page back to the top.
+{
+  const watch = (p) => p.evaluate(() => {
+    window.__seen = { skeleton: false };
+    new MutationObserver(() => { if (document.querySelector(".sk-list")) window.__seen.skeleton = true; })
+      .observe(document.body, { childList: true, subtree: true });
+  });
+  const settle = async (p) => {
+    await p.waitForFunction(() => !document.documentElement.hasAttribute("data-loading"), null, { timeout: 8000 }).catch(() => {});
+    await p.waitForTimeout(400);
+  };
+  // Show more, from far down the page (sample data: limit=2 so there's a "Show more").
+  {
+    const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });
+    await p.goto(base + "/chicago?when=week&limit=2&day=" + dayN(1), { waitUntil: "networkidle" });
+    await watch(p);
+    const more = p.locator(".more a");
+    if (await more.count()) {
+      await more.evaluate((el) => el.scrollIntoView({ block: "center" }));
+      const pre = await p.evaluate(() => Math.round(window.scrollY));
+      await more.evaluate((el) => el.click());
+      await p.waitForTimeout(40);
+      const label = await more.textContent().catch(() => "");
+      await settle(p);
+      console.log("PHASE14 show-more:", JSON.stringify({ pre, after: await p.evaluate(() => Math.round(window.scrollY)), labelRightAway: label,
+        seen: await p.evaluate(() => window.__seen), url: new URL(p.url()).search }));
+    } else console.log("PHASE14 show-more: no Show more link");
+    await p.screenshot({ path: `${out}/p14-show-more.jpg`, type: "jpeg", quality: 70 });
+    await p.close();
+  }
+  // Custom: the calendar is there the moment Custom is tapped; the first date tap needs no load.
+  {
+    const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });
+    await p.goto(base + "/chicago?when=week", { waitUntil: "networkidle" });
+    await openSheet(p);
+    const t0 = Date.now();
+    await p.locator("input[name=when][value=custom]").evaluate((el) => el.click());
+    const shown = await p.evaluate(() => getComputedStyle(document.querySelector(".cal-wrap")).display !== "none");
+    const ms = Date.now() - t0;
+    await settle(p);
+    const before = p.url();
+    await p.locator(".month td a").nth(3).evaluate((el) => el.click());
+    await p.waitForTimeout(150);
+    const firstTap = { status: await p.textContent(".cal-status"), urlSame: p.url() === before };
+    await p.locator(".month td a").nth(6).evaluate((el) => el.click());
+    await p.waitForTimeout(60);
+    const rangeRightAway = await p.$$eval(".month td.in", (xs) => xs.length);
+    await settle(p);
+    console.log("PHASE14 custom:", JSON.stringify({ calendarShownRightAway: shown, ms, firstTap, rangeRightAway,
+      url: new URL(p.url()).search, sheetOpen: await p.evaluate(() => document.getElementById("filter-sheet").open) }));
+    await p.screenshot({ path: `${out}/p14-custom.jpg`, type: "jpeg", quality: 70 });
+    await p.close();
+  }
+  // When pills: the sheet keeps its scroll; the page behind the sheet can't scroll.
+  {
+    const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });
+    await p.goto(base + "/chicago?when=week", { waitUntil: "networkidle" });
+    await openSheet(p);
+    const locked = await p.evaluate(() => getComputedStyle(document.documentElement).overflow);
+    await p.evaluate(() => { document.querySelector(".sheet-body").scrollTop = 120; });
+    const steps = [];
+    for (const v of ["month", "weekend", "today"]) {
+      const pre = await p.evaluate(() => Math.round(document.querySelector(".sheet-body").scrollTop));
+      await p.locator(`input[name=when][value=${v}]`).evaluate((el) => el.click());
+      await settle(p);
+      steps.push(`${v}:${pre}->${await p.evaluate(() => Math.round(document.querySelector(".sheet-body").scrollTop))}`);
+    }
+    console.log("PHASE14 when-in-sheet:", JSON.stringify({ htmlOverflowWhileOpen: locked, steps }));
+    await p.close();
+  }
+  // All kinds on: tapping one turns just that one off.
+  {
+    const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });
+    await p.goto(base + "/chicago?when=week", { waitUntil: "networkidle" });
+    const startOn = await p.$$eval("input[name=cat]:checked", (xs) => xs.length);
+    await openSheet(p);
+    await p.locator("input[name=cat][value=music]").evaluate((el) => el.click());
+    await settle(p);
+    console.log("PHASE14 all-kinds:", JSON.stringify({ startOn, after: await p.$$eval("input[name=cat]:checked", (xs) => xs.length),
+      url: new URL(p.url()).search, chips: await p.$$eval(".applied .chip", (xs) => xs.map((x) => x.textContent.trim())) }));
+    await p.screenshot({ path: `${out}/p14-all-kinds.jpg`, type: "jpeg", quality: 70 });
+    await p.close();
+  }
+  // Where: the map, and tapping a region on it.
+  {
+    const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });
+    await p.goto(base + "/chicago?when=month&hood=Lower+West+Side", { waitUntil: "networkidle" });
+    await openSheet(p);
+    await p.evaluate(() => document.querySelector(".hood-field").scrollIntoView({ block: "start" }));
+    await p.locator('.region-map path[aria-label="North Side"]').click();
+    await p.waitForTimeout(80);
+    const right = await p.getAttribute('.region-map path[aria-label="North Side"]', "class");
+    await settle(p);
+    console.log("PHASE14 map:", JSON.stringify({ right, url: new URL(p.url()).search }));
+    await p.evaluate(() => document.querySelector(".hood-field").scrollIntoView({ block: "start" }));
+    await p.screenshot({ path: `${out}/p14-where-map.jpg`, type: "jpeg", quality: 70 });
+    await p.close();
+  }
+  // Time strip: jump to the evening.
+  {
+    const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });
+    await p.goto(base + "/chicago?when=week&day=" + dayN(1), { waitUntil: "networkidle" });
+    const slots = await p.$$eval(".time-strip button", (xs) => xs.map((x) => x.textContent));
+    const btn = p.locator(".time-strip button").last();
+    if (await btn.count()) await btn.click();
+    await p.waitForTimeout(700);
+    console.log("PHASE14 time-strip:", JSON.stringify({ slots, scrollY: await p.evaluate(() => Math.round(window.scrollY)),
+      lit: await p.$$eval(".time-strip [aria-current]", (xs) => xs.map((x) => x.textContent)) }));
+    await p.screenshot({ path: `${out}/p14-time-strip.jpg`, type: "jpeg", quality: 70 });
+    await p.close();
+  }
+  // Day strip: the tapped day lights up before the new day arrives.
+  {
+    const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });
+    await p.goto(base + "/chicago?when=week", { waitUntil: "networkidle" });
+    await watch(p);
+    await p.locator(".stops li a").nth(2).evaluate((el) => el.click());
+    await p.waitForTimeout(40);
+    const lit = await p.$$eval(".stops a[data-picked]", (xs) => xs.length);
+    await settle(p);
+    console.log("PHASE14 day-tap:", JSON.stringify({ litRightAway: lit, seen: await p.evaluate(() => window.__seen), current: await p.textContent(".stops a.current .num") }));
+    await p.close();
+  }
+}
+
 // The live site, with real data: what does a filter click look like there? (Read-only; a click
 // on a filter only changes the address.)
 try {

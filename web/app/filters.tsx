@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { StayLink } from "./stay-link";
 import { CATEGORIES } from "@/lib/categories";
 import { PRICE_OPTIONS, TIME_OPTIONS, WHEN_OPTIONS } from "@/lib/dates";
 import { type Filters, hrefWith, type NeighborhoodCount, PAGE_SIZE } from "@/lib/events";
@@ -11,7 +11,7 @@ import { OpenOnWide, SheetDone } from "./open-on-wide";
 
 /** How many filters beyond "When" are on (for the Filters button badge). */
 export function activeCount(f: Filters): number {
-  return f.categories.length + (f.price !== "any" ? 1 : 0) + (f.times.length ? 1 : 0) + f.neighborhoods.length + f.regions.length;
+  return (f.categories.length ? 1 : 0) + (f.price !== "any" ? 1 : 0) + (f.times.length ? 1 : 0) + f.neighborhoods.length + f.regions.length;
 }
 
 /**
@@ -68,15 +68,24 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
                 </label>
               ))}
             </div>
-            {calendar}
+            {/* Drawn all the time and shown the moment Custom is tapped (CSS), so it never waits for the server. */}
+            <div className="cal-wrap">{calendar}</div>
           </fieldset>
 
           <fieldset className="section cats">
             <legend>What</legend>
+            <p className="field-note legend-note">
+              {filters.categories.length ? (
+                <>
+                  Showing {filters.categories.length} of {CATEGORIES.length} kinds.{" "}
+                  <StayLink href={hrefWith(filters, { categories: [], day, limit: PAGE_SIZE })}>Show every kind</StayLink>
+                </>
+              ) : "Every kind is on. Tap the ones you don’t want."}
+            </p>
             <div className="pills wrap">
               {CATEGORIES.map((c) => (
                 <label key={c.key} className="pill">
-                  <input type="checkbox" name="cat" value={c.key} defaultChecked={filters.categories.includes(c.key)} />
+                  <input type="checkbox" name="cat" value={c.key} defaultChecked={!filters.categories.length || filters.categories.includes(c.key)} />
                   <span>
                     <i className="dot" style={{ background: c.color }} aria-hidden="true" />
                     {c.label}
@@ -103,13 +112,12 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
 
           <fieldset className="section">
             <legend>Time of day</legend>
-            <Link
+            <StayLink
               className="quick-pick"
-              scroll={false}
               href={hrefWith(filters, { times: ["evening", "night"], weekendAny: true, day, limit: PAGE_SIZE })}
             >
               After work: weekday evenings, weekends any time
-            </Link>
+            </StayLink>
             <div className="pills wrap">
               {TIME_OPTIONS.map((t) => (
                 <label key={t.key} className="pill">
@@ -129,7 +137,7 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
           {neighborhoods.length > 0 && (
             <fieldset className="section hood-field">
               <legend>Where</legend>
-              <AreaPicker groups={groupAreas(neighborhoods.map((n) => n.name), filters.city)} counts={Object.fromEntries(neighborhoods.map((n) => [n.name, n.events]))} selected={filters.neighborhoods} regions={filters.regions} />
+              <AreaPicker groups={groupAreas(neighborhoods.map((n) => n.name), filters.city)} counts={Object.fromEntries(neighborhoods.map((n) => [n.name, n.events]))} selected={filters.neighborhoods} regions={filters.regions} city={filters.city} />
             </fieldset>
           )}
           </Stable>

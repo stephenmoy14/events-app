@@ -1,6 +1,6 @@
 import { type CitySlug, CITIES, DEFAULT_CITY } from "./cities";
 import { addDays, chicagoDate, chicagoMidnight, hoursCovered, PRICE_OPTIONS, type PriceKey, rangeFor, TIME_OPTIONS, type TimeKey, type When, WHEN_OPTIONS, weekday } from "./dates";
-import { isCategory, type CategoryKey } from "./categories";
+import { CATEGORIES, isCategory, type CategoryKey } from "./categories";
 import { areasFor, regionAreas, regionFor, regionNames } from "./neighborhoods";
 import { SAMPLE_EVENTS, SAMPLE_NEIGHBORHOODS } from "./sample";
 
@@ -69,6 +69,8 @@ export function parseFilters(params: Params, city: CitySlug = DEFAULT_CITY): Fil
   const areas = region ? [] : areasFor(q, city);
   if (region) { regions = names.filter((r) => r === region || regions.includes(r)); q = ""; }
   else if (areas.length) { neighborhoods = [...new Set([...neighborhoods, ...areas])]; q = ""; }
+  // Every kind ticked is the same as no kind filter.
+  if (raw.categories.length && CATEGORIES.every((c) => raw.categories.includes(c.key))) raw.categories = [];
   // A neighborhood inside a chosen region adds nothing.
   const covered = new Set(regions.flatMap((r) => regionAreas(r, city)));
   neighborhoods = neighborhoods.filter((h) => !covered.has(h));
@@ -87,7 +89,7 @@ function parseRaw(params: Params, when: string, day: string, limit: number, pric
     to: isDate(first(params.to)) ? first(params.to) : null,
     pick: first(params.pick) === "1",
     day: isDate(day) ? day : null,
-    categories: all(params.cat).filter(isCategory),
+    categories: [...new Set(all(params.cat).filter(isCategory))],
     price: (PRICE_OPTIONS.some((p) => p.key === price) ? price : "any") as PriceKey,
     times: all(params.time).filter((t): t is TimeKey => TIME_OPTIONS.some((o) => o.key === t)),
     weekendAny: first(params.wkend) === "1",
