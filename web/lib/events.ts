@@ -35,6 +35,7 @@ export type Filters = {
   neighborhoods: string[];  // community areas (any of them)
   regions: string[];        // whole sides of town / boroughs (any of them), on top of neighborhoods
   q: string;
+  popular: boolean;     // "Popular only": Ticketmaster and big-name venues (migration 0025)
   limit: number;
   city: CitySlug;
 };
@@ -95,6 +96,7 @@ function parseRaw(params: Params, when: string, day: string, limit: number, pric
     weekendAny: first(params.wkend) === "1",
     neighborhoods: all(params.hood).map((h) => h.slice(0, 80)).filter(Boolean).slice(0, 30),
     // PostgREST filter syntax uses , ( ) " * \ — drop them from free text.
+    popular: first(params.pop) === "1",
     q: first(params.q).replace(/[,()"*\\%]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80),
     limit: Number.isFinite(limit) && limit > 0 ? Math.min(limit, 1500) : PAGE_SIZE,
   };
@@ -118,6 +120,7 @@ export function hrefWith(f: Filters, change: Partial<Filters> = {}, hash = ""): 
   g.regions.forEach((r) => p.append("region", r));
   g.neighborhoods.forEach((h) => p.append("hood", h));
   if (g.q) p.set("q", g.q);
+  if (g.popular) p.set("pop", "1");
   if (g.limit !== PAGE_SIZE) p.set("limit", String(g.limit));
   return `/${g.city}?${p}${hash}`;
 }
@@ -200,6 +203,7 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
   }
   qs.set("and", `(${conditions.join(",")})`);
   if (f.categories.length) qs.set("category_group", `in.(${f.categories.join(",")})`);
+  if (f.popular) qs.set("popular", "is.true");
   const places = placeList(f);
   if (places.length) qs.set("neighborhood", inList(places));
   qs.set("order", "start_at.asc,title.asc");
@@ -221,6 +225,7 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
   }
   rs.set("and", `(${rc.join(",")})`);
   if (f.categories.length) rs.set("category_group", `in.(${f.categories.join(",")})`);
+  if (f.popular) rs.set("popular", "is.true");
   if (places.length) rs.set("neighborhood", inList(places));
   rs.set("limit", "1");
 
@@ -242,6 +247,8 @@ export async function getDayView(f: Filters, now = new Date()): Promise<DayView>
         p_hours: f.times.length ? allowedHours(f.times) : null,
         p_weekend_any: f.weekendAny,
         p_city: f.city,
+        // Only sent when on, so the counts keep working before migration 0025 is run.
+        ...(f.popular ? { p_popular: true } : {}),
       }),
     }),
     fetch(`${cfg.url}/rest/v1/upcoming_events?${rs}`, { headers: { ...headers, Prefer: "count=exact" }, cache: "no-store" }),
@@ -316,6 +323,7 @@ function sampleView(f: Filters, now: Date, today: string, days: string[], day: s
     .filter((e) => !f.categories.length || f.categories.includes((e.category_group ?? "other") as CategoryKey))
     .filter((e) => f.price === "any" || !!e.is_free || (f.price !== "free" && e.price_min != null && e.price_min < Number(f.price)))
     .filter((e) => { const p = placeList(f); return !p.length || p.includes(e.neighborhood ?? ""); })
+    .filter((e) => !f.popular || /ticketmaster/.test(e.source_name))
     .filter((e) => !q || [e.title, e.venue_name, e.neighborhood].some((v) => v?.toLowerCase().includes(q)))
     .sort((a, b) => a.start_at.localeCompare(b.start_at));
 

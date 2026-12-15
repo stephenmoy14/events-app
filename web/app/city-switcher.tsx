@@ -29,7 +29,7 @@ function rememberCity(slug: CitySlug) {
 }
 
 // Settings that mean the same thing in every city; the rest (neighborhoods, search, pins) don't carry over.
-const KEEP_EVENTS = ["when", "from", "to", "day", "cat", "price", "time", "wkend"];
+const KEEP_EVENTS = ["when", "from", "to", "day", "cat", "price", "time", "wkend", "pop"];
 const KEEP_PLAN = ["date", "t", "r"];
 function keep(search: string, names: string[] | null): string {
   const from = new URLSearchParams(search);

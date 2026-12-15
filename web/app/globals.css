@@ -2017,3 +2017,4 @@ a.busy, .more a.busy { opacity: 0.75; cursor: progress; }
 .areas .side .select-all { margin: 8px 12px 4px; }
 .areas .side .area-list { padding: 0 8px 10px 12px; }
 .scroll-anchor { position: absolute; left: 0; top: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.switch-hint { display: block; font-size: 13px; color: var(--muted); }

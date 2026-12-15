@@ -11,7 +11,7 @@ import { OpenOnWide, SheetDone } from "./open-on-wide";
 
 /** How many filters beyond "When" are on (for the Filters button badge). */
 export function activeCount(f: Filters): number {
-  return (f.categories.length ? 1 : 0) + (f.price !== "any" ? 1 : 0) + (f.times.length ? 1 : 0) + f.neighborhoods.length + f.regions.length;
+  return (f.categories.length ? 1 : 0) + (f.popular ? 1 : 0) + (f.price !== "any" ? 1 : 0) + (f.times.length ? 1 : 0) + f.neighborhoods.length + f.regions.length;
 }
 
 /**
@@ -93,6 +93,10 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
                 </label>
               ))}
             </div>
+            <label className="switch">
+              <input type="checkbox" name="pop" value="1" defaultChecked={filters.popular} />
+              <span>Popular only <small className="switch-hint">Ticketmaster and big-name venues</small></span>
+            </label>
           </fieldset>
 
           <fieldset className="section">

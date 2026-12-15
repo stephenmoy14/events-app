@@ -13,6 +13,7 @@ const laptop = { width: 1000, height: 760 };
 const openSheet = async (p) => { await p.click(".sheet-toggle"); await p.waitForTimeout(150); };
 const shots = [
   ["desktop-week", desktop, "/chicago?when=week", false],
+  ["mobile-popular", phone, "/chicago?when=week&pop=1", false],
   ["desktop-filtered", desktop, "/chicago?when=week&cat=music&cat=comedy&price=20&time=evening&time=night&wkend=1", false],
   ["mobile-week", phone, "/chicago?when=week", false],
   ["mobile-scrolled", phone, "/chicago?when=week", false, async (p) => p.evaluate(() => window.scrollTo(0, 700))],

@@ -29,6 +29,7 @@ export function AppliedFilters({ f, day, range, children }: {
       chips.push({ key: `c-${c}`, label: category(c).label, drop: [["cat", c]] });
     }
   }
+  if (f.popular) chips.push({ key: "pop", label: "Popular only", drop: [["pop"]] });
   if (f.price !== "any") {
     chips.push({ key: "price", label: PRICE_OPTIONS.find((p) => p.key === f.price)!.label, drop: [["price"]] });
   }
