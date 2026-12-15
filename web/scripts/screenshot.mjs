@@ -280,10 +280,28 @@ await jumpCheck("desktop", desktop, async (p) => {
     if (await more.count()) {
       await more.evaluate((el) => el.scrollIntoView({ block: "center" }));
       const pre = await p.evaluate(() => Math.round(window.scrollY));
+      // Timeline of scroll position and page height, to see what moves the page.
+      await p.evaluate(() => {
+        window.__tl = [];
+        let last = "";
+        const tick = () => {
+          const v = `${Math.round(window.scrollY)}/${document.documentElement.scrollHeight}`;
+          if (v !== last) { window.__tl.push(`${Math.round(performance.now())}:${v}`); last = v; }
+          if (window.__tl.length < 60) requestAnimationFrame(tick);
+        };
+        tick();
+        const orig = window.scrollTo.bind(window);
+        window.scrollTo = (...a) => { window.__tl.push("scrollTo " + JSON.stringify(a) + " " + new Error().stack.split("\n").slice(2, 5).join(" | ")); return orig(...a); };
+        const origInto = Element.prototype.scrollIntoView;
+        Element.prototype.scrollIntoView = function (...a) { window.__tl.push("scrollIntoView " + (this.id || this.className) + " " + new Error().stack.split("\n").slice(2, 4).join(" | ")); return origInto.apply(this, a); };
+        const origFocus = HTMLElement.prototype.focus;
+        HTMLElement.prototype.focus = function (...a) { window.__tl.push("focus " + this.tagName + "." + this.className + " " + JSON.stringify(a)); return origFocus.apply(this, a); };
+      });
       await more.evaluate((el) => el.click());
       await p.waitForTimeout(40);
       const label = await more.textContent().catch(() => "");
       await settle(p);
+      console.log("PHASE14 show-more timeline:", JSON.stringify(await p.evaluate(() => window.__tl)));
       console.log("PHASE14 show-more:", JSON.stringify({ pre, after: await p.evaluate(() => Math.round(window.scrollY)), labelRightAway: label,
         seen: await p.evaluate(() => window.__seen), url: new URL(p.url()).search }));
     } else console.log("PHASE14 show-more: no Show more link");
