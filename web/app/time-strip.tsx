@@ -16,7 +16,9 @@ const label = (h: number | null) => (h === null ? "All day" : `${h % 12 || 12}${
 export function TimeStrip({ slots, moreHref, moreCount }: { slots: TimeSlot[]; moreHref?: string; moreCount?: number }) {
   const [current, setCurrent] = useState<number | null | undefined>(undefined);
   const strip = useRef<HTMLOListElement>(null);
-  const jumped = useRef<number | null | undefined>(undefined);
+  // The hour just tapped: it stays lit while the page glides there, and at the very bottom of
+  // the page (where the last hours can't reach the top of the screen).
+  const jumped = useRef<{ hour: number | null; until: number } | null>(null);
 
   const firstAt = (hour: number | null): HTMLElement | null => {
     const items = [...document.querySelectorAll<HTMLElement>(".line .stop > ul.events > li.event")];
@@ -37,10 +39,9 @@ export function TimeStrip({ slots, moreHref, moreCount }: { slots: TimeSlot[]; m
         if (li.getBoundingClientRect().top <= line) at = li;
         else break;
       }
-      // At the very bottom the last hours can't reach the top of the screen: keep the one you tapped.
       const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      if (atBottom && jumped.current !== undefined) return setCurrent(jumped.current);
-      jumped.current = undefined;
+      if (jumped.current && (atBottom || Date.now() < jumped.current.until)) return setCurrent(jumped.current.hour);
+      jumped.current = null;
       if (!at) return setCurrent(undefined);
       const h = at.dataset.hour != null ? Number(at.dataset.hour) : null;
       // The slot that holds this hour (the last one at or before it).
@@ -70,7 +71,7 @@ export function TimeStrip({ slots, moreHref, moreCount }: { slots: TimeSlot[]; m
     const li = firstAt(hour);
     if (!li) return;
     setCurrent(hour);
-    jumped.current = hour;
+    jumped.current = { hour, until: Date.now() + 1200 };
     window.scrollTo({ top: window.scrollY + li.getBoundingClientRect().top - topOffset(), behavior: "smooth" });
     li.querySelector<HTMLElement>("a.title")?.focus({ preventScroll: true });
   };
