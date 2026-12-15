@@ -83,7 +83,7 @@ const shots = [
     }));
   }],
   ["desktop-when-link", desktop, "/chicago?when=week", false, async (p) => {
-    const link = p.locator('#filters a[href*="when="]').first();
+    const link = p.locator('#filters a[href*="when="]:visible').first();
     if (await link.count()) {
       await link.click();
       await p.waitForTimeout(120);
