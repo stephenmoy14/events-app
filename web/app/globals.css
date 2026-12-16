@@ -2056,3 +2056,6 @@ a.busy, .more a.busy { opacity: 0.75; cursor: progress; }
   .sheet-foot .sheet-done { width: 100%; padding: 14px; font-size: 16px; }
   .sheet[open] .sheet-body { padding-bottom: 0; }
 }
+.switch-hint { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+.classics-switch { align-items: flex-start; }
+.classics-switch input { margin-top: 2px; }
