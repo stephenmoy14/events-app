@@ -20,14 +20,21 @@ export function OpenOnWide({ detailsId }: { detailsId: string }) {
     const root = document.documentElement;
     const fit = () => {
       if (!vv) return;
-      const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+      // Only while typing: otherwise toolbars and zoom can look like a keyboard and lift the
+      // sheet off the bottom, where its buttons stop lining up with taps.
+      const typing = document.activeElement instanceof HTMLInputElement && /^(search|text)$/.test(document.activeElement.type);
+      const kb = typing ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
       root.style.setProperty("--kb", `${Math.round(kb)}px`);
       root.style.setProperty("--vvh", `${Math.round(vv.height)}px`);
     };
     fit();
     vv?.addEventListener("resize", fit);
     vv?.addEventListener("scroll", fit);
+    document.addEventListener("focusin", fit);
+    document.addEventListener("focusout", fit);
     return () => {
+      document.removeEventListener("focusin", fit);
+      document.removeEventListener("focusout", fit);
       wide.removeEventListener("change", sync);
       vv?.removeEventListener("resize", fit);
       vv?.removeEventListener("scroll", fit);
@@ -37,11 +44,11 @@ export function OpenOnWide({ detailsId }: { detailsId: string }) {
 }
 
 /** Closes the filter sheet (phones). */
-export function SheetDone({ detailsId, label }: { detailsId: string; label: string }) {
+export function SheetDone({ detailsId, label, className = "sheet-done" }: { detailsId: string; label: string; className?: string }) {
   return (
     <button
       type="button"
-      className="sheet-done"
+      className={className}
       onClick={() => {
         const el = document.getElementById(detailsId) as HTMLDetailsElement | null;
         if (el) el.open = false;

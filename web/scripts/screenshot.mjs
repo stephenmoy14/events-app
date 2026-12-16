@@ -348,17 +348,42 @@ await jumpCheck("desktop", desktop, async (p) => {
     console.log("PHASE14 when-in-sheet:", JSON.stringify({ htmlOverflowWhileOpen: locked, steps }));
     await p.close();
   }
-  // All kinds on: tapping one turns just that one off.
+  // What: "All kinds" then the list. Clear all, pick music; then rapid ticks and the Show button.
   {
     const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });
     await p.goto(base + "/chicago?when=week", { waitUntil: "networkidle" });
     const startOn = await p.$$eval("input[name=cat]:checked", (xs) => xs.length);
     await openSheet(p);
+    await p.locator("input[data-all-for=cat]").evaluate((el) => el.click());
+    const afterAllOff = await p.$$eval("input[name=cat]:checked", (xs) => xs.length);
     await p.locator("input[name=cat][value=music]").evaluate((el) => el.click());
+    const allBox = await p.locator("input[data-all-for=cat]").evaluate((el) => ({ checked: el.checked, mixed: el.indeterminate }));
     await settle(p);
-    console.log("PHASE14 all-kinds:", JSON.stringify({ startOn, after: await p.$$eval("input[name=cat]:checked", (xs) => xs.length),
+    console.log("PHASE14b what:", JSON.stringify({ startOn, afterAllOff, allBox, after: await p.$$eval("input[name=cat]:checked", (xs) => xs.map((x) => x.value)),
       url: new URL(p.url()).search, chips: await p.$$eval(".applied .chip", (xs) => xs.map((x) => x.textContent.trim())) }));
-    await p.screenshot({ path: `${out}/p14-all-kinds.jpg`, type: "jpeg", quality: 70 });
+    await p.evaluate(() => document.querySelector(".cats").scrollIntoView({ block: "start" }));
+    await p.screenshot({ path: `${out}/p14-what-list.jpg`, type: "jpeg", quality: 70 });
+    // Rapid ticks, then Show events right away.
+    for (const v of ["comedy", "theater", "arts"]) await p.locator(`input[name=cat][value=${v}]`).evaluate((el) => el.click());
+    await p.waitForTimeout(100);
+    await p.locator(".sheet-foot .sheet-done").click();
+    const closed = await p.evaluate(() => !document.getElementById("filter-sheet").open);
+    await settle(p);
+    console.log("PHASE14b show-button:", JSON.stringify({ closed, cats: await p.$$eval("input[name=cat]:checked", (xs) => xs.map((x) => x.value)), url: new URL(p.url()).search }));
+    await p.close();
+  }
+  // Classics only.
+  {
+    const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });
+    await p.goto(base + "/chicago?when=month", { waitUntil: "networkidle" });
+    await openSheet(p);
+    await p.locator("input[name=cl]").evaluate((el) => el.click());
+    await settle(p);
+    console.log("PHASE14b classics:", JSON.stringify({ url: new URL(p.url()).search,
+      events: await p.$$eval(".line li.event", (xs) => xs.length), badges: await p.$$eval(".line li.event .classic-badge", (xs) => xs.length),
+      days: await p.$$eval(".stops a .n", (xs) => xs.map((x) => x.textContent).join(",")) }));
+    await p.evaluate(() => document.querySelector(".when").scrollIntoView({ block: "start" }));
+    await p.screenshot({ path: `${out}/p14-radios.jpg`, type: "jpeg", quality: 70 });
     await p.close();
   }
   // Where: the map, and tapping a region on it.

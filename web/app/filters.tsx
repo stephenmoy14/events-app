@@ -1,4 +1,6 @@
 import { StayLink } from "./stay-link";
+import { AllBox } from "./all-box";
+import { classicLabel } from "@/lib/cities";
 import { CATEGORIES } from "@/lib/categories";
 import { PRICE_OPTIONS, TIME_OPTIONS, WHEN_OPTIONS } from "@/lib/dates";
 import { type Filters, hrefWith, type NeighborhoodCount, PAGE_SIZE } from "@/lib/events";
@@ -11,7 +13,7 @@ import { OpenOnWide, SheetDone } from "./open-on-wide";
 
 /** How many filters beyond "When" are on (for the Filters button badge). */
 export function activeCount(f: Filters): number {
-  return (f.categories.length ? 1 : 0) + (f.price !== "any" ? 1 : 0) + (f.times.length ? 1 : 0) + f.neighborhoods.length + f.regions.length;
+  return (f.categories.length ? 1 : 0) + (f.classics ? 1 : 0) + (f.price !== "any" ? 1 : 0) + (f.times.length ? 1 : 0) + f.neighborhoods.length + f.regions.length;
 }
 
 /**
@@ -52,17 +54,19 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
         </summary>
         <div className="sheet-backdrop" aria-hidden="true" />
         <div className="sheet-body" role="group" aria-label="Filters">
-          <Stable k={k}>
+          {/* The header and the Show button sit outside <Stable>, so a redraw of the choices can
+              never swallow a tap on them. */}
           <div className="sheet-head">
             <h2>Filters</h2>
-            <SheetDone detailsId="filter-sheet" label={`Show ${total.toLocaleString("en-US")} ${total === 1 ? "event" : "events"}`} />
+            <SheetDone detailsId="filter-sheet" label="Close" className="sheet-close" />
           </div>
+          <Stable k={k}>
 
           <fieldset className="section when">
             <legend>When</legend>
-            <div className="pills wrap">
+            <div className="radio-list">
               {WHEN_OPTIONS.map((w) => (
-                <label key={w.key} className="pill">
+                <label key={w.key} className="radio-row">
                   <input type="radio" name="when" value={w.key} defaultChecked={filters.when === w.key} />
                   <span>{w.label}</span>
                 </label>
@@ -74,17 +78,17 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
 
           <fieldset className="section cats">
             <legend>What</legend>
-            <p className="field-note legend-note">
-              {filters.categories.length ? (
-                <>
-                  Showing {filters.categories.length} of {CATEGORIES.length} kinds.{" "}
-                  <StayLink href={hrefWith(filters, { categories: [], day, limit: PAGE_SIZE })}>Show every kind</StayLink>
-                </>
-              ) : "Every kind is on. Tap the ones you don’t want."}
-            </p>
-            <div className="pills wrap">
+            <label className="switch classics-switch">
+              <input type="checkbox" name="cl" value="1" defaultChecked={filters.classics} />
+              <span>
+                {classicLabel(filters.city).replace(/^./, (c) => c.toUpperCase())}s only
+                <small className="switch-hint">Events at the places on the Classics list (the ★ ones)</small>
+              </span>
+            </label>
+            <div className="checklist">
+              <AllBox forName="cat" label="All kinds" all={!filters.categories.length} />
               {CATEGORIES.map((c) => (
-                <label key={c.key} className="pill">
+                <label key={c.key} className="check-row">
                   <input type="checkbox" name="cat" value={c.key} defaultChecked={!filters.categories.length || filters.categories.includes(c.key)} />
                   <span>
                     <i className="dot" style={{ background: c.color }} aria-hidden="true" />
@@ -97,9 +101,9 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
 
           <fieldset className="section">
             <legend>Price</legend>
-            <div className="pills wrap">
+            <div className="radio-list">
               {PRICE_OPTIONS.map((p) => (
-                <label key={p.key} className="pill">
+                <label key={p.key} className="radio-row">
                   <input type="radio" name="price" value={p.key} defaultChecked={filters.price === p.key} />
                   <span>{p.label}</span>
                 </label>
@@ -118,10 +122,11 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
             >
               After work: weekday evenings, weekends any time
             </StayLink>
-            <div className="pills wrap">
+            <div className="checklist">
+              <AllBox forName="time" label="Any time" all={!filters.times.length} />
               {TIME_OPTIONS.map((t) => (
-                <label key={t.key} className="pill">
-                  <input type="checkbox" name="time" value={t.key} defaultChecked={filters.times.includes(t.key)} />
+                <label key={t.key} className="check-row">
+                  <input type="checkbox" name="time" value={t.key} defaultChecked={!filters.times.length || filters.times.includes(t.key)} />
                   <span>
                     {t.label} <small>{t.hint}</small>
                   </span>
@@ -141,6 +146,9 @@ export function FilterForm({ filters, day, neighborhoods, calendar, total }: {
             </fieldset>
           )}
           </Stable>
+          <div className="sheet-foot">
+            <SheetDone detailsId="filter-sheet" label={`Show ${total.toLocaleString("en-US")} ${total === 1 ? "event" : "events"}`} />
+          </div>
         </div>
         <OpenOnWide detailsId="filter-sheet" />
       </details>

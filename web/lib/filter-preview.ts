@@ -14,11 +14,13 @@ export function previewFilters(form: HTMLFormElement) {
   const price = String(data.get("price") ?? "any");
   const times = data.getAll("time").map(String);
   const weekendAny = data.get("wkend") === "1";
+  const classicsOnly = data.get("cl") === "1";
   const hours = new Set<number>(TIME_OPTIONS.filter((o) => times.includes(o.key)).flatMap((o) => [...o.hours]));
 
   document.querySelectorAll<HTMLElement>(".line-area li.event[data-cat]").forEach((li) => {
     const d = li.dataset;
     let ok = !cats.length || cats.includes(d.cat ?? "other");
+    if (ok && classicsOnly) ok = !!li.querySelector(".classic-badge");
     if (ok && price !== "any") {
       ok = d.free === "1" || (price !== "free" && d.pmin != null && Number(d.pmin) < Number(price));
     }

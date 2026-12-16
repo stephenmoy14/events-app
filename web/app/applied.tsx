@@ -1,3 +1,4 @@
+import { classicLabel } from "@/lib/cities";
 import { CATEGORIES, category } from "@/lib/categories";
 import { dayDate, dayFormat, PRICE_OPTIONS, TIME_OPTIONS, WHEN_OPTIONS } from "@/lib/dates";
 import { type Filters, hrefWith, PAGE_SIZE } from "@/lib/events";
@@ -29,6 +30,7 @@ export function AppliedFilters({ f, day, range, children }: {
       chips.push({ key: `c-${c}`, label: category(c).label, drop: [["cat", c]] });
     }
   }
+  if (f.classics) chips.push({ key: "cl", label: `${classicLabel(f.city)}s only`, drop: [["cl"]] });
   if (f.price !== "any") {
     chips.push({ key: "price", label: PRICE_OPTIONS.find((p) => p.key === f.price)!.label, drop: [["price"]] });
   }

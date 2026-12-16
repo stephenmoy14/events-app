@@ -53,5 +53,17 @@ export function LoadingDone() {
   useEffect(() => {
     document.documentElement.removeAttribute("data-loading");
   }, [search]);
+  // Safety net: a load that never lands (same address, a failed request) can't leave the
+  // page in its "loading" look for good.
+  useEffect(() => {
+    const root = document.documentElement;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const watch = new MutationObserver(() => {
+      clearTimeout(timer);
+      if (root.hasAttribute("data-loading")) timer = setTimeout(() => root.removeAttribute("data-loading"), 8000);
+    });
+    watch.observe(root, { attributes: true, attributeFilter: ["data-loading"] });
+    return () => { watch.disconnect(); clearTimeout(timer); };
+  }, []);
   return null;
 }

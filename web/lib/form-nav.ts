@@ -23,6 +23,12 @@ function norm(href: string, dropDay = false): string {
     .join("&");
 }
 
+let lastEdit = 0;
+/** A filter was just changed by hand. */
+export function noteEdit() {
+  lastEdit = Date.now();
+}
+
 export function markFormNav(href: string) {
   // A new "When" sends no day; the page picks the range's first day and its address carries it.
   // That's still the page the form asked for (it used to count as "from outside" and remount the
@@ -35,7 +41,10 @@ export function markFormNav(href: string) {
 export function cameFromForm(k: string): boolean {
   if (last?.k === k) return last.same; // several parts of the form ask about the same render
   const i = pending.findIndex((p) => p.q === (p.day ? norm(k) : norm(k, true)));
-  const same = i >= 0;
+  // Never redraw the form under someone's finger: if they changed something in the last couple
+  // of seconds, their newest choice is still on its way, and redrawing now would undo the boxes
+  // they just ticked (filters that "got stuck").
+  const same = i >= 0 || Date.now() - lastEdit < 2000;
   // The page that came back answers that request; older ones are done too. Newer ones stay.
   if (same) pending = pending.slice(i + 1);
   else pending = [];
