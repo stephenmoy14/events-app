@@ -7,7 +7,9 @@ import { Flag } from "../flag";
 import { type DayView, type EventRow, type Filters, getDayView, getNeighborhoods, type NeighborhoodCount, hrefWith, LoadError, PAGE_SIZE, parseFilters } from "@/lib/events";
 import { RangeCalendar } from "../calendar";
 import { DayPager, DayStrip, dayLabel } from "../day-strip";
-import Link from "next/link";
+import { LoadingDone, StayLink } from "../stay-link";
+import { ScrollAnchor } from "../scroll-anchor";
+import { type TimeSlot, TimeStrip } from "../time-strip";
 import { redirect } from "next/navigation";
 import { type Account, filtersQuery, getAccount } from "@/lib/account";
 import { Spotlight } from "../spotlight";
@@ -71,8 +73,12 @@ export default async function Page({ params, searchParams }: Props) {
   const classicOf = classicMatcher(classics);
 
   return (
+    <>
+    {/* First on the page on purpose: keeps the scroll position on every filter change (see the file). */}
+    <ScrollAnchor />
     <div className="shell">
       <RememberCity slug={city.slug} />
+      <LoadingDone />
       <header className="masthead">
         <h1>
           <span className="city">{city.name}</span>
@@ -95,11 +101,7 @@ export default async function Page({ params, searchParams }: Props) {
           total={rangeTotal}
           day={day}
           neighborhoods={neighborhoods}
-          calendar={
-            filters.when === "custom" ? (
-              <RangeCalendar f={filters} today={today} range={[days[0], addDays(days[days.length - 1], 1)]} counts={counts} />
-            ) : null
-          }
+          calendar={<RangeCalendar f={filters} today={today} range={[days[0], addDays(days[days.length - 1], 1)]} counts={counts} />}
         />
         <Spotlight c={spotlight(classics, view.today)} />
       </aside>
@@ -113,7 +115,17 @@ export default async function Page({ params, searchParams }: Props) {
           <SearchResults filters={filters} events={events} total={total} days={days} today={today} save={save} classicOf={classicOf} tz={city.tz} />
         ) : (
         <>
-        <DayStrip f={filters} days={days} day={day} today={today} counts={counts} />
+        <div className="strips">
+          <DayStrip f={filters} days={days} day={day} today={today} counts={counts} />
+          {onDay.length > 0 ? (
+            <TimeStrip
+              key={day}
+              slots={timeSlots(onDay, city.tz)}
+              moreHref={events.length < total ? hrefWith(filters, { day, limit: Math.min(total, 1500) }) : undefined}
+              moreCount={total - events.length}
+            />
+          ) : null}
+        </div>
 
         <div className="line">
           <section className={day === today ? "stop today" : "stop"} aria-labelledby="day-heading">
@@ -128,9 +140,9 @@ export default async function Page({ params, searchParams }: Props) {
               <div className="empty">
                 <h3>Nothing on {name.toLowerCase() === "today" ? "today" : name} with these filters</h3>
                 <p>Pick another day above, or loosen the filters.</p>
-                <Link scroll={false} href={hrefWith(filters, { day, categories: [], price: "any", times: [], weekendAny: false, neighborhoods: [], regions: [], q: "", limit: PAGE_SIZE })}>
+                <StayLink href={hrefWith(filters, { day, categories: [], price: "any", times: [], weekendAny: false, neighborhoods: [], regions: [], q: "", classics: false, limit: PAGE_SIZE })}>
                   Show everything on {name}
-                </Link>
+                </StayLink>
               </div>
             ) : (
               <ul className="events">
@@ -150,9 +162,10 @@ export default async function Page({ params, searchParams }: Props) {
 
           {events.length < total ? (
             <div className="more">
-              <Link scroll={false} href={hrefWith(filters, { day, limit: filters.limit + PAGE_SIZE })}>
+              <StayLink href={hrefWith(filters, { day, limit: filters.limit + PAGE_SIZE })}
+                busyLabel={<>Loading {Math.min(PAGE_SIZE, total - events.length)} more…</>}>
                 Show {Math.min(PAGE_SIZE, total - events.length)} more
-              </Link>
+              </StayLink>
               <span>
                 {events.length.toLocaleString("en-US")} of {total.toLocaleString("en-US")} shown
               </span>
@@ -172,6 +185,7 @@ export default async function Page({ params, searchParams }: Props) {
         <p><a href="/privacy">Privacy</a></p>
       </footer>
     </div>
+    </>
   );
 }
 
@@ -202,6 +216,19 @@ function sortForDay(list: EventRow[]) {
   return [...list].sort(
     (a, b) => Number(isAllDay(b.start_at, b.end_at, tzOf(b.city))) - Number(isAllDay(a.start_at, a.end_at, tzOf(a.city))) || a.start_at.localeCompare(b.start_at),
   );
+}
+
+/** The day's events per starting hour, for the time strip (all-day listings first). */
+function timeSlots(list: EventRow[], tz: string): TimeSlot[] {
+  const hour = new Intl.DateTimeFormat("en-US", { timeZone: tz, hour: "numeric", hourCycle: "h23" });
+  const n = new Map<number | null, number>();
+  for (const e of list) {
+    const h = isAllDay(e.start_at, e.end_at, tzOf(e.city)) ? null : Number(hour.format(new Date(e.start_at)));
+    n.set(h, (n.get(h) ?? 0) + 1);
+  }
+  return [...n.entries()]
+    .sort(([a], [b]) => (a === null ? -1 : b === null ? 1 : a - b))
+    .map(([h, c]) => ({ hour: h, n: c }));
 }
 
 function LoadFailed({ err }: { err: unknown }) {
@@ -264,9 +291,9 @@ function SearchResults({ filters, events, total, days, today, save, classicOf, t
         <div className="empty">
           <h2>No matches for “{filters.q}”</h2>
           <p>Check the spelling, try a shorter word, or search a longer time range.</p>
-          <Link scroll={false} href={hrefWith(filters, { q: "", limit: PAGE_SIZE })}>
+          <StayLink href={hrefWith(filters, { q: "", limit: PAGE_SIZE })}>
             Clear the search
-          </Link>
+          </StayLink>
         </div>
       </div>
     );
@@ -295,9 +322,10 @@ function SearchResults({ filters, events, total, days, today, save, classicOf, t
       ))}
       {events.length < total ? (
         <div className="more">
-          <Link scroll={false} href={hrefWith(filters, { limit: filters.limit + PAGE_SIZE })}>
+          <StayLink href={hrefWith(filters, { limit: filters.limit + PAGE_SIZE })}
+            busyLabel={<>Loading {Math.min(PAGE_SIZE, total - events.length)} more…</>}>
             Show {Math.min(PAGE_SIZE, total - events.length)} more
-          </Link>
+          </StayLink>
           <span>{events.length.toLocaleString("en-US")} of {total.toLocaleString("en-US")} shown</span>
         </div>
       ) : null}

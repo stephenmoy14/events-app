@@ -2,6 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { AreaGroup } from "@/lib/neighborhoods";
+import { REGION_MAPS } from "@/lib/region-maps";
+
+type Fill = "all" | "some" | "none";
 
 /**
  * Where: neighborhoods by region (side of town, or borough), with everyday names; pick any
@@ -11,10 +14,37 @@ import type { AreaGroup } from "@/lib/neighborhoods";
  * Neighborhoods are a checkbox list, one per row with their event count, so long New York names
  * ("Upper East Side-Lenox Hill-Roosevelt Island") wrap inside the column instead of running out of it.
  */
-export function AreaPicker({ groups, selected, regions = [], counts = {} }: {
-  groups: AreaGroup[]; selected: string[]; regions?: string[]; counts?: Record<string, number>;
+export function AreaPicker({ groups, selected, regions = [], counts = {}, city }: {
+  groups: AreaGroup[]; selected: string[]; regions?: string[]; counts?: Record<string, number>; city: string;
 }) {
   const [find, setFind] = useState("");
+  const wrap = useRef<HTMLDivElement>(null);
+  const map = REGION_MAPS[city];
+  const tone = (side: string) => map?.regions.findIndex((r) => r.region === side) ?? -1;
+  const [fills, setFills] = useState<Record<string, Fill>>(() =>
+    Object.fromEntries(groups.map((g) => [g.side, regions.includes(g.side) ? "all" : g.areas.some((a) => selected.includes(a.name)) ? "some" : "none"])),
+  );
+  // Read what's ticked straight from the boxes, so the map always matches the list below it.
+  const readFills = () => {
+    const out: Record<string, Fill> = {};
+    wrap.current?.querySelectorAll<HTMLElement>("[data-region]").forEach((side) => {
+      const all = side.querySelector<HTMLInputElement>("input[name=region]");
+      const hoods = [...side.querySelectorAll<HTMLInputElement>("input[name=hood]")];
+      const on = hoods.filter((h) => h.checked).length;
+      out[side.dataset.region!] = all?.checked || (hoods.length > 0 && on === hoods.length) ? "all" : on ? "some" : "none";
+    });
+    setFills((f) => ({ ...f, ...out }));
+  };
+  useEffect(() => {
+    const form = wrap.current?.closest("form");
+    const onSynced = () => readFills();
+    form?.addEventListener("filters:synced", onSynced);
+    return () => form?.removeEventListener("filters:synced", onSynced);
+  });
+  const tapRegion = (region: string) => {
+    const box = wrap.current?.querySelector<HTMLInputElement>(`[data-region="${CSS.escape(region)}"] input[name=region]`);
+    box?.click(); // the same as ticking "All of …": the list and the results follow
+  };
   const q = find.trim().toLowerCase();
   const shown = useMemo(
     () =>
@@ -33,7 +63,8 @@ export function AreaPicker({ groups, selected, regions = [], counts = {} }: {
   const hiddenRegions = regions.filter((r) => !shown.some((g) => g.side === r));
 
   return (
-    <div className="areas">
+    <div className="areas" ref={wrap} onChange={() => requestAnimationFrame(readFills)}>
+      {map && !q ? <RegionMapView map={map} fills={fills} onTap={tapRegion} /> : null}
       {hiddenRegions.map((r) => <input key={r} type="hidden" name="region" value={r} />)}
       <label htmlFor="area-find" className="visually-hidden">Find a neighborhood</label>
       <input
@@ -43,21 +74,26 @@ export function AreaPicker({ groups, selected, regions = [], counts = {} }: {
         placeholder="Find a neighborhood"
         value={find}
         onChange={(e) => setFind(e.target.value)}
+        onFocus={(e) => {
+          // Phones: once the keyboard is up, bring "Where" back to the top of the sheet, under its header.
+          const field = e.currentTarget.closest("fieldset");
+          setTimeout(() => field?.scrollIntoView({ block: "start", behavior: "smooth" }), 350);
+        }}
         autoComplete="off"
       />
       {shown.length === 0 ? <p className="field-note">No neighborhood by that name has events right now.</p> : null}
       {shown.map((g) => {
         const whole = regions.includes(g.side);
         const picked = g.areas.filter((a) => selected.includes(a.name)).length;
-        return <Side key={g.side} group={g} whole={whole} picked={picked} selected={selected} open={picked > 0} searching={!!q} counts={counts} />;
+        return <Side key={g.side} group={g} whole={whole} picked={picked} selected={selected} open={picked > 0} searching={!!q} counts={counts} tone={tone(g.side)} />;
       })}
     </div>
   );
 }
 
-function Side({ group: g, whole, picked, selected, open, searching, counts }: {
+function Side({ group: g, whole, picked, selected, open, searching, counts, tone }: {
   group: AreaGroup; whole: boolean; picked: number; selected: string[]; open: boolean; searching: boolean;
-  counts: Record<string, number>;
+  counts: Record<string, number>; tone: number;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const all = useRef<HTMLInputElement>(null);
@@ -77,6 +113,12 @@ function Side({ group: g, whole, picked, selected, open, searching, counts }: {
     setBadge(all.current?.checked ? "All" : on ? String(on) : null);
   };
   useEffect(sync, [g.areas.length]);
+  // The filters changed from outside the form (a chip, the back button): catch up.
+  useEffect(() => {
+    const form = box.current?.closest("form");
+    form?.addEventListener("filters:synced", sync);
+    return () => form?.removeEventListener("filters:synced", sync);
+  });
 
   const onAll = (checked: boolean) => {
     box.current?.querySelectorAll<HTMLInputElement>("input[name=hood]").forEach((h) => (h.checked = checked));
@@ -84,9 +126,11 @@ function Side({ group: g, whole, picked, selected, open, searching, counts }: {
   };
 
   return (
-    <details className="side" open={startOpen || searching}>
+    <details className="side" open={startOpen || searching} data-region={g.side} data-tone={tone >= 0 ? tone : undefined}>
       <summary>
-        {g.side}
+        <i className="swatch" aria-hidden="true" />
+        <span className="side-name">{g.side}</span>
+        <small className="side-n">{g.areas.length} {g.areas.length === 1 ? "area" : "areas"}</small>
         {badge ? <span className="badge">{badge}</span> : null}
       </summary>
       {g.side !== "Elsewhere" ? (
@@ -111,5 +155,36 @@ function Side({ group: g, whole, picked, selected, open, searching, counts }: {
         ))}
       </div>
     </details>
+  );
+}
+
+/**
+ * A small map of the regions (sides of town, or boroughs). Tap one to pick all of it, or tap it
+ * again to clear it. Filled: all of it is picked; striped: some neighborhoods in it are.
+ */
+function RegionMapView({ map, fills, onTap }: {
+  map: (typeof REGION_MAPS)[string]; fills: Record<string, Fill>; onTap: (region: string) => void;
+}) {
+  return (
+    <svg className="region-map" viewBox={`-4 -4 ${map.width + 8} ${map.height + 8}`} role="group" aria-label="Map of areas: tap one to pick all of it">
+      <defs>
+        <pattern id="some-stripes" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="5" className="stripe-bg" />
+          <rect width="2.2" height="5" className="stripe" />
+        </pattern>
+      </defs>
+      {map.regions.map((r, i) => (
+        <path key={r.region} d={r.d} data-tone={i} className={`region ${fills[r.region] ?? "none"}`}
+          role="checkbox" aria-checked={fills[r.region] === "all" ? true : fills[r.region] === "some" ? "mixed" : false}
+          aria-label={r.region} tabIndex={0}
+          onClick={() => onTap(r.region)}
+          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onTap(r.region); } }} />
+      ))}
+      {map.regions.map((r) => (
+        <text key={r.region} x={r.x} y={r.y} className={`region-label ${fills[r.region] ?? "none"}`} aria-hidden="true">
+          {r.region.replace(/ Side$/, "")}
+        </text>
+      ))}
+    </svg>
   );
 }

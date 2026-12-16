@@ -1,4 +1,8 @@
-import Link from "next/link";
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useEffect, useState, useTransition } from "react";
+import { markFormNav } from "@/lib/form-nav";
 import { addDays, dayDate, dayFormat, weekday } from "@/lib/dates";
 import { type Filters, hrefWith, PAGE_SIZE, WINDOW_DAYS } from "@/lib/events";
 
@@ -8,49 +12,87 @@ const boxDay = dayFormat({ weekday: "short", month: "short", day: "numeric" });
 
 /**
  * Range picker for "Custom": tap a start date, then an end date. Each date shows how many
- * events it has. Folds into a one-line summary once both dates are picked. Works without
- * JavaScript: every date is a link to the next state of the range.
+ * events it has. Folds into a one-line summary once both dates are picked.
+ *
+ * It's on the page all the time (hidden until Custom is ticked), so tapping Custom shows it at
+ * once. The first tap only marks the start, right here; the list loads after the second tap.
+ * The picked range lights up right away while the events load. Works without JavaScript:
+ * every date is a link to the next state of the range.
  */
 export function RangeCalendar({ f, today, range, counts }: {
   f: Filters; today: string; range: [string, string]; counts: Record<string, number>;
 }) {
+  const router = useRouter();
+  const [, startTransition] = useTransition();
+  const custom = f.when === "custom" && !!f.from;
+  // What's been tapped but not loaded yet: a start date, or a whole range on its way.
+  const [local, setLocal] = useState<{ from: string; to: string | null } | null>(null);
+  const serverKey = `${f.when}|${f.from}|${f.to}|${f.pick}`;
+  useEffect(() => setLocal(null), [serverKey]);
+
   const last = addDays(today, WINDOW_DAYS - 1);
-  const [start, endExcl] = range;
-  const end = addDays(endExcl, -1);
-  const choosingEnd = f.pick && !!f.from;
-  const picked = !!f.from && !choosingEnd;
+  const server = custom ? { from: range[0], to: f.pick ? null : addDays(range[1], -1) } : null;
+  const cur = local ?? server;
+  const start = cur?.from ?? null;
+  const end = cur?.to ?? null;
+  const choosingEnd = !!start && !end;
+  const picked = !!start && !!end;
   const max = Math.max(1, ...Object.values(counts));
   const hasCounts = Object.keys(counts).length > 0;
   const months: string[] = [];
   for (let m = today.slice(0, 7); m <= last.slice(0, 7); m = nextMonth(m)) months.push(m);
 
-  const set = (from: string, to: string, pick = false) => hrefWith(f, { from, to, pick, day: null, limit: PAGE_SIZE });
-  const linkFor = (d: string) => (choosingEnd && d >= start ? set(start, d) : set(d, d, true));
+  const set = (from: string, to: string, pick = false) =>
+    hrefWith(f, { when: "custom", from, to, pick, day: null, limit: PAGE_SIZE });
+  const linkFor = (d: string) => (choosingEnd && start && d >= start ? set(start, d) : set(d, d, true));
   const shortcuts = rangeShortcuts(today, last);
 
+  const go = (from: string, to: string) => {
+    setLocal({ from, to });
+    const href = set(from, to);
+    markFormNav(href);
+    document.documentElement.setAttribute("data-loading", "");
+    startTransition(() => router.push(href, { scroll: false }));
+  };
+  const onDay = (e: React.MouseEvent, d: string) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    markFormNav(); // a tap in the form, even when it loads nothing yet
+    if (choosingEnd && start && d >= start) go(start, d);
+    else setLocal({ from: d, to: null }); // just the start: nothing to load yet
+  };
+
   return (
-    <details className="calendar" open={!picked} aria-label="Choose dates">
+    <details className="calendar" open={!picked || !!local} aria-label="Choose dates">
       <summary className="cal-boxes">
-        <span className={`box ${!f.from || !choosingEnd ? (picked ? "" : "active") : ""}`}>
+        <span className={`box ${!picked && !choosingEnd ? "active" : ""}`}>
           <small>From</small>
-          {f.from ? boxDay.format(dayDate(start)) : "Pick a date"}
+          {start ? boxDay.format(dayDate(start)) : "Pick a date"}
         </span>
         <span className="arrow-to" aria-hidden="true">→</span>
         <span className={`box ${choosingEnd ? "active" : ""}`}>
           <small>To</small>
-          {picked ? boxDay.format(dayDate(end)) : choosingEnd ? "Pick a date" : "–"}
+          {end ? boxDay.format(dayDate(end)) : choosingEnd ? "Pick a date" : "–"}
         </span>
-        {picked ? <span className="change">Change</span> : null}
+        {picked && !local ? <span className="change">Change</span> : null}
       </summary>
 
       <p className="cal-status" aria-live="polite">
-        {!f.from ? "Tap the first day you’re free." : choosingEnd ? "Now tap the last day (or the same day again)." : "Tap any date to start a new range."}
+        {!start ? "Tap the first day you’re free." : choosingEnd ? "Now tap the last day (or the same day again)." : local ? "Loading those days…" : "Tap any date to start a new range."}
       </p>
 
       {shortcuts.length ? (
         <div className="cal-shortcuts">
           {shortcuts.map((s) => (
-            <Link key={s.label} scroll={false} href={set(s.from, s.to)} className="pill-link">{s.label}</Link>
+            <a key={s.label} href={set(s.from, s.to)} className="pill-link"
+              aria-pressed={(start === s.from && end === s.to) || undefined}
+              onClick={(e) => {
+                if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                e.preventDefault();
+                go(s.from, s.to);
+              }}>
+              {s.label}
+            </a>
           ))}
         </div>
       ) : null}
@@ -72,27 +114,27 @@ export function RangeCalendar({ f, today, range, counts }: {
                   if (!d) return <td key={di} />;
                   const inWindow = d >= today && d <= last;
                   const n = counts[d] ?? 0;
-                  const inRange = !!f.from && d >= start && d <= end;
+                  const inRange = !!start && d >= start && d <= (end ?? start);
                   const level = n === 0 ? 0 : n / max > 0.66 ? 3 : n / max > 0.33 ? 2 : 1;
                   const cls = [
                     `busy${level}`,
                     inRange ? "in" : "",
                     inRange && d === start ? "start" : "",
-                    inRange && d === end ? "end" : "",
+                    inRange && d === (end ?? start) ? "end" : "",
                     d === today ? "today" : "",
                   ].filter(Boolean).join(" ");
                   return (
                     <td key={di} className={inWindow ? cls : undefined}>
                       {inWindow ? (
-                        <Link
-                          scroll={false}
+                        <a
                           href={linkFor(d)}
+                          onClick={(e) => onDay(e, d)}
                           aria-label={`${longDay.format(dayDate(d))}${hasCounts ? `: ${n} ${n === 1 ? "event" : "events"}` : ""}`}
                           aria-pressed={inRange || undefined}
                         >
                           <span className="dn">{Number(d.slice(8))}</span>
                           {hasCounts ? <span className="cn">{n}</span> : null}
-                        </Link>
+                        </a>
                       ) : (
                         <span className="dn out">{Number(d.slice(8))}</span>
                       )}
