@@ -372,6 +372,54 @@ await jumpCheck("desktop", desktop, async (p) => {
     console.log("PHASE14b show-button:", JSON.stringify({ closed, cats: await p.$$eval("input[name=cat]:checked", (xs) => xs.map((x) => x.value)), url: new URL(p.url()).search }));
     await p.close();
   }
+  // Bouncing around: many quick taps while results are still loading. Nothing in the sheet is
+  // ever redrawn (same DOM nodes), its scroll stays, and the last taps win.
+  {
+    const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });
+    await p.goto(base + "/chicago?when=week", { waitUntil: "networkidle" });
+    await openSheet(p);
+    await p.evaluate(() => {
+      window.__marks = [...document.querySelectorAll("#filters input")];
+      document.querySelector(".sheet-body").scrollTop = 260;
+    });
+    const tap = (sel) => p.locator(sel).first().evaluate((el) => el.click());
+    const steps = [
+      "input[name=when][value=month]", "input[data-all-for=cat]", "input[name=cat][value=music]",
+      "input[name=when][value=today]", "input[name=price][value=free]", "input[name=cat][value=comedy]",
+      "input[name=time][value=evening]", "input[name=when][value=weekend]", "input[name=cat][value=music]",
+      "input[name=price][value=any]", "input[name=cl]", "input[name=cl]",
+    ];
+    for (const [i, sel] of steps.entries()) {
+      await tap(sel);
+      await p.waitForTimeout([60, 250, 30, 500, 90, 400, 20, 700, 150, 60, 300, 50][i]);
+    }
+    await settle(p);
+    await p.waitForTimeout(1500);
+    const r = await p.evaluate(() => {
+      const now = [...document.querySelectorAll("#filters input")];
+      const q = new URLSearchParams(location.search);
+      return {
+        sameNodes: now.length === window.__marks.length && now.every((n, i) => n === window.__marks[i]),
+        sheetScroll: Math.round(document.querySelector(".sheet-body").scrollTop),
+        when: document.querySelector("input[name=when]:checked")?.value, urlWhen: q.get("when"),
+        cats: [...document.querySelectorAll("input[name=cat]:checked")].map((x) => x.value), urlCats: q.getAll("cat"),
+        price: document.querySelector("input[name=price]:checked")?.value, urlPrice: q.get("price"),
+        cl: document.querySelector("input[name=cl]").checked, urlCl: q.get("cl"),
+      };
+    });
+    console.log("PHASE14c bounce:", JSON.stringify(r));
+    // Then a change from outside the sheet: the Comedy chip's ×. The box follows, in place.
+    await p.locator(".sheet-close").click();
+    const x = p.locator('.applied a[aria-label="Remove Comedy"]');
+    if (await x.count()) {
+      await x.first().click();
+      await settle(p);
+      console.log("PHASE14c chip:", JSON.stringify(await p.evaluate(() => ({
+        sameNodes: [...document.querySelectorAll("#filters input")].every((n, i) => n === window.__marks[i]),
+        comedy: document.querySelector("input[name=cat][value=comedy]").checked, url: location.search }))));
+    } else console.log("PHASE14c chip: no Comedy chip");
+    await p.close();
+  }
   // Classics only.
   {
     const p = await browser.newPage({ viewport: phone, deviceScaleFactor: 1 });

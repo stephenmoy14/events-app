@@ -22,8 +22,13 @@ export function AllBox({ forName, label, all }: { forName: string; label: React.
       box.indeterminate = on > 0 && on < items.length;
     };
     sync();
+    const resync = () => sync();
     form.addEventListener("change", sync);
-    return () => form.removeEventListener("change", sync);
+    form.addEventListener("filters:synced", resync);
+    return () => {
+      form.removeEventListener("change", sync);
+      form.removeEventListener("filters:synced", resync);
+    };
   }, [forName]);
   return (
     <label className="check-row all-row">

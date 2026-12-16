@@ -35,6 +35,12 @@ export function AreaPicker({ groups, selected, regions = [], counts = {}, city }
     });
     setFills((f) => ({ ...f, ...out }));
   };
+  useEffect(() => {
+    const form = wrap.current?.closest("form");
+    const onSynced = () => readFills();
+    form?.addEventListener("filters:synced", onSynced);
+    return () => form?.removeEventListener("filters:synced", onSynced);
+  });
   const tapRegion = (region: string) => {
     const box = wrap.current?.querySelector<HTMLInputElement>(`[data-region="${CSS.escape(region)}"] input[name=region]`);
     box?.click(); // the same as ticking "All of …": the list and the results follow
@@ -107,6 +113,12 @@ function Side({ group: g, whole, picked, selected, open, searching, counts, tone
     setBadge(all.current?.checked ? "All" : on ? String(on) : null);
   };
   useEffect(sync, [g.areas.length]);
+  // The filters changed from outside the form (a chip, the back button): catch up.
+  useEffect(() => {
+    const form = box.current?.closest("form");
+    form?.addEventListener("filters:synced", sync);
+    return () => form?.removeEventListener("filters:synced", sync);
+  });
 
   const onAll = (checked: boolean) => {
     box.current?.querySelectorAll<HTMLInputElement>("input[name=hood]").forEach((h) => (h.checked = checked));

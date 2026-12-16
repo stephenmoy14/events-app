@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useTransition } from "react";
-import { markFormNav, noteEdit } from "@/lib/form-nav";
+import { markFormNav, markOtherNav, noteEdit } from "@/lib/form-nav";
 import { clearPreview, previewFilters } from "@/lib/filter-preview";
 
 /**
@@ -49,18 +49,14 @@ export function AutoSubmit({ formId }: { formId: string }) {
     const onSubmit = (e: SubmitEvent) => {
       e.preventDefault();
       go();
-    };
-    // Links inside the form (calendar days, shortcuts, "After work") count as the form too.
-    const onClick = (e: MouseEvent) => {
-      const a = (e.target as Element).closest?.("a[href*='?']");
-      if (a) markFormNav(a.getAttribute("href") ?? "");
+      // A search can come back as a neighborhood or a kind ("Pilsen" → Pilsen ticked), so the
+      // boxes take the page's answer.
+      markOtherNav();
     };
     form.addEventListener("change", onChange);
     form.addEventListener("submit", onSubmit);
-    form.addEventListener("click", onClick, true);
     return () => {
       clearTimeout(timer);
-      form.removeEventListener("click", onClick, true);
       form.removeEventListener("change", onChange);
       form.removeEventListener("submit", onSubmit);
     };

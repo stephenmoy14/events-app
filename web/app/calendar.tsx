@@ -57,6 +57,7 @@ export function RangeCalendar({ f, today, range, counts }: {
   const onDay = (e: React.MouseEvent, d: string) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
+    markFormNav(); // a tap in the form, even when it loads nothing yet
     if (choosingEnd && start && d >= start) go(start, d);
     else setLocal({ from: d, to: null }); // just the start: nothing to load yet
   };
