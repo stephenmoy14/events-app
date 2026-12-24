@@ -85,7 +85,7 @@ export type PriceKey = (typeof PRICE_OPTIONS)[number]["key"];
 export function rangeFor(when: When, today: string, custom?: { from: string | null; to: string | null }): [string, string] {
   switch (when) {
     case "custom": {
-      const last = addDays(today, 30);
+      const last = addDays(today, 60); // the calendar offers the whole 61-day window
       const clamp = (d: string) => (d < today ? today : d > last ? last : d);
       const from = clamp(custom?.from ?? today);
       const to = clamp(custom?.to && custom.to >= from ? custom.to : from);

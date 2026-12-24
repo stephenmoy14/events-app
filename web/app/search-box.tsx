@@ -13,6 +13,16 @@ export function SearchBox({ defaultValue }: { defaultValue: string }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
   const input = useRef<HTMLInputElement>(null);
+  // The filters changed from outside the form (a search came back as a neighborhood, the back
+  // button): show the page's search text.
+  const latest = useRef(defaultValue);
+  latest.current = defaultValue;
+  useEffect(() => {
+    const form = input.current?.form;
+    const onSynced = () => setValue(latest.current);
+    form?.addEventListener("filters:synced", onSynced);
+    return () => form?.removeEventListener("filters:synced", onSynced);
+  }, []);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const city = usePathname().split("/")[1] || "chicago";
 

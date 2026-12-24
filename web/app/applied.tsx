@@ -1,4 +1,5 @@
-import { category } from "@/lib/categories";
+import { classicLabel } from "@/lib/cities";
+import { CATEGORIES, category } from "@/lib/categories";
 import { dayDate, dayFormat, PRICE_OPTIONS, TIME_OPTIONS, WHEN_OPTIONS } from "@/lib/dates";
 import { type Filters, hrefWith, PAGE_SIZE } from "@/lib/events";
 import { AppliedChips, type Chip } from "./applied-chips";
@@ -19,9 +20,17 @@ export function AppliedFilters({ f, day, range, children }: {
         ? range[0] === range[1] ? shortDay.format(dayDate(range[0])) : `${shortDay.format(dayDate(range[0]))} – ${shortDay.format(dayDate(range[1]))}`
         : when,
   });
-  for (const c of f.categories) {
-    chips.push({ key: `c-${c}`, label: category(c).label, drop: [["cat", c]] });
+  // Most kinds on: name the ones that are off instead ("No sports"); × turns that kind back on.
+  if (f.categories.length > CATEGORIES.length / 2) {
+    for (const c of CATEGORIES.filter((c) => !f.categories.includes(c.key))) {
+      chips.push({ key: `nc-${c.key}`, label: `No ${c.label.toLowerCase()}`, add: [["cat", c.key]] });
+    }
+  } else {
+    for (const c of f.categories) {
+      chips.push({ key: `c-${c}`, label: category(c).label, drop: [["cat", c]] });
+    }
   }
+  if (f.classics) chips.push({ key: "cl", label: `${classicLabel(f.city)}s only`, drop: [["cl"]] });
   if (f.price !== "any") {
     chips.push({ key: "price", label: PRICE_OPTIONS.find((p) => p.key === f.price)!.label, drop: [["price"]] });
   }
